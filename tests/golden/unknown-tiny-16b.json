@@ -1,0 +1,19 @@
+{
+  "file": "unknown-tiny-16b.bin",
+  "size": 16,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "9ef4819b97541afc21cb882811e15e566531dc74dc7dc12d1f685aec24859315"
+  },
+  "log": [
+    "Autodetect, line #: Index was outside the bounds of the array.",
+    "Autodetect, line #: Index was outside the bounds of the array.",
+    "Autodetect, line #: Index was outside the bounds of the array.",
+    "Autodetect, line #: Arrays larger than 2GB are not supported.",
+    "Parameter name: sourceIndex",
+    "Fixing Checksums:"
+  ]
+}

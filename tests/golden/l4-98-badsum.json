@@ -1,0 +1,64 @@
+{
+  "file": "l4-98-badsum.bin",
+  "size": 524288,
+  "configFile": "L4-98",
+  "os": "12605823",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "12605823",
+      "ver": "FTBZPTHT",
+      "segNr": "",
+      "address": "0000 - 7FFFF",
+      "swapAddress": "",
+      "size": "80000",
+      "swapSize": "0",
+      "cs1": "9EDE",
+      "cs1Calc": "9F34",
+      "cs2": "",
+      "cs2Calc": "98BD",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "98BD",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    },
+    {
+      "name": "Eeprom_data",
+      "hidden": false,
+      "missing": false,
+      "pn": "12519166",
+      "ver": "",
+      "segNr": "",
+      "address": "4000 - 5FFF",
+      "swapAddress": "",
+      "size": "2000",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " Vin: SYNTHETIC38096705\n Serial: UJFKCZCYCN\n Pcm: 12519166",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "c047b756ad7802d5c8725f58111a8adc17f3ae1d63ec8c577f077dffcb70764f"
+  },
+  "log": [
+    "Creating Platform config: L4-98-platform.xml [OK]",
+    "Loading file: L4-98.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 9EDE => 9F34 [Fixed]",
+    " Checksum 2: 800F [Not saved]"
+  ]
+}

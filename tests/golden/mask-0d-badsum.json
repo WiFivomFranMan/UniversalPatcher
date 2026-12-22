@@ -1,0 +1,42 @@
+{
+  "file": "mask-0d-badsum.bin",
+  "size": 65536,
+  "configFile": "$0D",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "4000 - FFFF",
+      "swapAddress": "4000 - FFFF",
+      "size": "C000",
+      "swapSize": "C000",
+      "cs1": "839F",
+      "cs1Calc": "83F5",
+      "cs2": "",
+      "cs2Calc": "DA227C6F",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "DA227C6F",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 0D",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "8e8b82e7e3729f55e75ac403485453238a7d96e03e254e7f3815c6fd9b41be46"
+  },
+  "log": [
+    "Creating Platform config: $0D-platform.xml [OK]",
+    "Loading file: $0D.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 839F => 83F5 [Fixed]",
+    " Checksum 2: DA227C6F [Not saved]"
+  ]
+}

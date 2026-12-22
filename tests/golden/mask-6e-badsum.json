@@ -1,0 +1,42 @@
+{
+  "file": "mask-6e-badsum.bin",
+  "size": 16384,
+  "configFile": "$6E",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFF",
+      "swapAddress": "0000 - 3FFF",
+      "size": "4000",
+      "swapSize": "4000",
+      "cs1": "BED5",
+      "cs1Calc": "BE8B",
+      "cs2": "",
+      "cs2Calc": "83F46F13",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "83F46F13",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 6E",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "d9fc4d8b63f0bbaf083d464bd356f2ff367d8c4dc42127bd9ebc9afe87d6a0ea"
+  },
+  "log": [
+    "Creating Platform config: $6E-platform.xml [OK]",
+    "Loading file: $6E.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: BED5 => BE8B [Fixed]",
+    " Checksum 2: 83F46F13 [Not saved]"
+  ]
+}

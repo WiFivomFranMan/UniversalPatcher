@@ -1,0 +1,16 @@
+{
+  "file": "p01-p59-oddsize.bin",
+  "size": 524579,
+  "configFile": "gm-os-ls1",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "bfb292109d9de97f50e13ef6c1881eeda4c302d26ccbef598f6dce2eb7c3d313"
+  },
+  "log": [
+    "Creating Platform config: gm-os-ls1-platform.xml [OK]",
+    "File not found: <app>/XML/gm-os-ls1.xml",
+    "Fixing Checksums:"
+  ]
+}

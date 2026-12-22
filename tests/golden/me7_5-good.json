@@ -1,0 +1,61 @@
+{
+  "file": "me7_5-good.bin",
+  "size": 524288,
+  "configFile": "me7_5",
+  "os": "16766954443",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "16766954443",
+      "ver": "",
+      "segNr": "2846",
+      "address": "0000 - FFFF, 20000 - 7FFFF",
+      "swapAddress": "",
+      "size": "70000",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFF",
+      "cs2": "",
+      "cs2Calc": "FFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " engine: 4941077868054809338702846\n ecm: 43///ME7.0/0A7BCBD32E/ DBC.E50 180F ..E46",
+      "eepromKey": ""
+    },
+    {
+      "name": "Cal data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "10000 - 1FFFF",
+      "swapAddress": "",
+      "size": "10000",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFF",
+      "cs2": "",
+      "cs2Calc": "FFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "bee88df002021280bd9ead5c16439510426356a5878ef9876b10d3acd9b0bb27"
+  },
+  "log": [
+    "Reading Platform config: me7_5-platform.xml [OK]",
+    "Loading file: me7_5.xml [OK]",
+    " (SegmentSeek-me7_5.xml) Fixing Checksums:"
+  ]
+}

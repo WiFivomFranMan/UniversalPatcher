@@ -1,0 +1,64 @@
+{
+  "file": "v6-98-05-txt.bin",
+  "size": 524288,
+  "configFile": "V6-98-05",
+  "os": "9352613",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "9352613",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFFD",
+      "swapAddress": "",
+      "size": "7FFFE",
+      "swapSize": "0",
+      "cs1": "EF570C28",
+      "cs1Calc": "EF570C28",
+      "cs2": "",
+      "cs2Calc": "00002170",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "00002170",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    },
+    {
+      "name": "EEPROM_data",
+      "hidden": false,
+      "missing": false,
+      "pn": "12577659",
+      "ver": "",
+      "segNr": "",
+      "address": "6000 - 7FFF",
+      "swapAddress": "",
+      "size": "2000",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " vin: SYNTHETIC02896202\n trace: JES5FRWGWV\n PCM1: 12577659\n PCM2: 12573785\n seed: B94E\n key: FFFD",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "b4c18533a353d647f839340a910cf53953bfde2701e7b55800277a66046db1df"
+  },
+  "log": [
+    "Creating Platform config: V6-98-05-platform.xml [OK]",
+    "Loading file: V6-98-05.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: EF570C28 [OK]",
+    " Checksum 2: 2170 [Not saved]"
+  ]
+}

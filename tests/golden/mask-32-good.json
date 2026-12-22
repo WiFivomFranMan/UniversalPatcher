@@ -1,0 +1,42 @@
+{
+  "file": "mask-32-good.bin",
+  "size": 16384,
+  "configFile": "$32",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFF",
+      "swapAddress": "0000 - 3FFF",
+      "size": "4000",
+      "swapSize": "4000",
+      "cs1": "031E",
+      "cs1Calc": "031E",
+      "cs2": "",
+      "cs2Calc": "134062D",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "134062D",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 32",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "0a7ff662acfcf95a91145a74555601ca072389f0f19d89478a5afba065a242dd"
+  },
+  "log": [
+    "Creating Platform config: $32-platform.xml [OK]",
+    "Loading file: $32.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 031E [OK]",
+    " Checksum 2: 134062D [Not saved]"
+  ]
+}

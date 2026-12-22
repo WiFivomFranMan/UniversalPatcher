@@ -1,0 +1,42 @@
+{
+  "file": "mask-da2-badsum.bin",
+  "size": 32768,
+  "configFile": "$DA2",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFF",
+      "swapAddress": "0000 - 7FFF",
+      "size": "8000",
+      "swapSize": "8000",
+      "cs1": "F6F1",
+      "cs1Calc": "F66F",
+      "cs2": "",
+      "cs2Calc": "7484E50B",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "7484E50B",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: DA",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "1cca70b9075a6f93a5ff59b2c0b02ea137e4e88175d493a20c1accd02622122d"
+  },
+  "log": [
+    "Creating Platform config: $DA2-platform.xml [OK]",
+    "Loading file: $DA2.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: F6F1 => F66F [Fixed]",
+    " Checksum 2: 7484E50B [Not saved]"
+  ]
+}

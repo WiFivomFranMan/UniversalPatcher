@@ -1,0 +1,64 @@
+{
+  "file": "v6-1mb-good.bin",
+  "size": 1048576,
+  "configFile": "V6-1MB",
+  "os": "9393370",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "9393370",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - FFFFD",
+      "swapAddress": "",
+      "size": "FFFFE",
+      "swapSize": "0",
+      "cs1": "CF1817F8",
+      "cs1Calc": "CF1817F8",
+      "cs2": "",
+      "cs2Calc": "000050A0",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "000050A0",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    },
+    {
+      "name": "EEPROM_DATA",
+      "hidden": false,
+      "missing": false,
+      "pn": "12588712",
+      "ver": "RPRS",
+      "segNr": "",
+      "address": "6000 - 7FFF",
+      "swapAddress": "",
+      "size": "2000",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " PCM: 12588712\n PCM2: 12588990\n Serial: B6BNK2FYX2\n BCC: RPRS\n Vin: SYNTHETIC35002598",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "913d1029b117ad7bf56b863ffb5e23b9a2bcd05aa7d22d02e7262cab6f654040"
+  },
+  "log": [
+    "Creating Platform config: V6-1MB-platform.xml [OK]",
+    "Loading file: V6-1MB.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: CF1817F8 [OK]",
+    " Checksum 2: 50A0 [Not saved]"
+  ]
+}

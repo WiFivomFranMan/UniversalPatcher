@@ -1,0 +1,14 @@
+{
+  "file": "unknown-ff-1m.bin",
+  "size": 1048576,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "f5fb04aa5b882706b9309e885f19477261336ef76a150c3b4d3489dfac3953ec"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

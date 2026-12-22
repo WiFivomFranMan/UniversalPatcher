@@ -1,0 +1,14 @@
+{
+  "file": "unknown-random-512k.bin",
+  "size": 524288,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "cc345ba40e2818f6a058d24a9c2817402f2d81a9972f94be7cebcc2530c1cf91"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

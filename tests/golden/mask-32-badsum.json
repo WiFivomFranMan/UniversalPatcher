@@ -1,0 +1,42 @@
+{
+  "file": "mask-32-badsum.bin",
+  "size": 16384,
+  "configFile": "$32",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFF",
+      "swapAddress": "0000 - 3FFF",
+      "size": "4000",
+      "swapSize": "4000",
+      "cs1": "032A",
+      "cs1Calc": "0374",
+      "cs2": "",
+      "cs2Calc": "915103AF",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "915103AF",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 32",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "30c26a5a3f9353d62728063b390bf4b996335412068add71fb067df768f97e2d"
+  },
+  "log": [
+    "Creating Platform config: $32-platform.xml [OK]",
+    "Loading file: $32.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 32A => 0374 [Fixed]",
+    " Checksum 2: 915103AF [Not saved]"
+  ]
+}

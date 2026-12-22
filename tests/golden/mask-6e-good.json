@@ -1,0 +1,42 @@
+{
+  "file": "mask-6e-good.bin",
+  "size": 16384,
+  "configFile": "$6E",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFF",
+      "swapAddress": "0000 - 3FFF",
+      "size": "4000",
+      "swapSize": "4000",
+      "cs1": "BEE1",
+      "cs1Calc": "BEE1",
+      "cs2": "",
+      "cs2Calc": "13916A91",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "13916A91",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 6E",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "40168e0fb2a13089eb9f0bce4e6f8daa7a33b97506a68ef6b888cb8401f3450a"
+  },
+  "log": [
+    "Creating Platform config: $6E-platform.xml [OK]",
+    "Loading file: $6E.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: BEE1 [OK]",
+    " Checksum 2: 13916A91 [Not saved]"
+  ]
+}

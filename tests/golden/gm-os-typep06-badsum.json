@@ -1,0 +1,42 @@
+{
+  "file": "gm-os-typep06-badsum.bin",
+  "size": 262144,
+  "configFile": "gm-os-typeP06",
+  "os": "12608273",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "12608273",
+      "ver": "UN",
+      "segNr": "1",
+      "address": "0000 - 3FFFF",
+      "swapAddress": "",
+      "size": "40000",
+      "swapSize": "0",
+      "cs1": "4894",
+      "cs1Calc": "0B97",
+      "cs2": "1A15",
+      "cs2Calc": "4421",
+      "cs1Ok": false,
+      "cs2Ok": false,
+      "cvn": "0B97",
+      "stock": "[modded/R]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "e20014a4ba5a46503b27c670857fecdee283bb9e926625b7dbc4bae08d4440f2"
+  },
+  "log": [
+    "Creating Platform config: gm-os-typeP06-platform.xml [OK]",
+    "Loading file: gm-os-typeP06.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 4894 => 0B97 [Fixed]",
+    " Checksum 2: 1A15 => 811E [Fixed]"
+  ]
+}

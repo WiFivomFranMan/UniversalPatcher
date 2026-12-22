@@ -1,0 +1,42 @@
+{
+  "file": "mask-0d-good.bin",
+  "size": 65536,
+  "configFile": "$0D",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "4000 - FFFF",
+      "swapAddress": "4000 - FFFF",
+      "size": "C000",
+      "swapSize": "C000",
+      "cs1": "83AB",
+      "cs1Calc": "83AB",
+      "cs2": "",
+      "cs2Calc": "7AECECBB",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "7AECECBB",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: 0D",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "bde36c810dd760ad4d3bdbec5718e39dcd5d939c6ae2ec27342d3e6279485460"
+  },
+  "log": [
+    "Creating Platform config: $0D-platform.xml [OK]",
+    "Loading file: $0D.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 83AB [OK]",
+    " Checksum 2: 7AECECBB [Not saved]"
+  ]
+}

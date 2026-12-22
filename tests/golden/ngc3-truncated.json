@@ -1,0 +1,14 @@
+{
+  "file": "ngc3-truncated.bin",
+  "size": 655360,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "c566272f238311fee0f80ece1ccd23997730402d165b70354bd7d3bc68e37b7f"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

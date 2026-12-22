@@ -1,0 +1,83 @@
+{
+  "file": "med9_1-good.bin",
+  "size": 2097152,
+  "configFile": "med9_1",
+  "os": "03365584770",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "03365584770",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 0000",
+      "swapAddress": "",
+      "size": "1",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": "",
+      "eepromKey": ""
+    },
+    {
+      "name": "sum1",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 0000",
+      "swapAddress": "",
+      "size": "1",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " sum1: 33BA4D9D242E8E2B",
+      "eepromKey": ""
+    },
+    {
+      "name": "RSA string",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 0000",
+      "swapAddress": "",
+      "size": "1",
+      "swapSize": "0",
+      "cs1": "",
+      "cs1Calc": "FFFFFFFF",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": null,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " RSA: 22B9821E5E33393751D37517587436D79186C2193B409468F84665432475EA378ED158382558206C873579E475B19FFF447AC292B7216BD253235E9905B4D50F0BF5E63822916654DCA92214C900B1EA",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "dff1b0be2b27bbac6d8978c482e19fdf2f27cb4c3fb34b871d54a41ee79bb740"
+  },
+  "log": [
+    "Reading Platform config: med9_1-platform.xml [OK]",
+    "Loading file: med9_1.xml [OK]",
+    " (SegmentSeek-med9_1.xml) Fixing Checksums:"
+  ]
+}

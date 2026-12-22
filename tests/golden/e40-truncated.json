@@ -1,0 +1,14 @@
+{
+  "file": "e40-truncated.bin",
+  "size": 655360,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "98e2910ea68449afce9be09328e15fd954b39136d6f025fa2a3caa2dd9f0d85b"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

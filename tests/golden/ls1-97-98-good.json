@@ -1,0 +1,43 @@
+{
+  "file": "ls1-97-98-good.bin",
+  "size": 524288,
+  "configFile": "ls1-97-98",
+  "os": "12528840",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "12528840",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFFF",
+      "swapAddress": "",
+      "size": "80000",
+      "swapSize": "0",
+      "cs1": "EFDA9456",
+      "cs1Calc": "EFDA9456",
+      "cs2": "",
+      "cs2Calc": "0000E9AD",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "0000E9AD",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "2a080c6e80939aabe91c9318683224c204c9a070f7e1e7a35b1b9876553ef130"
+  },
+  "log": [
+    "Creating Platform config: ls1-97-98-platform.xmlUsing compatible file: tableseek-p01-p59.xml",
+    " [OK]",
+    "Loading file: ls1-97-98.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: EFDA9456 [OK]",
+    " Checksum 2: E9AD [Not saved]"
+  ]
+}

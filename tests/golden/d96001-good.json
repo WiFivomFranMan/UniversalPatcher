@@ -1,0 +1,41 @@
+{
+  "file": "d96001-good.bin",
+  "size": 65536,
+  "configFile": "d96001",
+  "os": "16202299",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "16202299",
+      "ver": "83",
+      "segNr": "01",
+      "address": "2000 - FFFF",
+      "swapAddress": "2000 - FFFF",
+      "size": "E000",
+      "swapSize": "E000",
+      "cs1": "F305",
+      "cs1Calc": "F305",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " BCC: 9JZU\n Engine: 4ESTFTT771HP\n VIN: SYNTHETIC60598922\n serial: 64ZJPAKB4MGV4AZ",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "80eea1bd9b2b42b96a98faaf485e18ded73f96b067157e415aba5e0c6372e2c1"
+  },
+  "log": [
+    "Creating Platform config: d96001-platform.xml [OK]",
+    "Loading file: d96001.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: F305 [OK]"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "file": "v6-96-97-badsum.bin",
+  "size": 262144,
+  "configFile": "V6-96-97",
+  "os": "9392822",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "9392822",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFFD",
+      "swapAddress": "",
+      "size": "3FFFE",
+      "swapSize": "0",
+      "cs1": "00427ED5",
+      "cs1Calc": "0042A4E1",
+      "cs2": "",
+      "cs2Calc": "00000462",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "00000462",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "10350886bf63b5861b01412d5a391f03349f15a30346d0a882481ea3c526e744"
+  },
+  "log": [
+    "Creating Platform config: V6-96-97-platform.xml [OK]",
+    "Loading file: V6-96-97.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 427ED5 => 42A4E1 [Fixed]",
+    " Checksum 2: D20F [Not saved]"
+  ]
+}

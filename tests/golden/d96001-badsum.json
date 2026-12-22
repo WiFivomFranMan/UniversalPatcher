@@ -1,0 +1,41 @@
+{
+  "file": "d96001-badsum.bin",
+  "size": 65536,
+  "configFile": "d96001",
+  "os": "16202299",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "16202299",
+      "ver": "83",
+      "segNr": "01",
+      "address": "2000 - FFFF",
+      "swapAddress": "2000 - FFFF",
+      "size": "E000",
+      "swapSize": "E000",
+      "cs1": "F331",
+      "cs1Calc": "F34F",
+      "cs2": "",
+      "cs2Calc": "FFFFFFFF",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "",
+      "stock": "",
+      "extraInfo": " BCC: 9JZU\n Engine: 4ESTFTT771HP\n VIN: SYNTHETIC60598922\n serial: 64ZJPAKB4MGV4AZ",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "b82ba5344c811495132aa96d0dc354c84f11cf4e7073775ffe0ced79a86ff648"
+  },
+  "log": [
+    "Creating Platform config: d96001-platform.xml [OK]",
+    "Loading file: d96001.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: F331 => F34F [Fixed]"
+  ]
+}

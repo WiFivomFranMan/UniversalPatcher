@@ -1,0 +1,42 @@
+{
+  "file": "ngc3-good.bin",
+  "size": 1048576,
+  "configFile": "ngc3",
+  "os": "2077483169",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "2077483169",
+      "ver": "ACNU",
+      "segNr": "",
+      "address": "10000 - FFFFF",
+      "swapAddress": "",
+      "size": "F0000",
+      "swapSize": "0",
+      "cs1": "F4C0",
+      "cs1Calc": "",
+      "cs2": "0000C663",
+      "cs2Calc": "C663",
+      "cs1Ok": false,
+      "cs2Ok": true,
+      "cvn": "C663",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "bc1f6cb18e6a2be743336541d5bb977ff52216f7ec7c2373aa0c0bf087599f8e"
+  },
+  "log": [
+    "Creating Platform config: ngc3-platform.xml [OK]",
+    "Loading file: ngc3.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: F4C0 => FFFFFFFFFFFFFFFF [Fixed]",
+    " Checksum 2: C663 [OK]"
+  ]
+}

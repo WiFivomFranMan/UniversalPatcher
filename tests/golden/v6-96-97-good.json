@@ -1,0 +1,42 @@
+{
+  "file": "v6-96-97-good.bin",
+  "size": 262144,
+  "configFile": "V6-96-97",
+  "os": "9392822",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "9392822",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 3FFFD",
+      "swapAddress": "",
+      "size": "3FFFE",
+      "swapSize": "0",
+      "cs1": "00427EE1",
+      "cs1Calc": "00427EE1",
+      "cs2": "",
+      "cs2Calc": "00008BCF",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "00008BCF",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "dc4d3e5fcffcee4606355e81aa3f1ae8f5cb83db47830e4e6b9ecb85da31377c"
+  },
+  "log": [
+    "Creating Platform config: V6-96-97-platform.xml [OK]",
+    "Loading file: V6-96-97.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 427EE1 [OK]",
+    " Checksum 2: 8BCF [Not saved]"
+  ]
+}

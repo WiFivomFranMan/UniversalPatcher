@@ -1,0 +1,42 @@
+{
+  "file": "v6-96-97-512k.bin",
+  "size": 524288,
+  "configFile": "V6-96-97",
+  "os": "9390287",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "9390287",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFFD",
+      "swapAddress": "",
+      "size": "7FFFE",
+      "swapSize": "0",
+      "cs1": "006AA812",
+      "cs1Calc": "006AA812",
+      "cs2": "",
+      "cs2Calc": "0000271A",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "0000271A",
+      "stock": "[n/a]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "1891a269d887cad05377017952fb75bf6fa09cb2389fb65bc3a44fc72dd195d7"
+  },
+  "log": [
+    "Creating Platform config: V6-96-97-platform.xml [OK]",
+    "Loading file: V6-96-97.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 6AA812 [OK]",
+    " Checksum 2: 271A [Not saved]"
+  ]
+}

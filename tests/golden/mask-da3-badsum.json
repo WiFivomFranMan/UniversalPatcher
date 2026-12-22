@@ -1,0 +1,42 @@
+{
+  "file": "mask-da3-badsum.bin",
+  "size": 32768,
+  "configFile": "$DA3",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFF",
+      "swapAddress": "0000 - 7FFF",
+      "size": "8000",
+      "swapSize": "8000",
+      "cs1": "B22A",
+      "cs1Calc": "B1F8",
+      "cs2": "",
+      "cs2Calc": "5320BF07",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "5320BF07",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: DA",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "1b23cd1866fb68c818aefc2006b0ac8bb6bfa64994ee968560936e8ff95802b9"
+  },
+  "log": [
+    "Creating Platform config: $DA3-platform.xml [OK]",
+    "Loading file: $DA3.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: B22A => B1F8 [Fixed]",
+    " Checksum 2: 5320BF07 [Not saved]"
+  ]
+}

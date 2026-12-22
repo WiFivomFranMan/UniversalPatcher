@@ -1,0 +1,42 @@
+{
+  "file": "mask-e6-good.bin",
+  "size": 65536,
+  "configFile": "$E6",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "4000 - FFFF",
+      "swapAddress": "4000 - FFFF",
+      "size": "C000",
+      "swapSize": "C000",
+      "cs1": "A375",
+      "cs1Calc": "A375",
+      "cs2": "",
+      "cs2Calc": "31893AC2",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "31893AC2",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: E6",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "6eb59bb8138fd39df858fd324a64fd470bded285de3865e8f9d0c5b6aa1e5cf2"
+  },
+  "log": [
+    "Creating Platform config: $E6-platform.xml [OK]",
+    "Loading file: $E6.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: A375 [OK]",
+    " Checksum 2: 31893AC2 [Not saved]"
+  ]
+}

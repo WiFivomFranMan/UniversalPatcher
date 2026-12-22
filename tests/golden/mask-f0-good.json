@@ -1,0 +1,42 @@
+{
+  "file": "mask-f0-good.bin",
+  "size": 32768,
+  "configFile": "$F0",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFF",
+      "swapAddress": "0000 - 7FFF",
+      "size": "8000",
+      "swapSize": "8000",
+      "cs1": "6E30",
+      "cs1Calc": "6E30",
+      "cs2": "",
+      "cs2Calc": "49527936",
+      "cs1Ok": true,
+      "cs2Ok": null,
+      "cvn": "49527936",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: F0",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "6d8e3638baab8c5be8b328633ebc18adce2d728ca90ab10abe38ae70ca0cd7db"
+  },
+  "log": [
+    "Creating Platform config: $F0-platform.xml [OK]",
+    "Loading file: $F0.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 6E30 [OK]",
+    " Checksum 2: 49527936 [Not saved]"
+  ]
+}

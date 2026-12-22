@@ -1,0 +1,42 @@
+{
+  "file": "gm-os-typep06-good.bin",
+  "size": 262144,
+  "configFile": "gm-os-typeP06",
+  "os": "12608273",
+  "segments": [
+    {
+      "name": "OS",
+      "hidden": false,
+      "missing": false,
+      "pn": "12608273",
+      "ver": "UN",
+      "segNr": "1",
+      "address": "0000 - 3FFFF",
+      "swapAddress": "",
+      "size": "40000",
+      "swapSize": "0",
+      "cs1": "48A0",
+      "cs1Calc": "48A0",
+      "cs2": "1A15",
+      "cs2Calc": "1A15",
+      "cs1Ok": true,
+      "cs2Ok": true,
+      "cvn": "48A0",
+      "stock": "[modded/R]",
+      "extraInfo": "",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": false,
+    "sha256": "7d717f02930223b76713ec2c942a6e57312db5d77d7e2504075e68050baea9fc"
+  },
+  "log": [
+    "Creating Platform config: gm-os-typeP06-platform.xml [OK]",
+    "Loading file: gm-os-typeP06.xml [OK]",
+    "Fixing Checksums:",
+    "OS",
+    " Checksum 1: 48A0 [OK]",
+    " Checksum 2: 1A15 [OK]"
+  ]
+}

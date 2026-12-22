@@ -1,0 +1,14 @@
+{
+  "file": "v6-98-05-truncated.bin",
+  "size": 327680,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "a23572e55d54bbf215f7573cc7f007cd8ea93474db9ed6d4c07b220be6e27bf1"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

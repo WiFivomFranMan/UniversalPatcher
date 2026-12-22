@@ -1,0 +1,14 @@
+{
+  "file": "unknown-zero-2m.bin",
+  "size": 2097152,
+  "configFile": "Unknown",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "5647f05ec18958947d32874eeb788fa396a05d0bab7c1b71f112ceb7e9b31eee"
+  },
+  "log": [
+    "Fixing Checksums:"
+  ]
+}

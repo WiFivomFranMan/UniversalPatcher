@@ -1,0 +1,42 @@
+{
+  "file": "mask-f0-badsum.bin",
+  "size": 32768,
+  "configFile": "$F0",
+  "os": "Unknown",
+  "segments": [
+    {
+      "name": "ENGINE data",
+      "hidden": false,
+      "missing": false,
+      "pn": "",
+      "ver": "",
+      "segNr": "",
+      "address": "0000 - 7FFF",
+      "swapAddress": "0000 - 7FFF",
+      "size": "8000",
+      "swapSize": "8000",
+      "cs1": "6E04",
+      "cs1Calc": "6DFA",
+      "cs2": "",
+      "cs2Calc": "D3692E1A",
+      "cs1Ok": false,
+      "cs2Ok": null,
+      "cvn": "D3692E1A",
+      "stock": "[n/a]",
+      "extraInfo": " MASK: F0",
+      "eepromKey": ""
+    }
+  ],
+  "fixed": {
+    "needFix": true,
+    "sha256": "e07a3010a09d72df7320d4390a83b1c7924373665350e9ba897a02c2d9d161e6"
+  },
+  "log": [
+    "Creating Platform config: $F0-platform.xml [OK]",
+    "Loading file: $F0.xml [OK]",
+    "Fixing Checksums:",
+    "ENGINE data",
+    " Checksum 1: 6E04 => 6DFA [Fixed]",
+    " Checksum 2: D3692E1A [Not saved]"
+  ]
+}

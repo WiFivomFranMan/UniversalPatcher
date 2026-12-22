@@ -1,0 +1,15 @@
+{
+  "file": "e40-multimatch.bin",
+  "size": 1048576,
+  "configFile": "",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "abb9b243bc5bb899fcd227223faf02086c4acaeedb92ef97c7c584020205fe43"
+  },
+  "log": [
+    "Illegal characters in path.",
+    "Fixing Checksums:"
+  ]
+}

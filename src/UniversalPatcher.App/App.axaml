@@ -1,0 +1,31 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="UniversalPatcher.App.App"
+             Name="Universal Patcher"
+             RequestedThemeVariant="Default">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+  </Application.Styles>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="OkBrush" Color="#1B7F3B" />
+          <SolidColorBrush x:Key="FailBrush" Color="#B3261E" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#5F6368" />
+          <SolidColorBrush x:Key="LineBrush" Color="#D9DCE1" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#F5F6F8" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="OkBrush" Color="#6DD58C" />
+          <SolidColorBrush x:Key="FailBrush" Color="#F2B8B5" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#A8ADB4" />
+          <SolidColorBrush x:Key="LineBrush" Color="#3A3E45" />
+          <SolidColorBrush x:Key="PanelBrush" Color="#24272C" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace</FontFamily>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

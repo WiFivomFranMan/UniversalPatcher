@@ -1,0 +1,100 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:UniversalPatcher.App"
+        x:Class="UniversalPatcher.App.MainWindow"
+        x:DataType="local:MainViewModel"
+        Title="{Binding Title}"
+        Width="1180" Height="760" MinWidth="640" MinHeight="420"
+        DragDrop.AllowDrop="True">
+  <Window.Styles>
+    <Style Selector="DataGridCell">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="30" />
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource MonoFont}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="12,0" />
+    </Style>
+    <Style Selector="TextBlock.ok"><Setter Property="Foreground" Value="{DynamicResource OkBrush}" /></Style>
+    <Style Selector="TextBlock.fail">
+      <Setter Property="Foreground" Value="{DynamicResource FailBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.bold"><Setter Property="FontWeight" Value="Bold" /></Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource LineBrush}">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4" VerticalAlignment="Center">
+          <TextBlock x:Name="FileNameText" Text="{Binding Report.FileName, FallbackValue='No file open'}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="SummaryText" Text="{Binding Summary}" IsVisible="{Binding HasFile}" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+          <TextBlock x:Name="ChecksumText" Text="{Binding ChecksumSummary}" IsVisible="{Binding HasSegments}" TextWrapping="Wrap"
+                     Classes.ok="{Binding ChecksumsOk}" Classes.fail="{Binding ChecksumsFailed}" />
+        </StackPanel>
+        <Button x:Name="OpenButton" Grid.Column="1" Classes="accent" Content="Open bin file…" Click="OnOpenClick" IsEnabled="{Binding CanOpen}"
+                HotKey="{OnPlatform Ctrl+O, macOS=Cmd+O}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Padding="16,6" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
+      <TextBlock x:Name="StatusText" Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+    </Border>
+
+    <Grid RowDefinitions="2*,5,*">
+      <Panel>
+        <TextBlock IsVisible="{Binding !HasFile}" Text="Open a bin file, or drop one here, to see its segments and checksums."
+                   HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="24"
+                   Foreground="{DynamicResource MutedBrush}" />
+        <TextBlock x:Name="NotRecognisedText" IsVisible="{Binding NotRecognised}"
+                   Text="{Binding NotRecognisedText}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="24" />
+        <DockPanel IsVisible="{Binding HasSegments}">
+          <TextBlock DockPanel.Dock="Bottom" Text="{Binding MissingText}" Margin="16,8" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
+                     IsVisible="{Binding MissingText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <DataGrid x:Name="SegmentGrid" ItemsSource="{Binding Rows}" IsReadOnly="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
+                    GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Segment" Binding="{Binding Name}" FontWeight="SemiBold" Width="Auto" />
+              <DataGridTextColumn Header="Part number" Binding="{Binding PartNumber}" Width="Auto" />
+              <DataGridTextColumn Header="Version" Binding="{Binding Version}" Width="Auto" />
+              <DataGridTextColumn Header="Nr" Binding="{Binding SegmentNumber}" Width="Auto" />
+              <DataGridTemplateColumn Header="Checksum 1" Width="Auto" SortMemberPath="Checksum1.Text">
+                <DataTemplate x:DataType="local:SegmentRow">
+                  <TextBlock Text="{Binding Checksum1.Text}" Classes="mono" Classes.ok="{Binding Checksum1.IsOk}" Classes.fail="{Binding Checksum1.IsFail}" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Checksum 2" Width="Auto" SortMemberPath="Checksum2.Text">
+                <DataTemplate x:DataType="local:SegmentRow">
+                  <TextBlock Text="{Binding Checksum2.Text}" Classes="mono" Classes.ok="{Binding Checksum2.IsOk}" Classes.fail="{Binding Checksum2.IsFail}" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="CVN" Binding="{Binding Cvn}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+              <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="Auto" />
+              <DataGridTextColumn Header="Size (hex)" Binding="{Binding Size}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+              <DataGridTextColumn Header="Address" Binding="{Binding Address}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+              <DataGridTextColumn Header="Details" Binding="{Binding Notes}" Width="Auto" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </Panel>
+
+      <GridSplitter Grid.Row="1" Background="{DynamicResource LineBrush}" />
+
+      <ScrollViewer x:Name="LogScroll" Grid.Row="2" Background="{DynamicResource PanelBrush}">
+        <ItemsControl x:Name="LogList" ItemsSource="{Binding Log}" Margin="16,8">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="local:LogLine">
+              <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" Classes.bold="{Binding IsBold}" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</Window>

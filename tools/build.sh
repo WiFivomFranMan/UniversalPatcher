@@ -33,25 +33,40 @@ rm -rf "artifacts/publish/$rid"
 
 echo "== Start the published program"
 runner=()
-if [ "${rid%%-*}" = linux ] && [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
-  command -v xvfb-run > /dev/null || { echo "No display: install xvfb to test starting the program." >&2; exit 1; }
-  runner=(xvfb-run -a)
+no_display=
+case "$rid" in
+  linux-*)
+    if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+      if command -v xvfb-run > /dev/null; then runner=(xvfb-run -a); else no_display="no display and no xvfb"; fi
+    fi ;;
+  osx-*)
+    # Over SSH a window can only open when the same user is logged in at the screen.
+    [ "$(stat -f %Su /dev/console)" = "$(id -un)" ] || no_display="$(id -un) is not logged in at the screen" ;;
+esac
+if [ -n "$no_display" ]; then
+  started="NOT TESTED ($no_display)"
+else
+  log=artifacts/start-$rid.log
+  ${runner[@]+"${runner[@]}"} "$out/UniversalPatcher" > "$log" 2>&1 &
+  pid=$!
+  sleep 10
+  if ! kill -0 "$pid" 2> /dev/null; then
+    cat "$log" >&2
+    echo "The program exited within 10 seconds of starting." >&2
+    exit 1
+  fi
+  kill "$pid" 2> /dev/null || true
+  wait "$pid" 2> /dev/null || true
+  started="still running after 10 seconds"
 fi
-log=artifacts/start-$rid.log
-${runner[@]+"${runner[@]}"} "$out/UniversalPatcher" > "$log" 2>&1 &
-pid=$!
-sleep 10
-if ! kill -0 "$pid" 2> /dev/null; then
-  cat "$log" >&2
-  echo "The program exited within 10 seconds of starting." >&2
-  exit 1
-fi
-kill "$pid" 2> /dev/null || true
-wait "$pid" 2> /dev/null || true
-echo "Still running after 10 seconds, stopped again."
+echo "$started"
 
 echo "== Package"
 mkdir -p artifacts/packages
 package=artifacts/packages/UniversalPatcher-$rid.tar.gz
 tar -czf "$package" -C "artifacts/publish/$rid" UniversalPatcher
 ls -l "$package"
+
+echo "== Finished on $rid"
+echo "Tests and roadmap check: passed"
+echo "Starting the program:    $started"

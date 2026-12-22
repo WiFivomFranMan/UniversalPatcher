@@ -82,8 +82,8 @@ engine:UniversalPatcher.Analyzer,todo,class,Source/DataLogger/Analyzer.cs,,,,Ana
 engine:UniversalPatcher.Analyzer.AnalyzerData,todo,class : EventArgs,Source/DataLogger/Analyzer.cs,,,,AnalyzerData,Source/DataLogger/Analyzer.cs:43,14,8552e9ea6b,,,,,
 engine:UniversalPatcher.Analyzer.IdName,todo,class,Source/DataLogger/Analyzer.cs,,,,IdName,Source/DataLogger/Analyzer.cs:57,16,c37a04163b,,,,,
 engine:UniversalPatcher.Analyzer.VPWRow,todo,class,Source/DataLogger/Analyzer.cs,,,,VPWRow,Source/DataLogger/Analyzer.cs:32,10,8c4911cc6a,,,,,
-engine:UniversalPatcher.AutoDetect,done,class,Source/AutoDetect.cs,,,,AutoDetect,Source/AutoDetect.cs:12,203,90cc6982a1,UniversalPatcher.AutoDetect,SegmentTests.Matches_the_original,,90cc6982a1,
-engine:UniversalPatcher.AutoDetect.DetectGroup,done,struct,Source/AutoDetect.cs,,,,DetectGroup,Source/AutoDetect.cs:14,6,da4f7a22e0,UniversalPatcher.AutoDetect.DetectGroup,SegmentTests.Matches_the_original,,da4f7a22e0,
+engine:UniversalPatcher.AutoDetect,done,class,Source/AutoDetect.cs,,,,AutoDetect,Source/AutoDetect.cs:12,203,90cc6982a1,UniversalPatcher.AutoDetect,SegmentTests.Matches_the_original,,90cc6982a1,"Test: opens every recorded image through PcmFile, which finds the platform with AutoDetect, and compares the platform with the original's."
+engine:UniversalPatcher.AutoDetect.DetectGroup,done,struct,Source/AutoDetect.cs,,,,DetectGroup,Source/AutoDetect.cs:14,6,da4f7a22e0,UniversalPatcher.AutoDetect.DetectGroup,SegmentTests.Matches_the_original,,da4f7a22e0,"Test: opens every recorded image through PcmFile, which finds the platform with AutoDetect. This is where AutoDetect keeps the rules it is matching."
 engine:UniversalPatcher.AvtDevice,todo,class : SerialDevice,Source/DataLogger/Devices/AvtDevice.cs,,,,AvtDevice,Source/DataLogger/Devices/AvtDevice.cs:20,503,371e75cfd7,,,,,
 engine:UniversalPatcher.BaseRegInfo,todo,class,Source/TableSeekGenerator.cs,,,,BaseRegInfo,Source/TableSeekGenerator.cs:228,10,34f53fea67,,,,,
 engine:UniversalPatcher.BaseRegInit,todo,class,Source/TableSeekGenerator.cs,,,,BaseRegInit,Source/TableSeekGenerator.cs:219,7,e7ab11f7f8,,,,,
@@ -108,8 +108,8 @@ engine:UniversalPatcher.CpuDetector,todo,class,Source/TableSeekGenerator.cs,,,,C
 engine:UniversalPatcher.CpuDetector.Arch,todo,class,Source/TableSeekGenerator.cs,,,,Arch,Source/TableSeekGenerator.cs:4001,13,51ffaf43c3,,,,,
 engine:UniversalPatcher.CpuDetector.Sig,todo,class,Source/TableSeekGenerator.cs,,,,Sig,Source/TableSeekGenerator.cs:3993,7,37eb80fbe3,,,,,
 engine:UniversalPatcher.CpuGuess,todo,class,Source/TableSeekGenerator.cs,,,,CpuGuess,Source/TableSeekGenerator.cs:3981,9,8ce7912558,,,,,
-engine:UniversalPatcher.Crc16,done,class,Source/Crc.cs,,,,Crc16,Source/Crc.cs:8,47,27ecefcd90,UniversalPatcher.Crc16,SegmentTests.Matches_the_original,,27ecefcd90,
-engine:UniversalPatcher.Crc32,done,class,Source/Crc.cs,,,,Crc32,Source/Crc.cs:56,45,e3fbe10355,UniversalPatcher.Crc32,SegmentTests.Matches_the_original,,e3fbe10355,
+engine:UniversalPatcher.Crc16,done,class,Source/Crc.cs,,,,Crc16,Source/Crc.cs:8,47,27ecefcd90,UniversalPatcher.Crc16,SegmentTests.Matches_the_original,,27ecefcd90,Test: opens every recorded image through PcmFile and compares every checksum with the original's. Many platform files use CRC-16.
+engine:UniversalPatcher.Crc32,done,class,Source/Crc.cs,,,,Crc32,Source/Crc.cs:56,45,e3fbe10355,UniversalPatcher.Crc32,SegmentTests.Matches_the_original,,e3fbe10355,Test: opens every recorded image through PcmFile and compares every checksum with the original's. Some platform files use CRC-32.
 engine:UniversalPatcher.CvnDB,todo,class,Source/CvnDB.cs,,,,CvnDB,Source/CvnDB.cs:15,114,19d0be6f5c,,,,,
 engine:UniversalPatcher.DBC,todo,class,Source/DBC.cs,,,,DBC,Source/DBC.cs:12,333,6abe7032cd,,,,,
 engine:UniversalPatcher.DBC.DBCDescription,todo,class,Source/DBC.cs,,,,DBCDescription,Source/DBC.cs:49,7,ce0ca27e3f,,,,,
@@ -233,7 +233,7 @@ engine:UniversalPatcher.MessageReceiver,todo,class,Source/DataLogger/MessageRece
 engine:UniversalPatcher.MockDevice,todo,class : Device,Source/DataLogger/Devices/MockDevice.cs,,,,MockDevice,Source/DataLogger/Devices/MockDevice.cs:16,163,2de7f9e977,,,,,
 engine:UniversalPatcher.Mode,todo,class,Source/DataLogger/VPW.cs,,,,Mode,Source/DataLogger/VPW.cs:133,19,a2d76abf2e,,,,,
 engine:UniversalPatcher.MsgEventparameter,todo,class : EventArgs,Source/DataLogger/Devices/Device.cs,,,,MsgEventparameter,Source/DataLogger/Devices/Device.cs:35,8,a7cf994f9e,,,,,
-engine:UniversalPatcher.Ngc3Checksum,done,class,Source/Ngc3Checksum.cs,,,,Ngc3Checksum,Source/Ngc3Checksum.cs:13,109,e392406d5f,UniversalPatcher.Ngc3Checksum,SegmentTests.Matches_the_original,,e392406d5f,
+engine:UniversalPatcher.Ngc3Checksum,done,class,Source/Ngc3Checksum.cs,,,,Ngc3Checksum,Source/Ngc3Checksum.cs:13,109,e392406d5f,UniversalPatcher.Ngc3Checksum,SegmentTests.Matches_the_original,,e392406d5f,"Test: opens every recorded image through PcmFile, the NGC3 images among them, and compares the checksums and the fixed bytes with the original's."
 engine:UniversalPatcher.NgcKeys,todo,class,Source/DataLogger/NgcKeys.cs,,,,NgcKeys,Source/DataLogger/NgcKeys.cs:8,45,ade777b7f9,,,,,
 engine:UniversalPatcher.OBDConnection,todo,class,Source/DataLogger/OBDConnection.cs,,,,OBDConnection,Source/DataLogger/OBDConnection.cs:16,32,f44c7aee2d,,,,,
 engine:UniversalPatcher.OBDMessage,todo,class,Source/DataLogger/OBDMessage.cs,,,,OBDMessage,Source/DataLogger/OBDMessage.cs:18,147,1b059aa958,,,,,
@@ -243,10 +243,10 @@ engine:UniversalPatcher.OBDXProDevice,todo,class : SerialDevice,Source/DataLogge
 engine:UniversalPatcher.ObdEmu,todo,class,Source/DataLogger/ObdEmu.cs,,,,ObdEmu,Source/DataLogger/ObdEmu.cs:11,97,a8b4e74cc6,,,,,
 engine:UniversalPatcher.ObdEmu.OBDResponse,todo,class,Source/DataLogger/ObdEmu.cs,,,,OBDResponse,Source/DataLogger/ObdEmu.cs:23,5,a78d0fae36,,,,,
 engine:UniversalPatcher.OlsTables,todo,class,Source/OlsTables.cs,,,,OlsTables,Source/OlsTables.cs:12,180,ef872c27c4,,,,,
-engine:UniversalPatcher.PcmFile,partial,class,Source/PcmFile.cs,,,,PcmFile,Source/PcmFile.cs:16,3055,0ccaa55c40,UniversalPatcher.PcmFile,,,,"Opening a bin, segment info and checksum fix match the original. Other members are not compared yet."
-engine:UniversalPatcher.PcmFile.AltTableData,todo,class,Source/PcmFile.cs,,,,AltTableData,Source/PcmFile.cs:157,14,bf38d4ec9f,,,,,
-engine:UniversalPatcher.PcmFile.V6Table,todo,struct,Source/PcmFile.cs,,,,V6Table,Source/PcmFile.cs:139,5,3b369954ec,,,,,
-engine:UniversalPatcher.PcmFile.osAddresses,todo,class,Source/PcmFile.cs,,,,osAddresses,Source/PcmFile.cs:145,11,31d9f9c3db,,,,,
+engine:UniversalPatcher.PcmFile,partial,class,Source/PcmFile.cs,,,,PcmFile,Source/PcmFile.cs:16,3068,0ccaa55c40,UniversalPatcher.PcmFile,,,,"Opening a bin, segment info and checksum fix match the original. Other members are not compared yet."
+engine:UniversalPatcher.PcmFile.AltTableData,todo,class,Source/PcmFile.cs,,,,AltTableData,Source/PcmFile.cs:165,14,bf38d4ec9f,,,,,
+engine:UniversalPatcher.PcmFile.V6Table,todo,struct,Source/PcmFile.cs,,,,V6Table,Source/PcmFile.cs:147,5,3b369954ec,,,,,
+engine:UniversalPatcher.PcmFile.osAddresses,todo,class,Source/PcmFile.cs,,,,osAddresses,Source/PcmFile.cs:153,11,31d9f9c3db,,,,,
 engine:UniversalPatcher.PcmPlatform,partial,class,Source/PcmPlatform.cs,,,,PcmPlatform,Source/PcmPlatform.cs:8,13,38655dbdc9,UniversalPatcher.PcmPlatform,,,,"Opening a bin, segment info and checksum fix match the original. Other members are not compared yet."
 engine:UniversalPatcher.PhzFile,partial,class,Source/PhzFile.cs,,,,PhzFile,Source/PhzFile.cs:23,338,d934591008,UniversalPatcher.PhzFile,,,,"Opening a bin, segment info and checksum fix match the original. Other members are not compared yet."
 engine:UniversalPatcher.PhzFile.Controller,todo,class,Source/PhzFile.cs,,,,Controller,Source/PhzFile.cs:30,14,9b163bfac5,,,,,
@@ -393,7 +393,7 @@ engine:UniversalPatcher.frmTableVisDouble2.DGROW,todo,class,Source/frmTableVisDo
 engine:UniversalPatcher.frmTableVisDouble2.HexData,todo,struct,Source/frmTableVisDouble_HexView.cs,frmTableVisDouble2,,,HexData,Source/frmTableVisDouble_HexView.cs:105,12,2e1817f4bf,,,,,
 engine:UniversalPatcher.frmTableVisDouble2.VisSettings,todo,class,Source/frmTableVisDouble_HexView.cs,frmTableVisDouble2,,,VisSettings,Source/frmTableVisDouble_HexView.cs:39,65,cfd2cc6082,,,,,
 engine:UniversalPatcher.frmVisualSegments.SegBlock,todo,struct,Source/frmVisualSegments.cs,frmVisualSegments,,,SegBlock,Source/frmVisualSegments.cs:22,7,64f5e573b1,,,,,
-engine:Upatcher,todo,class,Source/PatcherFunctions.cs,,,,Upatcher,Source/PatcherFunctions.cs:23,3120,f22708cc2c,,,,,
+engine:Upatcher,todo,class,Source/PatcherFunctions.cs,,,,Upatcher,Source/PatcherFunctions.cs:23,3128,f22708cc2c,,,,,
 engine:Upatcher.AddressData,todo,struct,Source/PatcherFunctions.cs,,,,AddressData,Source/PatcherFunctions.cs:438,7,3b27719bf7,,,,,
 engine:Upatcher.Block,todo,struct,Source/PatcherFunctions.cs,,,,Block,Source/PatcherFunctions.cs:147,5,5856159ac8,,,,,
 engine:Upatcher.CVN,todo,class,Source/PatcherFunctions.cs,,,,CVN,Source/PatcherFunctions.cs:126,21,f16748ee6c,,,,,
@@ -404,7 +404,7 @@ engine:Upatcher.DtcCode,todo,class,Source/PatcherFunctions.cs,,,,DtcCode,Source/
 engine:Upatcher.ExtraOffsetKeymap,todo,class,Source/PatcherFunctions.cs,,,,ExtraOffsetKeymap,Source/PatcherFunctions.cs:70,10,1e30998844,,,,,
 engine:Upatcher.FileType,todo,class,Source/PatcherFunctions.cs,,,,FileType,Source/PatcherFunctions.cs:458,13,7e2923567d,,,,,
 engine:Upatcher.FiletypeFolder,todo,class,Source/PatcherFunctions.cs,,,,FiletypeFolder,Source/PatcherFunctions.cs:452,5,28ee8f2cf9,,,,,
-engine:Upatcher.LoggerClass,todo,class,Source/PatcherFunctions.cs,,,,LoggerClass,Source/PatcherFunctions.cs:2910,22,5dda3855e1,,,,,
+engine:Upatcher.LoggerClass,todo,class,Source/PatcherFunctions.cs,,,,LoggerClass,Source/PatcherFunctions.cs:2918,22,5dda3855e1,,,,,
 engine:Upatcher.OBD2Code,todo,class,Source/PatcherFunctions.cs,,,,OBD2Code,Source/PatcherFunctions.cs:394,9,f6f49011a7,,,,,
 engine:Upatcher.Patch,todo,class,Source/PatcherFunctions.cs,,,,Patch,Source/PatcherFunctions.cs:116,9,c4193ab8a7,,,,,
 engine:Upatcher.PidInfo,todo,class,Source/PatcherFunctions.cs,,,,PidInfo,Source/PatcherFunctions.cs:472,26,028c7312b2,,,,,

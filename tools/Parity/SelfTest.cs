@@ -55,10 +55,17 @@ public static class SelfTest
         """;
     private const string Engine = """
         namespace UniversalPatcher {
-          public class Engine { public event System.EventHandler Updated; public int Run() { return 1 + 1; } }
+          public class Engine { public event System.EventHandler Updated; public int Run() { return Count + 1; } }
           public class UpatcherSettings { public bool DebugOn { get; set; } }
+          public class Native {
+            [DllImport("KERNEL32", SetLastError = true)] private static extern IntPtr LoadLibrary(string file);
+            [DllImport("kernel32.dll")] private static extern IntPtr GetProcAddress(IntPtr module, string name);
+            [DllImport("user32.dll")] private static extern int Unused(int n);
+            public Native() { IntPtr m = LoadLibrary("uptools.dll"); search = Bind(GetProcAddress(m, "CheckSumSearch")); }
+          }
         }
         """;
+    private const string Cpp = "bool CheckSumSearch(int from)\n{\n#pragma EXPORT\n  return from > 1;\n}\n";
     private const string Startup = """
         public class Upatcher {
           public static void Startup(string[] args) { if (args[0].ToLower().Contains("tourist")) { Mode = 0; } }
@@ -86,7 +93,7 @@ public static class SelfTest
           public void Opens() { var vm = new MainViewModel(); vm.Run(); Assert.Single(vm.Files); }
         }
         """;
-    private const string Rules = "milestone,match,area\nM0,group:FrmDemo,Demo\nM1,engine:*,Engine\nM1,setting:*,Settings\nM1,cli:*,Command line\n";
+    private const string Rules = "milestone,match,area\nM0,group:FrmDemo,Demo\nM1,engine:*,Engine\nM1,setting:*,Settings\nM1,cli:*,Command line\nM1,native:*,Native code\n";
 
     private static Repo Fixture(Action<Repo>? change = null, Action<List<Row>>? ledger = null)
     {
@@ -99,6 +106,7 @@ public static class SelfTest
             r.Files["Source/frmDemo.resx"] = Resx;
             r.Files["Source/Engine.cs"] = Engine;
             r.Files["Source/PatcherFunctions.cs"] = Startup;
+            r.Files["UpTools/Search.cpp"] = Cpp;
             r.Files["src/App/MainViewModel.cs"] = NewCodeText;
             r.Files["src/App/MainWindow.axaml"] = View;
             r.Files["tests/OpenTests.cs"] = TestCode;
@@ -140,6 +148,13 @@ public static class SelfTest
         }
         void Src(Repo r, string body) => r.Files["src/App/Extra.cs"] = "using System;\nnamespace Up.App { public class Extra {\n" + body + "\n} }";
         void Xaml(Repo r, string body) => r.Files["src/App/Extra.axaml"] = "<Window xmlns=\"https://github.com/avaloniaui\" xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">" + body + "</Window>";
+        // A shared file as the new build compiles it, with the given lines in the body of Run().
+        void Shared(Repo r, string body)
+        {
+            r.Files["src/Core/Core.csproj"] = "<Project><PropertyGroup><DefineConstants>$(DefineConstants);CROSSPLATFORM</DefineConstants></PropertyGroup><ItemGroup><Compile Include=\"../../Source/Engine.cs\" /></ItemGroup></Project>";
+            r.Files["Source/Engine.cs"] = Engine.Replace("return Count + 1;", "\n" + body + "\n");
+        }
+        void Test(Repo r, string body, string helper = "") => r.Files["tests/OpenTests.cs"] = "public class OpenTests { [Fact, Trait(\"Parity\", \"" + Open + "\")] public void Opens() { " + body + " } " + helper + " }";
         void Item(List<Row> rows, Action<Row> edit, string id = Open) => edit(rows.Single(x => x.Id == id));
 
         // The inventory sees every way features are wired.
@@ -158,6 +173,11 @@ public static class SelfTest
         Has("engine:UniversalPatcher.Engine", _ => true);
         Has("setting:DebugOn", r => r.Text == "bool");
         Has("cli:arg0/tourist", _ => true);
+        Has("native:UpTools.dll/CheckSumSearch>Native", r => r.Event == "" && r.Handler == "CheckSumSearch");
+        Has("native:kernel32.dll/LoadLibrary>Native", r => r.Event == "" && r.Control == "kernel32.dll");
+        Has("native:user32.dll/Unused>Native", r => r.Event == Inventory.NeverCalled);
+        string NativeHash(string cpp) => Inventory.Build(Fixture(r => r.Files["UpTools/Search.cpp"] = cpp)).rows.Single(r => r.Id == "native:UpTools.dll/CheckSumSearch>Native").Hash;
+        Report("a change in the C++ source shows", NativeHash(Cpp) != NativeHash(Cpp.Replace("> 1", "> 2")), "same hash");
         Report("inventory ignores arithmetic +=", !inv.Keys.Any(k => k.Contains("total")), "total += Count was taken for an event");
         var shifted = Fixture(r => r.Files["Source/frmDemo.cs"] = "\n\n// moved\n" + Form.Replace("\n", "\r\n"));
         Report("ids and hashes ignore line numbers, comments and line endings",
@@ -177,10 +197,47 @@ public static class SelfTest
         Accept("legacy code linked into src/ counts and is not scanned for stubs", r =>
         {
             r.Files["src/Core/Core.csproj"] = "<Project><ItemGroup><Compile Include=\"../../Source/Engine.cs\" /></ItemGroup></Project>";
-            r.Files["Source/Engine.cs"] = Engine.Replace("return 1 + 1;", "/* TODO */ return 1 + 1;");
+            r.Files["Source/Engine.cs"] = Engine.Replace("return Count + 1;", "/* TODO */ return Count + 1;");
             r.Files["tests/EngineTests.cs"] = "public class EngineTests { [Fact, Trait(\"Parity\", \"engine:UniversalPatcher.Engine\")] public void Runs() => Verify(new Engine().Run()); private void Verify(int n) { Assert.Equal(2, n); } }";
         }, l => Item(l, x => { x.Status = "done"; x.Impl = "UniversalPatcher.Engine"; x.Test = "EngineTests.Runs"; }, "engine:UniversalPatcher.Engine"));
         Accept("written-down exception", r => { Src(r, "/// <summary>Replaces the $file placeholder.</summary>\npublic int A() { return B(); }"); r.Files[Repo.AllowFile] = "file,code,contains,reason\nsrc/App/Extra.cs,C02,$file placeholder,describes a text token in the flash command line\n"; });
+        Accept("override with a fixed value, written down", r =>
+        {
+            Src(r, "public override bool CanSeek() => false;");
+            r.Files[Repo.AllowFile] = "file,code,contains,reason\nsrc/App/Extra.cs,C11,override bool CanSeek,the base class asks for this and the stream cannot seek\n";
+        });
+        Accept("real work next to texts, guards and fixed values", r => Src(r, """
+            [RelayCommand] private void Save() { if (busy) return; Write(name); Status = $"Saved {name}"; }
+            [RelayCommand] private void Describe() { Status = "Size: " + Measure(name); }
+            [RelayCommand] private void Pick() { if (!Ask()) return; }
+            public bool Has(string s) { if (s == null) return false; return names.Contains(s); }
+            public void Extract(Stream target) { target.Write(content, 0, content.Length); }
+            public AppBuilder Make() => AppBuilder.Configure<App>().LogToTrace();
+            public void ShowError(string text) { Status = "Error: " + text; }
+            """));
+        Accept("catch blocks that report, or expect one particular error", r => Src(r, """
+            public bool A() { try { B(); return C(); } catch (UnauthorizedAccessException) { return false; } }
+            public void D() { try { B(); } catch (Exception ex) { Status = ex.Message; } }
+            public async Task E() { try { await B(); } catch (OperationCanceledException) { } }
+            """));
+        Accept("test that reaches the code through a helper", r => Test(r, "Check();", "private void Check() { Assert.Single(new MainViewModel().Files); }"));
+        Accept("test that reaches the code indirectly, with an explanation", r => Test(r, "Assert.True(Click(\"Open\"));"),
+            l => Item(l, x => x.Notes = "Test: clicks the menu entry in a real window"));
+        Accept("shared file: what the original does itself, and a replacement", r => Shared(r, """
+            if (args == null) { return 0; }
+            try { Step(); } catch { }
+            #if CROSSPLATFORM
+            HostServices.Ask(1);
+            #else
+            Legacy.Ask(1);
+            #endif
+            return Count + 1;
+            """));
+        Accept("shared file: gap with an exception that names an open item", r =>
+        {
+            Shared(r, "#if CROSSPLATFORM\nthrow new PlatformNotSupportedException(\"needs the driver\");\n#else\nreturn Count + 1;\n#endif");
+            r.Files[Repo.AllowFile] = "file,code,contains,reason,item\nSource/Engine.cs,X01,needs the driver,the driver is not ported yet,setting:DebugOn\n";
+        });
 
         // One broken case per rule.
         Expect("P01", "source file listed in the original project is gone", r => { r.Files[Repo.LegacyProject] = Project.Replace("<Compile Include=\"Engine.cs\" />", "<Compile Include=\"Engine.cs\" /><Compile Include=\"Lost.cs\" />"); });
@@ -192,19 +249,20 @@ public static class SelfTest
         Expect("M02", "catch-all milestone rule", r => r.Files[Repo.MilestoneFile] = Rules + "M8,*,Rest\n");
         Expect("S01", "done without impl", null, l => Item(l, x => x.Impl = ""));
         Expect("S02", "impl does not exist", null, l => Item(l, x => x.Impl = "MainViewModel.Missing"));
-        Expect("S03", "impl returns a constant", r => Src(r, "public int Count() { return 0; }"), l => Item(l, x => x.Impl = "Extra.Count"));
+        Expect("S03", "impl returns a constant", r => { Src(r, "public void LogCount() { Logger(\"0\"); }"); Test(r, "Assert.Single(new Extra().Files);"); }, l => Item(l, x => x.Impl = "Extra.LogCount"));
         Expect("S04", "done without test", null, l => Item(l, x => x.Test = ""));
         Expect("S05", "test does not exist", null, l => Item(l, x => x.Test = "OpenTests.Missing"));
         Expect("S06", "test not marked with the id", r => r.Files["tests/OpenTests.cs"] = TestCode.Replace(", Trait(\"Parity\", \"action:FrmDemo.openMenu.Click\")", ""));
         Expect("S07", "skipped test", r => r.Files["tests/OpenTests.cs"] = TestCode.Replace("[Fact,", "[Fact(Skip = \"later\"),"));
         Expect("S08", "test asserts nothing useful", r => r.Files["tests/OpenTests.cs"] = TestCode.Replace("Assert.Single(vm.Files)", "Assert.True(true)"));
+        Expect("S08", "test that only looks at itself", r => r.Files["tests/OpenTests.cs"] = TestCode.Replace("Assert.Single(vm.Files)", "Assert.NotNull(this)"));
         Expect("S09", "original changed after verification", r => r.Files["Source/frmDemo.cs"] = Form.Replace("Open(\"x\")", "Open(\"x2\")"));
         Expect("S10", "partial without impl", null, l => Item(l, x => { x.Status = "partial"; x.Impl = ""; x.Notes = "recent files menu is missing"; }));
         Expect("S11", "partial without explanation", null, l => Item(l, x => { x.Status = "partial"; x.Notes = "wip"; }));
         Expect("S12", "blocked without reason", null, l => Item(l, x => x.Status = "blocked", "setting:DebugOn"));
         Expect("S13", "dropped without approval", null, l => Item(l, x => { x.Status = "dropped"; x.Notes = "nobody uses this one"; }, "setting:DebugOn"));
         Expect("S14", "test marked with an unknown id", r => r.Files["tests/More.cs"] = "public class More { [Fact, Trait(\"Parity\", \"action:Nope\")] public void A() { Assert.NotNull(this); } }");
-        Expect("S15", "form done while its items are open", r => r.Files["tests/More.cs"] = "public class More { [Fact, Trait(\"Parity\", \"form:FrmDemo\")] public void A() { Assert.NotNull(this); } }",
+        Expect("S15", "form done while its items are open", r => r.Files["tests/More.cs"] = "public class More { [Fact, Trait(\"Parity\", \"form:FrmDemo\")] public void A() { Assert.NotNull(new MainViewModel()); } }",
             l => Item(l, x => { x.Status = "done"; x.Impl = "MainViewModel"; x.Test = "More.A"; x.Verified = x.Hash; }, "form:FrmDemo"));
         Expect("S17", "method compiled out of the new build", r =>
         {
@@ -212,6 +270,14 @@ public static class SelfTest
             r.Files["Source/Engine.cs"] = Engine.Replace("public int Run()", "\n#if !CROSSPLATFORM\npublic int Print() { return 2 + 2; }\n#endif\npublic int Run()");
             r.Files["tests/EngineTests.cs"] = "public class EngineTests { [Fact, Trait(\"Parity\", \"engine:UniversalPatcher.Engine\")] public void Runs() { Assert.Equal(2, new Engine().Run()); } }";
         }, l => Item(l, x => { x.Status = "done"; x.Impl = "UniversalPatcher.Engine"; x.Test = "EngineTests.Runs"; }, "engine:UniversalPatcher.Engine"));
+        Expect("S18", "test of something else", r => Test(r, "Assert.Equal(4, new Calculator().Add(2, 2));"));
+        Expect("S18", "only another test in the class uses the code", r => Test(r, "Assert.Equal(4, Add(2, 2));", "[Fact] public void Other() { Assert.Single(new MainViewModel().Files); }"));
+        Expect("S18", "the test has a function of the same name", r => Test(r, "Assert.True(Open());", "private bool Open() => Add(2, 2) == 4;"));
+        Expect("S19", "window item done with engine code only", r =>
+        {
+            r.Files["src/Core/Extra.cs"] = "namespace Up.Core { public class Extra { public int A() { return B(); } } }";
+            Test(r, "Assert.Equal(4, new Extra().A());");
+        }, l => Item(l, x => x.Impl = "Extra.A"));
         Expect("C01", "NotImplementedException", r => Src(r, "public int A() { if (B()) return C(); throw new NotImplementedException(); }"));
         Expect("C02", "marker in a comment", r => Src(r, "// TODO finish\npublic int A() { return B(); }"));
         Expect("C02", "marker in a string", r => Src(r, "public string A() { return Join(\"Coming soon\"); }"));
@@ -220,6 +286,15 @@ public static class SelfTest
         Expect("C03", "command that only returns", r => Src(r, "[RelayCommand] private Task SaveAsync() => Task.CompletedTask;"));
         Expect("C03", "empty lambda handler", r => Src(r, "public void A() { button.Click += (s, e) => { }; }"));
         Expect("C04", "command that only shows a message", r => Src(r, "[RelayCommand] private void Save() { Logger(\"Saving\"); }"));
+        Expect("C04", "command that only sets a text with a name in it", r => Src(r, "[RelayCommand] private void Save() { Status = $\"Saved {name}\"; }"));
+        Expect("C04", "command that only joins a text", r => Src(r, "[RelayCommand] private void Save() { Status = \"Saved \" + Path.GetFileName(name); }"));
+        Expect("C04", "guard and a text", r => Src(r, "private void OnSave(object s, EventArgs e) { if (busy) return; Status = \"Saved\"; }"));
+        Expect("C03", "command that only throws", r => Src(r, "[RelayCommand] private void Save() { throw new InvalidOperationException(); }"));
+        Expect("C03", "command that is only a guard", r => Src(r, "[RelayCommand] private void Save() { if (HasFile) return; }"));
+        Expect("C03", "guards and a throw", r => Src(r, "[RelayCommand] private void Save() { if (busy) { return; } else if (!HasFile) throw new InvalidOperationException(); }"));
+        Expect("C05", "catch that only returns", r => Src(r, "public void A() { try { B(); } catch (Exception) { return; } }"));
+        Expect("C05", "catch that turns every error into a value", r => Src(r, "public bool A() { try { return B(); } catch { return false; } }"));
+        Expect("C05", "catch that only continues", r => Src(r, "public void A() { foreach (var f in B()) { try { C(f); } catch (Exception ex) { Debug.WriteLine(ex); continue; } } }"));
         Expect("C05", "empty catch", r => Src(r, "public void A() { try { B(); } catch { } }"));
         Expect("C06", "menu item without command", r => Xaml(r, "<Menu><MenuItem Header=\"Save\" /></Menu>"));
         Expect("C06", "button without command", r => Xaml(r, "<Button Content=\"Fix\" />"));
@@ -227,6 +302,17 @@ public static class SelfTest
         Expect("C08", "stale exception", r => r.Files[Repo.AllowFile] = "file,code,contains,reason\nsrc/App/Gone.cs,C02,something,was needed in an earlier version\n");
         Expect("C09", "empty method", r => Src(r, "public void DoEvents() { }"));
 
+        foreach (string body in new[] { "bool A() { return true; }", "int A() => 0;", "string A() => \"P01\";", "object A() { return null; }", "List<int> A() => new List<int>();", "Task<bool> A() => Task.FromResult(false);", "int A() { if (n > 3) return 1; return 0; }", "void A() { throw new InvalidOperationException(); }", "bool A => false;" })
+            Expect("C11", "fixed result: " + body, r => Src(r, "public " + body));
+        Expect("C12", "code that never runs", r => Src(r, "public int A() { return B(); C(); return D(); }"));
+        Expect("X01", "shared file: new build returns before the original's code", r => Shared(r, "#if CROSSPLATFORM\nreturn 0;\n#endif\nreturn Count + 1;"));
+        Expect("X01", "shared file: new build gives up", r => Shared(r, "#if CROSSPLATFORM\nthrow new PlatformNotSupportedException();\n#else\nreturn Count + 1;\n#endif"));
+        Expect("X01", "shared file: lines left out without a replacement", r => Shared(r, "int n = 1;\n#if !CROSSPLATFORM\nn += Count();\n#endif\nreturn n + 1;"));
+        Expect("C08", "exception for an item that is finished", r =>
+        {
+            Shared(r, "#if CROSSPLATFORM\nthrow new PlatformNotSupportedException(\"needs the driver\");\n#else\nreturn Count + 1;\n#endif");
+            r.Files[Repo.AllowFile] = "file,code,contains,reason,item\nSource/Engine.cs,X01,needs the driver,the driver is not ported yet," + Open + "\n";
+        });
         Expect("C10", "feature given up on some platforms", r => Src(r, "public int A() { if (B()) throw new PlatformNotSupportedException(\"Windows only\"); return C(); }"));
 
         Console.WriteLine($"{passed} passed, {failed} failed");

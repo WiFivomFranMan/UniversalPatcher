@@ -504,3 +504,15 @@ M5,event:Rs232Port.*,Engine: logging and serial devices
 M5,event:SerialPortService.*,Engine: logging and serial devices
 M7,event:J2534Server.*,"Engine: J2534, FTDI and GM keys"
 M1,event:Program.*,"Engine: settings, start-up and shared code"
+M3,native:UpTools.dll/*,Checksum and CPU research
+M3,native:*>ChecksumSearcher,Checksum and CPU research
+M7,native:FTD2XX.DLL/*,"Engine: J2534, FTDI and GM keys"
+M7,native:driver/*,"Engine: J2534, FTDI and GM keys"
+M7,native:gmkeylib.dll/*,"Engine: J2534, FTDI and GM keys"
+M7,native:kernel32.dll/*>FTDI,"Engine: J2534, FTDI and GM keys"
+M7,native:kernel32.dll/*>NativeMethods,"Engine: J2534, FTDI and GM keys"
+M5,native:*>LoggerUtils,Engine: logging and serial devices
+M5,native:*>frmLogger,Logger window
+M1,native:shell32.dll/*>Helpers,"Engine: settings, start-up and shared code"
+M1,native:user32.dll/*>DrawingControl,"Engine: settings, start-up and shared code"
+M1,native:kernel32.dll/*>Win32,"Engine: settings, start-up and shared code"

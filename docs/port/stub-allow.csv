@@ -1,1 +1,2 @@
-file,code,contains,reason
+file,code,contains,reason,item
+Source/DataLogger/DataLogger.cs,X01,FTDI direct access is Windows only,"Direct FTDI access is not built yet. The new build says so and points to the serial port of the adapter.",device:port/FTDI

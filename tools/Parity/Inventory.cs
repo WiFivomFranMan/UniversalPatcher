@@ -86,6 +86,7 @@ public sealed class Inventory
         inv.ScriptCommands();
         inv.Formats();
         inv.Devices();
+        inv.NativeCode();
         return (inv._rows.Values.ToList(), inv);
     }
 
@@ -613,6 +614,87 @@ public sealed class Inventory
             });
         }
     }
+
+    /// <summary>
+    /// Functions outside the original's C# source: Windows calls, libraries loaded while running, and libraries without source here.
+    /// One item per function and class that uses it, because each use has to be replaced on its own.
+    /// </summary>
+    private void NativeCode()
+    {
+        var calls = _trees.SelectMany(t => t.root.DescendantNodes().OfType<InvocationExpressionSyntax>()).ToLookup(i => Names.Last(i.Expression));
+        void Native(string library, string function, TypeEntry user, SyntaxNode at, SyntaxNode[] code, bool called, string text) => Add(new Row
+        {
+            Id = "native:" + library + "/" + function + ">" + user.Simple, Group = "_native", Form = user.Outermost.Ui != "" ? user.Outermost.Simple : "", Control = library, Event = called ? "" : NeverCalled,
+            Handler = function, Text = text, Legacy = Where(at), Hash = library == "UpTools.dll" ? Hash(Hash(code) + UpToolsSource()) : Hash(code)
+        });
+
+        foreach (var t in _types.Values)
+        {
+            // 1. [DllImport]
+            foreach (var g in t.Methods.Where(m => m.Modifiers.Any(SyntaxKind.ExternKeyword)).GroupBy(m => m.Identifier.Text))
+            {
+                var import = g.First().AttributeLists.SelectMany(l => l.Attributes).First(a => Names.Last(a.Name) == "DllImport");
+                string library = (UiModel.Constant(import.ArgumentList!.Arguments[0].Expression) ?? "?").ToLowerInvariant();
+                // A call belongs to the caller's own declaration when it has one, and to everyone's otherwise.
+                bool called = calls[g.Key].Any(c => EnclosingType(c) is { } from && (from == t || !Declares(from, g.Key)) && c.ArgumentList.Arguments.Count == g.First().ParameterList.Parameters.Count
+                    && (c.Expression is not MemberAccessExpressionSyntax m || Names.Last(m.Expression) == t.Simple));
+                Native(library.EndsWith(".dll") ? library : library + ".dll", g.Key, t, g.First(), g.ToArray<SyntaxNode>(), called, "Windows function");
+            }
+
+            // 2. LoadLibrary("x.dll") and GetProcAddress(..., "Function")
+            var own = t.Parts.SelectMany(p => p.node.Members.Where(m => m is not TypeDeclarationSyntax)).SelectMany(m => m.DescendantNodes().OfType<InvocationExpressionSyntax>()).ToList();
+            string? dll = own.Where(i => Names.Last(i.Expression) == "LoadLibrary" && i.ArgumentList.Arguments.Count == 1).Select(i => UiModel.Constant(i.ArgumentList.Arguments[0].Expression)).FirstOrDefault(s => s != null);
+            foreach (var i in own.Where(i => Names.Last(i.Expression) == "GetProcAddress" && i.ArgumentList.Arguments.Count == 2))
+            {
+                if (UiModel.Constant(i.ArgumentList.Arguments[1].Expression) is not { } function)
+                {
+                    Warnings.Add("Native function chosen while running: " + Where(i));
+                    continue;
+                }
+                // "driver" stands for a library the user's hardware brings along, such as a J2534 driver.
+                Native(LibraryName(dll), function, t, i, new SyntaxNode[] { i }, WrapperIsCalled(t, i, calls), dll == null ? "function of a vendor's driver" : "function of a library loaded while running");
+            }
+        }
+
+        // 3. Libraries the project refers to by name without a "using", so that every use shows as Library.Type.Method.
+        var references = _repo.Files.TryGetValue(Repo.LegacyProject, out string? project)
+            ? Regex.Matches(project, "<Reference Include=\"([^,\"]+)[^>]*>(?:(?!</Reference>).)*<HintPath>", RegexOptions.Singleline).Select(m => m.Groups[1].Value).ToHashSet() : new();
+        foreach (var i in calls.SelectMany(c => c).Where(i => i.Expression is MemberAccessExpressionSyntax))
+        {
+            string name = i.Expression.ToString();
+            if (references.Contains(name.Split('.')[0]) && EnclosingType(i) is { } t)
+                Native(name.Split('.')[0] + ".dll", name[(name.IndexOf('.') + 1)..], t, i, new SyntaxNode[] { i }, true, "library without source in this repository");
+        }
+
+        // What the C++ source of UpTools.dll offers has to match what the program asks for.
+        var exported = Regex.Matches(string.Join('\n', UpToolsFiles()), @"(\w+)\s*\([^)]*\)\s*\{\s*#pragma\s+EXPORT").Select(m => m.Groups[1].Value).ToHashSet();
+        var asked = _rows.Values.Where(r => r.Kind == "native" && r.Control == "UpTools.dll").Select(r => r.Handler).ToHashSet();
+        if (exported.Count > 0)
+        {
+            foreach (string f in asked.Except(exported)) Warnings.Add("UpTools.dll does not export " + f + ", which the program asks for");
+            foreach (string f in exported.Except(asked)) Warnings.Add("UpTools.dll exports " + f + ", which the program never asks for");
+        }
+    }
+
+    private static bool Declares(TypeEntry? t, string method) => t != null && (t.Methods.Any(m => m.Identifier.Text == method) || Declares(t.Outer, method));
+
+    /// <summary>The delegate a native function is stored in is used by a method that something outside its class calls. Doubtful cases count as called.</summary>
+    private bool WrapperIsCalled(TypeEntry t, InvocationExpressionSyntax binding, ILookup<string, InvocationExpressionSyntax> calls)
+    {
+        if (binding.Parent is not AssignmentExpressionSyntax a) return true;
+        string pointer = Names.Last(a.Left);
+        var binder = binding.Ancestors().OfType<MemberDeclarationSyntax>().First();
+        var users = t.Methods.Where(m => m != binder && m.DescendantNodes().OfType<IdentifierNameSyntax>().Any(n => n.Identifier.Text == pointer)).ToList();
+        // Methods of the class that call those methods use the function as well.
+        for (int i = 0; i < users.Count; i++)
+            users.AddRange(calls[users[i].Identifier.Text].Where(c => EnclosingType(c) == t).Select(c => c.Ancestors().OfType<MethodDeclarationSyntax>().FirstOrDefault()).OfType<MethodDeclarationSyntax>()
+                .Distinct().Where(m => m != binder && !users.Contains(m)).ToList());
+        return users.Count == 0 || users.Any(m => calls[m.Identifier.Text].Any(c => EnclosingType(c) != t));
+    }
+
+    private static string LibraryName(string? dll) => dll == null ? "driver" : dll.Equals("uptools.dll", StringComparison.OrdinalIgnoreCase) ? "UpTools.dll" : dll;
+    private IEnumerable<string> UpToolsFiles() => _repo.Files.Where(f => f.Key.StartsWith("UpTools/")).Select(f => f.Value);
+    private string UpToolsSource() => Regex.Replace(string.Concat(UpToolsFiles()), @"\s+", " ");
 }
 
 public static class Names

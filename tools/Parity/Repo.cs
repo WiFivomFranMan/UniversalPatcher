@@ -31,6 +31,9 @@ public sealed class Repo
     /// <summary>Conditional symbols the new projects define; shared legacy files are read the way those projects compile them.</summary>
     public HashSet<string> NewSymbols { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Conditional symbols the original project defines.</summary>
+    public HashSet<string> LegacySymbols { get; } = new(StringComparer.Ordinal);
+
     public static string FindRoot(string? start = null)
     {
         for (var dir = new DirectoryInfo(start ?? Directory.GetCurrentDirectory()); dir != null; dir = dir.Parent)
@@ -45,6 +48,7 @@ public sealed class Repo
     {
         var repo = new Repo();
         repo.AddTree(root, "Source", ".cs", ".resx", ".csproj");
+        repo.AddTree(root, "UpTools", ".cpp", ".h");
         repo.AddTree(root, "src", ".cs", ".axaml", ".xaml", ".csproj", ".props", ".targets", ".projitems");
         repo.AddTree(root, "tests", ".cs");
         repo.AddTree(root, "docs/port", ".csv");
@@ -77,6 +81,7 @@ public sealed class Repo
             .ToDictionary(k => k, StringComparer.OrdinalIgnoreCase);
         if (Files.TryGetValue(LegacyProject, out string? project))
         {
+            LegacySymbols.UnionWith(Constants(project));
             foreach (Match m in Regex.Matches(project, "<Compile\\s+Include=\"([^\"]+)\""))
             {
                 string path = "Source/" + m.Groups[1].Value.Replace('\\', '/');
@@ -93,8 +98,7 @@ public sealed class Repo
         foreach (var (path, text) in Files.Where(f => f.Key.StartsWith("src/") && Regex.IsMatch(f.Key, @"\.(csproj|props|targets|projitems)$")))
         {
             string folder = path[..(path.LastIndexOf('/') + 1)];
-            foreach (Match d in Regex.Matches(text, "<DefineConstants[^>]*>([^<]*)<"))
-                NewSymbols.UnionWith(d.Groups[1].Value.Split(';', ',').Select(s => s.Trim()).Where(s => s != "" && !s.Contains('$')));
+            NewSymbols.UnionWith(Constants(text));
             foreach (Match m in Regex.Matches(text, "<Compile\\s+(Include|Remove)=\"([^\"]+)\""))
             {
                 foreach (string part in m.Groups[2].Value.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
@@ -113,6 +117,9 @@ public sealed class Repo
             }
         }
     }
+
+    private static IEnumerable<string> Constants(string project) => Regex.Matches(project, "<DefineConstants[^>]*>([^<]*)<")
+        .SelectMany(d => d.Groups[1].Value.Split(';', ',')).Select(s => s.Trim()).Where(s => s != "" && !s.Contains('$'));
 
     public static string Normalize(string path)
     {

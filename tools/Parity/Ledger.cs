@@ -96,7 +96,7 @@ public static class Ledger
     public static int KindOrder(string kind) => Array.IndexOf(Kinds, kind) is var i && i >= 0 ? i : 99;
 
     public static readonly string[] Kinds =
-        { "form", "action", "control", "cli", "script", "setting", "format", "device", "method", "event", "engine" };
+        { "form", "action", "control", "cli", "script", "setting", "format", "device", "method", "event", "native", "engine" };
 
     /// <summary>Kinds a user of the application would notice, as opposed to code that is traced for completeness.</summary>
     public static readonly string[] UserFacing = { "form", "action", "control", "cli", "script", "setting", "format", "device" };

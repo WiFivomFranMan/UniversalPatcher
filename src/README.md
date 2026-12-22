@@ -33,7 +33,13 @@ dotnet run --project src/UniversalPatcher.App
 dotnet run --project src/UniversalPatcher.App -- path/to/file.bin
 ```
 
-Tests, including the window drawn off-screen (screenshots go to `artifacts/screenshots`):
+Everything at once (tests, roadmap check, package, starting the program), on the machine it runs on:
+
+```
+bash tools/build.sh
+```
+
+Only the tests, including the window drawn off-screen (screenshots go to `artifacts/screenshots`):
 
 ```
 dotnet run --project tests/UniversalPatcher.Tests

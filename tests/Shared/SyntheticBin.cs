@@ -31,6 +31,11 @@ namespace UniversalPatcher.Testing
             public string Name;         //Unique, also the bin and golden file name without extension
             public string Platform;     //xml name in autodetect.xml without extension, "" = not built from a config
             public string Variant;
+            public string Extension = ".bin";
+            public string Packing = "none";     //How the image is packed, see SyntheticPackage
+            public string With = "";    //Case name of a second image in the same file
+            public int Image;           //Which image of the file to open
+            public string FileName { get { return Name + Extension; } }
             public override string ToString() { return Name; }
         }
 
@@ -68,6 +73,28 @@ namespace UniversalPatcher.Testing
             Add(cases, "e40", "multimatch");        //Rules of e40 and p01-p59 both match
             foreach (string v in new string[] { "random-512k", "ff-1m", "zero-2m", "tiny-16b", "empty" })
                 cases.Add(new Case { Name = "unknown-" + v, Platform = "", Variant = v });
+
+            //Other file formats. The images inside are those of the cases above.
+            AddPacked(cases, "cal-p04", ".cal", "cal:0", "v6-98-05-txt");               //Every layout of the image in a .cal
+            AddPacked(cases, "cal-p01", ".cal", "cal:vinblock", "p01-p59-good");
+            AddPacked(cases, "cal-p59", ".cal", "cal:vinblock", "p01-p59-1mb");
+            AddPacked(cases, "cal-e38", ".cal", "cal:10000", "e38-good");
+            AddPacked(cases, "cal-t87a", ".cal", "cal:30000", "t43-good");              //A 2 MB image, as in T87A files
+            AddPacked(cases, "cal-e92", ".cal", "cal:40000", "e92-good");
+            AddPacked(cases, "cal-renamed", ".cal", "none", "p01-p59-good");            //A plain bin with this extension
+            AddPacked(cases, "tun-one", ".tun", "tun", "p01-p59-badsum");
+            AddPacked(cases, "tun-ecm", ".tun", "tun", "e55-good", "p01-p59-good", 0);  //2 MB + 512 KB
+            AddPacked(cases, "tun-tcm", ".tun", "tun", "e55-good", "p01-p59-good", 1);
+            AddPacked(cases, "tun-nometa", ".tun", "tun-nometa", "p01-p59-good");       //Not a valid file: only a message
+            AddPacked(cases, "phz-one", ".phz", "phz", "p01-p59-good");
+            AddPacked(cases, "phz-two", ".phz", "phz", "p01-p59-good", "t42-good", 0);  //Nobody to ask: the first one
+            AddPacked(cases, "phz-badhash", ".phz", "phz-badhash", "p01-p59-good");
+            AddPacked(cases, "ols-old", ".ols", "ols-old", "p01-p59-good", "p01-p59-badsum", 0);
+            AddPacked(cases, "ols-old-second", ".ols", "ols-old", "p01-p59-good", "p01-p59-badsum", 1);
+            AddPacked(cases, "ols-segmented", ".ols", "ols-segmented", "e38-good", "p01-p59-good", 0);
+            AddPacked(cases, "ols-segmented-second", ".ols", "ols-segmented", "e38-good", "p01-p59-good", 1);
+            AddPacked(cases, "ols-noimage", ".ols", "ols-empty", "p01-p59-good");
+            AddPacked(cases, "kp-mappack", ".kp", "ols-empty", "p01-p59-good");         //Has no image, the message says what to do
             return cases;
         }
 
@@ -78,7 +105,16 @@ namespace UniversalPatcher.Testing
             return Platforms(files).Where(p => files.Find(p + ".xml") == null).ToList();
         }
 
+        /// <summary>The file of a case: the image, packed in the format of the case</summary>
         public static byte[] Build(string xmlRoot, Case c)
+        {
+            List<byte[]> images = new List<byte[]> { BuildImage(xmlRoot, c) };
+            if (c.With.Length > 0)
+                images.Add(BuildImage(xmlRoot, Cases(xmlRoot).First(x => x.Name == c.With)));
+            return SyntheticPackage.Pack(c.Packing, images);
+        }
+
+        private static byte[] BuildImage(string xmlRoot, Case c)
         {
             if (c.Platform.Length == 0)
                 return BuildUnknown(c.Variant);
@@ -96,6 +132,12 @@ namespace UniversalPatcher.Testing
         private static void Add(List<Case> cases, string platform, string variant)
         {
             cases.Add(new Case { Name = platform.Replace("$", "mask-") + "-" + variant, Platform = platform, Variant = variant });
+        }
+
+        private static void AddPacked(List<Case> cases, string name, string extension, string packing, string image, string with = "", int open = 0)
+        {
+            Case source = cases.First(c => c.Name == image);
+            cases.Add(new Case { Name = name, Platform = source.Platform, Variant = source.Variant, Extension = extension, Packing = packing, With = with, Image = open });
         }
 
         private static List<string> Platforms(Files files)

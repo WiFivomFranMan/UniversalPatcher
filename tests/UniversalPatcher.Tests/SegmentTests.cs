@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -12,8 +13,11 @@ namespace UniversalPatcher.Tests;
 /// reported for the same image (tests/golden, recorded by tools/LegacyOracle).
 /// </summary>
 [Collection(EngineCollection.Name)]
-public sealed class SegmentTests(EngineFixture engine)
+public sealed class SegmentTests(EngineFixture engine) : IDisposable
 {
+    private readonly CultureInfo culture = CultureInfo.CurrentCulture;
+    public void Dispose() => CultureInfo.CurrentCulture = culture;
+
     public static TheoryData<string> CaseNames => new(SyntheticBin.Cases(Path.Combine(Repo.Root, "XML")).Select(c => c.Name));
 
     // An index above 2 GB, read from an empty file, fails with another error in a 32-bit program than in a 64-bit one.
@@ -34,6 +38,10 @@ public sealed class SegmentTests(EngineFixture engine)
     [Theory]
     [MemberData(nameof(CaseNames))]
     [Trait("Parity", "format:ext/bin")]
+    [Trait("Parity", "format:ext/cal")]
+    [Trait("Parity", "format:ext/ols")]
+    [Trait("Parity", "format:ext/phz")]
+    [Trait("Parity", "format:ext/tun")]
     [Trait("Parity", "engine:UniversalPatcher.AutoDetect")]
     [Trait("Parity", "engine:UniversalPatcher.AutoDetect.DetectGroup")]
     [Trait("Parity", "engine:UniversalPatcher.Crc16")]
@@ -41,11 +49,13 @@ public sealed class SegmentTests(EngineFixture engine)
     [Trait("Parity", "engine:UniversalPatcher.Ngc3Checksum")]
     public void Matches_the_original(string name)
     {
+        // Some messages have numbers in the user's format. The recordings were made with the neutral one.
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         using var expected = JsonDocument.Parse(File.ReadAllText(Path.Combine(Golden, name + ".json")));
         JsonElement original = expected.RootElement;
         using var opened = engine.OpenSynthetic(name);
         PcmFile pcm = opened.Pcm;
-        Assert.Equal(InputHashes.Value[name + ".bin"], Sha256(File.ReadAllBytes(opened.Path)));
+        Assert.Equal(InputHashes.Value[original.GetProperty("file").GetString()!], Sha256(File.ReadAllBytes(opened.Path)));
 
         var differences = new List<string>();
         void Compare(string what, JsonElement want, Func<object?> read)
@@ -60,6 +70,13 @@ public sealed class SegmentTests(EngineFixture engine)
         }
 
         Compare("size", original.GetProperty("size"), () => pcm.buf.Length);
+        // The image inside a .cal, .tun, .phz or .ols. For a plain bin that is the file, compared above.
+        if (original.TryGetProperty("openedSha256", out var openedHash))
+            Compare("opened bytes", openedHash, () => Sha256(pcm.buf));
+        if (original.TryGetProperty("maps", out var maps))
+            Assert.Equal(maps.EnumerateArray().Select(m => m.GetString()), OlsText.Maps(pcm.Ols));
+        else
+            Assert.Null(pcm.Ols);
         Compare("configFile", original.GetProperty("configFile"), () => pcm.configFile);
         Compare("os", original.GetProperty("os"), () => pcm.OS);
 
@@ -90,30 +107,7 @@ public sealed class SegmentTests(EngineFixture engine)
             Field("extraInfo", () => info!.ExtraInfo);
         }
 
-        // What the new window shows has to say the same as the engine values above.
-        BinReport report = BinReport.Create(pcm);
-        Assert.Equal(pcm.Segments.Count > 0 && pcm.segmentinfos != null, report.Recognised);
-        if (report.Recognised)
-        {
-            Assert.Equal(segments.EnumerateArray().Count(s => !s.GetProperty("missing").GetBoolean()), report.Segments.Count);
-            foreach (var (shown, segment) in report.Segments.Zip(segments.EnumerateArray()))
-            {
-                string Text(string field) => segment.GetProperty(field).GetString() is { } s && !s.StartsWith('!') ? s : "";
-                static string State(JsonElement ok) => ok.ValueKind switch { JsonValueKind.True => "Ok", JsonValueKind.False => "Fail", JsonValueKind.Null => "None", _ => "error" };
-                static string Shown(ChecksumState state) => state == ChecksumState.NotStored ? "None" : state.ToString();
-                Assert.Equal(Text("name"), shown.Name);
-                Assert.Equal(Text("pn").Trim(), shown.PartNumber);
-                Assert.Equal(Text("ver").Trim(), shown.Version);
-                Assert.Equal(Text("segNr").Trim(), shown.SegmentNumber);
-                Assert.Equal(Text("address"), shown.Address);
-                Assert.Equal(Text("size"), shown.Size);
-                Assert.Equal(Text("cvn"), shown.Cvn);
-                Assert.Equal(Text("stock"), shown.Stock);
-                Assert.Equal(Text("eepromKey").Trim(), shown.EepromKey);
-                Assert.Equal(State(segment.GetProperty("cs1Ok")).Replace("error", "None"), Shown(shown.Checksum1.State));
-                Assert.Equal(State(segment.GetProperty("cs2Ok")).Replace("error", "None"), Shown(shown.Checksum2.State));
-            }
-        }
+        CompareReport(pcm, segments.EnumerateArray().ToList(), original.GetProperty("os").GetString()!);
 
         opened.Recording = true;
         Compare("needFix", original.GetProperty("fixed").GetProperty("needFix"), () => pcm.FixCheckSums());
@@ -131,6 +125,58 @@ public sealed class SegmentTests(EngineFixture engine)
             }
         }
         Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences.Take(12)));
+    }
+
+    /// <summary>What the new window shows has to say the same as the original's engine values.</summary>
+    private static void CompareReport(PcmFile pcm, List<JsonElement> segments, string os)
+    {
+        BinReport report = BinReport.Create(pcm);
+        Assert.Equal(pcm.Segments.Count > 0 && pcm.segmentinfos != null, report.Recognised);
+        if (!report.Recognised)
+        {
+            Assert.Equal(pcm.configFile != "Unknown", report.PlatformFailed);
+            return;
+        }
+        Assert.Equal((pcm.configFile, pcm.Segments[0].Version, os), (report.Platform, report.PlatformVersion, report.OS));
+        Assert.Equal(segments.Where(s => s.GetProperty("missing").GetBoolean()).Select(s => s.GetProperty("name").GetString()), report.MissingSegments);
+        segments = segments.Where(s => !s.GetProperty("missing").GetBoolean()).ToList();
+        Assert.Equal(segments.Count, report.Segments.Count);
+        for (int i = 0; i < segments.Count; i++)
+        {
+            SegmentReport shown = report.Segments[i];
+            SegmentConfig config = pcm.Segments.Where(s => !s.Missing).ElementAt(i);
+            string Text(string field) => segments[i].GetProperty(field).GetString()!.ReplaceLineEndings("\n") is var s && s.StartsWith('!') ? "" : s;
+            Assert.Equal(
+                (Text("name"), segments[i].GetProperty("hidden").GetBoolean(), Text("pn").Trim(), Text("ver").Trim(), Text("segNr").Trim(), Text("address"), Text("size")),
+                (shown.Name, shown.Hidden, shown.PartNumber, shown.Version, shown.SegmentNumber, shown.Address, shown.Size));
+            Assert.Equal(
+                (Text("cvn"), Text("stock"), Text("eepromKey").Trim(), Text("extraInfo")),
+                (shown.Cvn, shown.Stock, shown.EepromKey, shown.ExtraInfo.ReplaceLineEndings("\n")));
+            Assert.Equal(Text("eepromKey").EndsWith("[Fail]"), shown.EepromKeyFailed);
+
+            Assert.Equal(Expected("cs1", config.Checksum1Method), (shown.Checksum1.State, shown.Checksum1.Stored, shown.Checksum1.Calculated));
+            Assert.Equal(Expected("cs2", config.Checksum2Method), (shown.Checksum2.State, shown.Checksum2.Stored, shown.Checksum2.Calculated));
+            (ChecksumState, string, string) Expected(string cs, Upatcher.CSMethod method)
+            {
+                JsonElement ok = segments[i].GetProperty(cs + "Ok");
+                string stored = Text(cs), right = Text(cs + "Calc");
+                if (method == Upatcher.CSMethod.None)
+                    return (ChecksumState.None, "", "");
+                if (ok.ValueKind == JsonValueKind.String)
+                    return (ChecksumState.Unreadable, "", "");
+                if (right == "")    // The original compares a failed calculation like any other value and calls it a mismatch.
+                    return (ChecksumState.Unreadable, ok.ValueKind == JsonValueKind.Null ? "" : stored, "");
+                return ok.ValueKind switch
+                {
+                    JsonValueKind.True => (ChecksumState.Ok, stored, right),
+                    JsonValueKind.False => (ChecksumState.Fail, stored, right),
+                    _ => (ChecksumState.NotStored, "", right)
+                };
+            }
+
+            string[] read = ["pn", "ver", "segNr", "address", "size", "extraInfo", "cvn", "stock", "cs1", "cs1Calc", "cs2", "cs2Calc"];
+            Assert.Equal(read.Any(f => segments[i].GetProperty(f).GetString()!.StartsWith('!')), shown.Error != "");
+        }
     }
 
     /// <summary>The same two replacements the recorder makes: the program folder and source line numbers.</summary>

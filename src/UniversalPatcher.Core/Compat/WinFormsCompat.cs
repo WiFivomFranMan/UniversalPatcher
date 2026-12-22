@@ -11,7 +11,6 @@ namespace System.Windows.Forms
     public static class Application
     {
         public static string StartupPath { get { return HostServices.DataRoot; } }
-        public static string ExecutablePath { get { return Environment.ProcessPath; } }
 
         /// <summary>
         /// The original ran engine work on the UI thread and pumped messages here. Hosts of this library
@@ -22,8 +21,6 @@ namespace System.Windows.Forms
 
     public static class MessageBox
     {
-        public static DialogResult Show(string text) { return Show(text, "", MessageBoxButtons.OK, MessageBoxIcon.None); }
-        public static DialogResult Show(string text, string caption) { return Show(text, caption, MessageBoxButtons.OK, MessageBoxIcon.None); }
         public static DialogResult Show(string text, string caption, MessageBoxButtons buttons) { return Show(text, caption, buttons, MessageBoxIcon.None); }
         public static DialogResult Show(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)
         {

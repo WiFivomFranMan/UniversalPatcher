@@ -57,10 +57,15 @@ public sealed class EngineFixture : IDisposable
     {
         RestoreDataFolder();
         string xml = Path.Combine(DataFolder, "XML");
-        string file = Path.Combine(DataFolder, "bins", name + ".bin");
+        var synthetic = Testing.SyntheticBin.Cases(xml).Single(c => c.Name == name);
+        string file = Path.Combine(DataFolder, "bins", synthetic.FileName);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllBytes(file, Testing.SyntheticBin.Build(xml, Testing.SyntheticBin.Cases(xml).Single(c => c.Name == name)));
-        return new OpenedBin(file);
+        File.WriteAllBytes(file, Testing.SyntheticBin.Build(xml, synthetic));
+        // A window from an earlier test would be asked which controller of a package to open.
+        var select = PhzFile.SelectControllerHandler;
+        PhzFile.SelectControllerHandler = null;
+        try { return new OpenedBin(file, synthetic.Image); }
+        finally { PhzFile.SelectControllerHandler = select; }
     }
 
     private readonly Dictionary<string, (DateTime Time, long Length)> shipped = [];
@@ -111,11 +116,11 @@ public sealed class OpenedBin : IDisposable
     public string Log => log.ToString();
     public bool Recording { get; set; } = true;
 
-    public OpenedBin(string path)
+    public OpenedBin(string path, int image = 0)
     {
         Path = path;
         Helpers.uPLogger.UpLogUpdated += Record;
-        Pcm = new PcmFile(path, true, "");
+        Pcm = new PcmFile(path, true, "", image);
         Recording = false;
     }
 

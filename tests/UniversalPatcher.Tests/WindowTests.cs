@@ -1,11 +1,21 @@
+using System.Buffers.Binary;
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Windows.Forms;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Input.Raw;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using UniversalPatcher.App;
 using Xunit;
+using Button = Avalonia.Controls.Button;
 
 namespace UniversalPatcher.Tests;
 
@@ -13,12 +23,12 @@ namespace UniversalPatcher.Tests;
 [Collection(EngineCollection.Name)]
 public sealed class WindowTests(EngineFixture engine)
 {
-    private async Task<MainWindow> ShowAsync(string? file)
+    private async Task<MainWindow> ShowAsync(string? file = null)
     {
         var window = new MainWindow();
         window.Show();
-        await window.ViewModel.InitializeAsync(engine.DataFolder);
-        Assert.True(window.ViewModel.IsReady, window.ViewModel.Status);
+        await window.ViewModel.InitializeAsync(() => engine.DataFolder);
+        Assert.Equal("Ready", Text(window, "StatusText"));
         if (file != null)
             await window.ViewModel.OpenAsync(file);
         Dispatcher.UIThread.RunJobs();
@@ -34,16 +44,173 @@ public sealed class WindowTests(EngineFixture engine)
         frame.Save(Path.Combine(folder, name + ".png"), new PngBitmapEncoderOptions());
     }
 
-    private static T Find<T>(Window window, string name) where T : Control =>
+    private static T Find<T>(Window window, string name) where T : Avalonia.Controls.Control =>
         window.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
+    private static string Text(Window window, string name) => Find<TextBlock>(window, name).Text ?? "";
+    private static string[] LogOnScreen(Window window) =>
+        Find<ItemsControl>(window, "LogList").GetVisualDescendants().OfType<SelectableTextBlock>().Select(t => t.Text ?? "").ToArray();
+
+    /// <summary>What one cell of the segment list shows, found by its column's title.</summary>
+    private static TextBlock Cell(DataGrid grid, SegmentRow row, string header)
+    {
+        var column = grid.Columns.Single(c => (string)c.Header == header);
+        grid.ScrollIntoView(row, column);
+        Dispatcher.UIThread.RunJobs();
+        var content = column.GetCellContent(row)!;
+        return content as TextBlock ?? content.GetVisualDescendants().OfType<TextBlock>().Single();
+    }
+
+    private static void Click(Window window, Visual target)
+    {
+        Point centre = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
+        window.MouseDown(centre, MouseButton.Left);
+        window.MouseUp(centre, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    /// <summary>Lets the window work until something is true, as handlers cannot be awaited from outside.</summary>
+    private static async Task Until(Func<bool> done, string what)
+    {
+        for (var end = DateTime.UtcNow.AddSeconds(30); !done(); await Task.Delay(10))
+            Assert.True(DateTime.UtcNow < end, "Still waiting: " + what);
+        Dispatcher.UIThread.RunJobs();
+    }
 
     [AvaloniaFact]
     public async Task Empty_window_offers_to_open_a_file()
     {
-        var window = await ShowAsync(null);
+        var window = await ShowAsync();
         Assert.True(Find<Button>(window, "OpenButton").IsEffectivelyEnabled);
-        Assert.Equal("No file open", Find<TextBlock>(window, "FileNameText").Text);
+        Assert.Equal("No file open", Text(window, "FileNameText"));
         Screenshot(window, "start");
+        window.Close();
+    }
+
+    // ---------------------------------------------------------------- opening files
+
+    /// <summary>What a file picker or another program hands over. Avalonia does not let other code implement this interface directly.</summary>
+    public class FakeFile : DispatchProxy
+    {
+        private Uri uri = null!;
+        public static IStorageFile At(string pathOrUri)
+        {
+            var file = Create<IStorageFile, FakeFile>();
+            ((FakeFile)(object)file).uri = new Uri(pathOrUri);
+            return file;
+        }
+        protected override object? Invoke(MethodInfo? method, object?[]? args) => method!.Name switch
+        {
+            "get_Path" => uri,
+            "get_Name" => Uri.UnescapeDataString(uri.Segments[^1]),
+            "Dispose" => null,
+            _ => throw new NotSupportedException(method.Name)
+        };
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    [Trait("Parity", "format:ext/bin")]
+    public async Task Open_button_and_shortcut_open_the_picked_file(bool mouse)
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        var window = await ShowAsync();
+        FilePickerOpenOptions? asked = null;
+        window.PickFiles = options =>
+        {
+            asked = options;
+            return Task.FromResult<IReadOnlyList<IStorageFile>>([FakeFile.At(bin.Path)]);
+        };
+        if (mouse)
+            Click(window, Find<Button>(window, "OpenButton"));
+        else
+            window.KeyPressQwerty(PhysicalKey.O, OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control);
+        await Until(() => window.ViewModel is { HasFile: true, IsBusy: false }, "the picked file opens");
+        Assert.Equal(["*.bin", "*.phz", "*.cal", "*.tun", "*.ols"], asked!.FileTypeFilter![0].Patterns);
+        Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
+        Assert.Equal("e38-good.bin - Universal Patcher", window.Title);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Cancelling_the_picker_changes_nothing()
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        var window = await ShowAsync(bin.Path);
+        bool asked = false;
+        window.PickFiles = _ =>
+        {
+            asked = true;
+            return Task.FromResult<IReadOnlyList<IStorageFile>>([]);
+        };
+        Click(window, Find<Button>(window, "OpenButton"));
+        Assert.True(asked);
+        Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
+        Assert.Equal("8 segments", Text(window, "StatusText"));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Picker_problems_are_reported()
+    {
+        var window = await ShowAsync();
+        window.PickFiles = _ => throw new PlatformNotSupportedException("no file chooser");
+        Click(window, Find<Button>(window, "OpenButton"));
+        Assert.Equal("The file window could not be opened: no file chooser", Text(window, "StatusText"));
+
+        window.PickFiles = _ => Task.FromResult<IReadOnlyList<IStorageFile>>([FakeFile.At("content://phone/tune%20one.bin")]);
+        Click(window, Find<Button>(window, "OpenButton"));
+        Assert.StartsWith("tune one.bin is not in a folder", Text(window, "StatusText"));
+        Assert.Contains(LogOnScreen(window), l => l.StartsWith("tune one.bin is not in a folder"));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Dropped_files_open_and_extra_ones_are_mentioned()
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        var window = await ShowAsync();
+        void Drop(params DataTransferItem[] items)
+        {
+            var data = new DataTransfer();
+            foreach (var item in items)
+                data.Add(item);
+            foreach (var step in new[] { RawDragEventType.DragEnter, RawDragEventType.DragOver, RawDragEventType.Drop })
+                window.DragDrop(new Point(400, 300), step, data, DragDropEffects.Copy);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Drop(DataTransferItem.CreateText("only text"));
+        Assert.Equal("Only files can be dropped here.", Text(window, "StatusText"));
+
+        Drop(DataTransferItem.CreateFile(FakeFile.At(bin.Path)), DataTransferItem.CreateFile(FakeFile.At(Path.Combine(engine.DataFolder, "second.bin"))));
+        await Until(() => window.ViewModel is { HasFile: true, IsBusy: false }, "the dropped file opens");
+        Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
+        Assert.Contains("Opening only the first of 2 files: e38-good.bin", LogOnScreen(window));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task A_file_dropped_while_another_opens_is_opened_next()
+    {
+        using var first = engine.OpenSynthetic("e38-good");
+        using var second = new OpenedBin(CopyOf(first.Path, "second.bin"));
+        var window = await ShowAsync();
+        await Task.WhenAll(window.ViewModel.OpenAsync(first.Path), window.ViewModel.OpenAsync(second.Path));
+        Assert.Equal("second.bin", window.ViewModel.Report!.FileName);
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData("e38-good.bin", "8 segments")]
+    [InlineData("mistyped.bin", "Could not open mistyped.bin. The log has the reason.")]
+    public async Task A_file_on_the_command_line_opens_or_says_why_not(string name, string status)
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        var window = new MainWindow();
+        window.Show();
+        window.Start(() => engine.DataFolder, [Path.Combine(Path.GetDirectoryName(bin.Path)!, name)]);
+        await Until(() => window.ViewModel.Status == status, status);
         window.Close();
     }
 
@@ -57,52 +224,28 @@ public sealed class WindowTests(EngineFixture engine)
 
         var window = await ShowAsync(file);
         Assert.True(Find<TextBlock>(window, "NotRecognisedText").IsEffectivelyVisible);
-        Assert.Equal("random.bin", Find<TextBlock>(window, "FileNameText").Text);
+        Assert.False(Find<DataGrid>(window, "SegmentGrid").IsEffectivelyVisible);
+        Assert.Equal("random.bin", Text(window, "FileNameText"));
         Screenshot(window, "unknown-file");
         window.Close();
     }
 
     [AvaloniaFact]
-    public async Task Missing_file_is_reported_and_the_window_stays_usable()
-    {
-        var window = await ShowAsync(Path.Combine(engine.DataFolder, "nope.bin"));
-        Assert.StartsWith("Could not open nope.bin", Find<TextBlock>(window, "StatusText").Text);
-        Assert.True(window.ViewModel.CanOpen);
-        window.Close();
-    }
-
-    [AvaloniaFact]
-    public async Task Segments_and_checksums_of_a_good_file_are_listed()
+    public async Task A_failed_open_gives_the_reason_and_leaves_nothing_of_the_previous_file()
     {
         using var bin = engine.OpenSynthetic("p01-p59-good");
         var window = await ShowAsync(bin.Path);
-        Assert.Contains("P01-P59", Find<TextBlock>(window, "SummaryText").Text);
-        Assert.Contains("12560546", Find<TextBlock>(window, "SummaryText").Text);
-        Assert.StartsWith("Checksums match in all", Find<TextBlock>(window, "ChecksumText").Text);
-        var grid = Find<DataGrid>(window, "SegmentGrid");
-        Assert.True(grid.IsEffectivelyVisible);
-        Assert.Equal(9, ((IEnumerable<SegmentRow>)grid.ItemsSource).Count());
-        var shown = grid.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
-        Assert.Contains("EngineCal", shown);
-        Assert.Contains("12548140", shown);
-        Assert.Contains("OK  2BC7", shown);
-        Screenshot(window, "good-file");
-        window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+        Assert.True(Find<TextBlock>(window, "ChecksumText").IsEffectivelyVisible);
+        await window.ViewModel.OpenAsync(Path.Combine(engine.DataFolder, "nope.bin"));
         Dispatcher.UIThread.RunJobs();
-        Screenshot(window, "good-file-dark");
-        window.Close();
-    }
-
-    [AvaloniaFact]
-    public async Task Checksum_mismatch_is_shown_with_both_values()
-    {
-        using var bin = engine.OpenSynthetic("e38-badsum");
-        var window = await ShowAsync(bin.Path);
-        Assert.StartsWith("Checksum mismatch in", Find<TextBlock>(window, "ChecksumText").Text);
-        var row = window.ViewModel.Rows.First(r => r.Checksum1.IsFail);
-        Assert.Matches("^Mismatch  [0-9A-F]+, should be [0-9A-F]+$", row.Checksum1.Text);
-        Assert.Contains(row.Checksum1.Text, Find<DataGrid>(window, "SegmentGrid").GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text));
-        Screenshot(window, "checksum-mismatch");
+        Assert.Equal("Could not open nope.bin. The log has the reason.", Text(window, "StatusText"));
+        Assert.Contains(LogOnScreen(window), l => l.Contains("Could not find file") && l.Contains("nope.bin"));
+        Assert.Equal("No file open", Text(window, "FileNameText"));
+        Assert.Equal("Universal Patcher", window.Title);
+        Assert.False(Find<TextBlock>(window, "ChecksumText").IsEffectivelyVisible);
+        Assert.False(Find<DataGrid>(window, "SegmentGrid").IsEffectivelyVisible);
+        Assert.True(window.ViewModel.CanOpen);
+        Screenshot(window, "failed-open");
         window.Close();
     }
 
@@ -111,8 +254,369 @@ public sealed class WindowTests(EngineFixture engine)
     {
         using var bin = engine.OpenSynthetic("e40-multimatch");
         var window = await ShowAsync(bin.Path);
-        Assert.Contains("could not be loaded", Find<TextBlock>(window, "NotRecognisedText").Text);
-        Assert.Contains(window.ViewModel.Log, l => l.Text.Contains("More than one platform matches") && l.Text.Contains("e40.xml") && l.Text.Contains("p01-p59.xml"));
+        Assert.Contains("could not be listed", Text(window, "NotRecognisedText"));
+        Assert.Contains(LogOnScreen(window), l => l.Contains("More than one platform matches") && l.Contains("e40.xml") && l.Contains("p01-p59.xml"));
+        window.Close();
+    }
+
+    private static string CopyOf(string file, string name)
+    {
+        string copy = Path.Combine(Path.GetDirectoryName(file)!, name);
+        File.Copy(file, copy, true);
+        return copy;
+    }
+
+    // ---------------------------------------------------------------- what the list shows
+
+    /// <summary>Every cell on screen against what the original program reported for the same file.</summary>
+    [AvaloniaTheory]
+    [InlineData("p01-p59-good")]
+    [InlineData("p01-p59-badsum")]
+    [InlineData("p01-p59-stock")]
+    [InlineData("e38-badsum")]
+    [InlineData("e38-noeeprom")]
+    [InlineData("e39-noseek")]
+    [InlineData("e55-badsum")]
+    [InlineData("e83a-truncated")]
+    [InlineData("e83b-truncated")]
+    [InlineData("ngc3-good")]
+    public async Task Every_cell_shows_what_the_original_reported(string name)
+    {
+        using var bin = engine.OpenSynthetic(name);
+        using var recorded = JsonDocument.Parse(File.ReadAllText(Path.Combine(Repo.Root, "tests", "golden", name + ".json")));
+        var original = recorded.RootElement;
+        var window = await ShowAsync(bin.Path);
+        var grid = Find<DataGrid>(window, "SegmentGrid");
+        var rows = ((IEnumerable<SegmentRow>)grid.ItemsSource).ToList();
+        var segments = original.GetProperty("segments").EnumerateArray().ToList();
+        Assert.Equal(segments.Count, rows.Count);
+
+        int compared = 0, failed = 0, unreadable = 0;
+        var differences = new List<string>();
+        for (int i = 0; i < rows.Count; i++)
+        {
+            // A leading "!" is the error the original's own code ran into.
+            string Value(string field) => segments[i].GetProperty(field).GetString()!.Trim() is var s && s.StartsWith('!') ? "" : s;
+            void Expect(string header, string want)
+            {
+                var cell = Cell(grid, rows[i], header);
+                if ((cell.Text ?? "") != want)
+                    differences.Add($"{Value("name")}, {header}: \"{cell.Text}\" instead of \"{want}\"");
+                if (cell.TextLayout.WidthIncludingTrailingWhitespace > cell.Bounds.Width + 0.5)
+                    differences.Add($"{Value("name")}, {header}: \"{cell.Text}\" is cut off");
+            }
+            bool hidden = segments[i].GetProperty("hidden").GetBoolean();
+            Expect("Segment", Value("name"));
+            Expect("Part number", hidden ? "" : Value("pn"));
+            Expect("Version", hidden ? "" : Value("ver"));
+            Expect("Nr", hidden ? "" : Value("segNr"));
+            Expect("Size (hex)", hidden ? "" : Value("size"));
+            Expect("Address", hidden ? "" : Value("address"));
+            Expect("CVN", Value("cvn"));
+            Expect("Stock", Value("stock") == "[n/a]" ? "" : Value("stock").Trim('[', ']'));
+
+            var states = new List<string>();
+            foreach (string cs in new[] { "cs1", "cs2" })
+            {
+                var config = bin.Pcm.Segments[i];
+                bool defined = (cs == "cs1" ? config.Checksum1Method : config.Checksum2Method) != Upatcher.CSMethod.None;
+                var ok = segments[i].GetProperty(cs + "Ok");
+                string stored = Value(cs), right = Value(cs + "Calc");
+                string state = !defined ? "" : ok.ValueKind == JsonValueKind.String || right == "" ? "unreadable" : ok.ValueKind.ToString();
+                states.Add(state);
+                string header = cs == "cs1" ? "Checksum 1" : "Checksum 2";
+                Expect(header, state switch
+                {
+                    "" => cs == "cs1" && config.Eeprom ? Value("eepromKey").EndsWith("[OK]") ? "Key OK" : "Key wrong" : "",
+                    "unreadable" => $"{(ok.ValueKind == JsonValueKind.Null ? "" : stored)}  (cannot be checked)".Trim(),
+                    "True" => "OK  " + stored,
+                    "False" => $"{stored}, should be {right}",
+                    _ => right + "  (not stored)"
+                });
+                var cell = Cell(grid, rows[i], header);
+                Assert.Equal(state == "True" || cell.Text == "Key OK", cell.Classes.Contains("ok"));
+                Assert.Equal(state is "False" or "unreadable" || cell.Text == "Key wrong", cell.Classes.Contains("fail"));
+            }
+            compared += states.Contains("True") || states.Contains("False") ? 1 : 0;
+            failed += states.Contains("False") ? 1 : 0;
+            unreadable += states.Contains("unreadable") ? 1 : 0;
+
+            string details = Cell(grid, rows[i], "Details").Text ?? "";
+            if (segments[i].TryGetProperty("eepromKey", out var eepromKey) && !details.Contains(eepromKey.GetString()!.Trim()))
+                differences.Add($"{Value("name")}, Details: the key is missing");
+            if (!hidden)
+                foreach (string line in Value("extraInfo").Split('\n').Where(l => l.Trim() != ""))
+                    if (!details.Contains(line.Trim()))
+                        differences.Add($"{Value("name")}, Details: \"{line.Trim()}\" is missing");
+            bool damaged = new[] { "pn", "ver", "segNr", "size", "address", "cs1", "cs2", "cs1Calc", "cs2Calc", "cvn", "stock", "extraInfo" }
+                .Any(f => segments[i].GetProperty(f).GetString()!.StartsWith('!'));
+            if (damaged != details.Contains("Could not be read completely: "))
+                differences.Add($"{Value("name")}, Details: damaged {damaged}, but shows \"{details}\"");
+        }
+        Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences.Take(20)));
+
+        string summary = Text(window, "SummaryText"), checksums = Text(window, "ChecksumText");
+        Assert.Contains("Platform " + original.GetProperty("configFile").GetString() + " (v ", summary);
+        Assert.Contains("OS " + original.GetProperty("os").GetString() + " ", summary);
+        Assert.Contains($"{original.GetProperty("size").GetInt32():N0} bytes", summary);
+        bool keyWrong = segments.Any(s => s.TryGetProperty("eepromKey", out var key) && key.GetString()!.EndsWith("[Fail]"));
+        if (failed > 0)
+            Assert.StartsWith($"Checksum mismatch in {failed} of {compared} checked segment{(compared == 1 ? "" : "s")}", checksums);
+        else if (compared > 0)
+            Assert.StartsWith($"Checksums match in {(unreadable > 0 || keyWrong ? "" : "all ")}{compared} checked segment{(compared == 1 ? "" : "s")}", checksums);
+        Assert.Equal(unreadable > 0, checksums.Contains($"{unreadable} could not be checked"));
+        Assert.Equal(keyWrong, checksums.Contains("EEPROM key is wrong"));
+        var classes = Find<TextBlock>(window, "ChecksumText").Classes;
+        Assert.Equal(failed == 0 && unreadable == 0 && !keyWrong && compared > 0, classes.Contains("ok"));
+        Assert.Equal(failed > 0 || unreadable > 0 || keyWrong, classes.Contains("fail"));
+
+        grid.ScrollIntoView(rows[0], grid.Columns[0]);
+        Dispatcher.UIThread.RunJobs();
+        Screenshot(window, name);
+        if (name == "p01-p59-good")
+        {
+            window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+            Dispatcher.UIThread.RunJobs();
+            Screenshot(window, name + "-dark");
+        }
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData("e38-badsum")]
+    [InlineData("p01-p59-badsum")]
+    public async Task Addresses_are_visible_without_scrolling(string name)
+    {
+        using var bin = engine.OpenSynthetic(name);
+        var window = await ShowAsync(bin.Path);
+        var grid = Find<DataGrid>(window, "SegmentGrid");
+        double left = grid.Columns.TakeWhile(c => (string)c.Header != "Details").Sum(c => c.ActualWidth);
+        Assert.True(left <= grid.Bounds.Width, $"The addresses end at {left} of {grid.Bounds.Width}");
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Log_of_the_opened_file_is_on_screen()
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        var window = await ShowAsync(bin.Path);
+        foreach (string line in bin.Log.ReplaceLineEndings("\n").Split('\n').Where(l => l != ""))
+            Assert.Contains(line, LogOnScreen(window));
+        Assert.Contains("Loading file: e38.xml [OK]", LogOnScreen(window));
+        window.Close();
+    }
+
+    private static SegmentReport Segment(string name, ChecksumState first, ChecksumState second = ChecksumState.None, string key = "") => new()
+    {
+        Name = name, EepromKey = key,
+        Checksum1 = new ChecksumReport { State = first, Stored = "1111", Calculated = "2222" },
+        Checksum2 = new ChecksumReport { State = second, Stored = "3333", Calculated = "4444" }
+    };
+
+    public static TheoryData<string, SegmentReport[], string[], string, string> Headers => new()
+    {
+        { "all good", [Segment("A", ChecksumState.Ok, ChecksumState.Ok), Segment("B", ChecksumState.Ok)], [], "Checksums match in all 2 checked segments", "ok" },
+        { "only checksum 2 is wrong", [Segment("A", ChecksumState.Ok, ChecksumState.Fail), Segment("B", ChecksumState.Ok)], [], "Checksum mismatch in 1 of 2 checked segments", "fail" },
+        { "one unreadable", [Segment("A", ChecksumState.Ok), Segment("B", ChecksumState.Unreadable)], [], "Checksums match in 1 checked segment, 1 could not be checked", "fail" },
+        { "nothing readable", [Segment("A", ChecksumState.Unreadable)], [], "1 could not be checked", "fail" },
+        { "one missing", [Segment("A", ChecksumState.Ok)], ["B"], "Checksums match in 1 checked segment, 1 not found in the file", "" },
+        { "wrong key", [Segment("A", ChecksumState.Ok), Segment("E", ChecksumState.None, key: "Seed: 1 [Fail]")], [], "Checksums match in 1 checked segment, the EEPROM key is wrong", "fail" },
+        { "nothing to compare", [Segment("A", ChecksumState.NotStored)], [], "", "" }
+    };
+
+    [AvaloniaTheory]
+    [MemberData(nameof(Headers), DisableDiscoveryEnumeration = true)]
+    public async Task Header_is_green_only_when_everything_was_compared(string what, SegmentReport[] segments, string[] missing, string text, string colour)
+    {
+        var window = await ShowAsync();
+        window.ViewModel.Report = new BinReport { FileName = what, Recognised = true, Segments = segments, MissingSegments = missing };
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(text, Text(window, "ChecksumText"));
+        var classes = Find<TextBlock>(window, "ChecksumText").Classes;
+        Assert.Equal(colour, string.Join(" ", classes.Where(c => c is "ok" or "fail")));
+        Assert.Equal(missing.Length > 0, window.GetVisualDescendants().OfType<TextBlock>()
+            .Any(t => t.IsEffectivelyVisible && t.Text == "Defined for this platform but not found in the file: B"));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Hidden_segment_shows_only_its_name_checksums_and_CVN()
+    {
+        var window = await ShowAsync();
+        SegmentReport Make(bool hidden) => new()
+        {
+            Name = "A", Hidden = hidden, PartNumber = "12345678", Version = "AB", SegmentNumber = "7", Size = "100", Address = "0 - FF",
+            ExtraInfo = "Extra: 1", Cvn = "BEEF", Checksum1 = new ChecksumReport { State = ChecksumState.Ok, Stored = "1111", Calculated = "1111" }
+        };
+        window.ViewModel.Report = new BinReport { FileName = "x.bin", Recognised = true, Segments = [Make(false), Make(true)] };
+        Dispatcher.UIThread.RunJobs();
+        var grid = Find<DataGrid>(window, "SegmentGrid");
+        var shown = ((IEnumerable<SegmentRow>)grid.ItemsSource)
+            .Select(row => string.Join("|", grid.Columns.Select(c => Cell(grid, row, (string)c.Header).Text ?? ""))).ToArray();
+        Assert.Equal(["A|12345678|AB|7|OK  1111||BEEF||100|0 - FF|Extra: 1", "A||||OK  1111||BEEF||||"], shown);
+        window.Close();
+    }
+
+    [Fact]
+    public void Segments_the_engine_did_not_reach_are_named()
+    {
+        using var bin = engine.OpenSynthetic("p01-p59-good");
+        bin.Pcm.segmentinfos[7] = null;
+        var report = BinReport.Create(bin.Pcm);
+        Assert.Equal([bin.Pcm.Segments[7].Name], report.MissingSegments);
+        Assert.DoesNotContain(report.Segments, s => s.Name == bin.Pcm.Segments[7].Name);
+    }
+
+    // ---------------------------------------------------------------- damaged files
+
+    /// <summary>This file ended the first preview: the part number of the OS segment points outside of the file.</summary>
+    [AvaloniaFact]
+    public async Task A_file_with_a_pointer_outside_of_it_still_opens()
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        byte[] data = File.ReadAllBytes(bin.Path);
+        BinaryPrimitives.WriteUInt32BigEndian(data.AsSpan(0x10024), 0x00300000);
+        File.WriteAllBytes(bin.Path, data);
+        var window = await ShowAsync(bin.Path);
+        var grid = Find<DataGrid>(window, "SegmentGrid");
+        Assert.True(grid.IsEffectivelyVisible);
+        Assert.Contains(window.ViewModel.Rows, r => (Cell(grid, ((IEnumerable<SegmentRow>)grid.ItemsSource).Single(x => x.Name == r.Name), "Details").Text ?? "").Contains("Could not be read completely"));
+        Assert.Contains("fail", Find<TextBlock>(window, "ChecksumText").Classes);
+        Assert.True(window.ViewModel.CanOpen);
+        Screenshot(window, "damaged-pointer");
+        window.Close();
+    }
+
+    // ---------------------------------------------------------------- startup problems
+
+    [AvaloniaFact]
+    public async Task Definitions_that_do_not_load_are_reported()
+    {
+        string folder = Repo.CreateDataFolder();
+        async Task<(MainWindow, string)> StartIn(string dataFolder)
+        {
+            var window = new MainWindow();
+            window.Show();
+            await window.ViewModel.InitializeAsync(() => dataFolder);
+            Dispatcher.UIThread.RunJobs();
+            return (window, Text(window, "StatusText"));
+        }
+        try
+        {
+            string units = Path.Combine(folder, "XML", "Common", "units.xml"), rules = Path.Combine(folder, "XML", "Common", "autodetect.xml");
+            Assert.True(File.Exists(units) && File.Exists(rules));
+            byte[] shipped = File.ReadAllBytes(units);
+            File.WriteAllText(units, "<broken");
+            var (window, status) = await StartIn(folder);
+            Assert.Equal("Files can be opened, but some definitions could not be loaded. The log has the reason.", status);
+            Assert.Contains(LogOnScreen(window), l => l.Contains("Error") && l.Contains("XML document"));
+            Assert.True(window.ViewModel.CanOpen);
+            window.Close();
+            // The engine leaves a file it could not parse open until the garbage collector finds it, as the original does.
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            File.WriteAllBytes(units, shipped);
+
+            File.WriteAllText(Path.Combine(folder, "DB", "cvn.sqlite"), "not a database");
+            (window, status) = await StartIn(folder);
+            Assert.Equal("Files can be opened, but the list of stock files could not be loaded. The log has the reason.", status);
+            Assert.Contains(LogOnScreen(window), l => l.Contains("Cannot load the stock CVN database"));
+            window.Close();
+
+            File.WriteAllText(rules, "<broken");
+            (window, status) = await StartIn(folder);
+            Assert.Equal("The list of platforms (autodetect.xml) could not be loaded.", status);
+            Assert.False(Find<Button>(window, "OpenButton").IsEffectivelyEnabled);
+            await window.ViewModel.OpenAsync(Path.Combine(folder, "some.bin"));
+            Assert.Equal("some.bin cannot be opened, because the definitions could not be loaded.", window.ViewModel.Status);
+            window.Close();
+
+            Directory.CreateDirectory(Path.Combine(folder, "empty"));
+            (window, status) = await StartIn(Path.Combine(folder, "empty"));
+            Assert.Contains("data files were not found", status);
+            window.Close();
+        }
+        finally
+        {
+            HostServices.DataRoot = engine.DataFolder;
+            Assert.Equal("", Upatcher.InitializeEngine());
+            Directory.Delete(folder, true);
+        }
+    }
+
+    // ---------------------------------------------------------------- questions from the engine
+
+    [AvaloniaTheory]
+    [InlineData(MessageBoxButtons.YesNo, "Yes", DialogResult.Yes)]
+    [InlineData(MessageBoxButtons.YesNoCancel, "No", DialogResult.No)]
+    [InlineData(MessageBoxButtons.YesNoCancel, null, DialogResult.Cancel)]
+    [InlineData(MessageBoxButtons.OKCancel, "Cancel", DialogResult.Cancel)]
+    public async Task Engine_questions_are_answered_with_the_clicked_button(MessageBoxButtons buttons, string? click, DialogResult expected)
+    {
+        var window = await ShowAsync();
+        var answer = Task.Run(() => MessageBox.Show("Save before flashing?", "Save changes?", buttons, MessageBoxIcon.Question));
+        await Until(() => window.OwnedWindows.Count == 1, "the question appears");
+        Window dialog = window.OwnedWindows[0];
+        Assert.Equal("Save changes?", dialog.Title);
+        Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), t => t.Text == "Save before flashing?");
+        Assert.Equal("?", Text(dialog, "Symbol"));
+        if (click == "Yes")
+            Screenshot(dialog, "question");
+        if (click == null)
+            dialog.Close();
+        else
+            Click(dialog, dialog.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, click)));
+        await Until(() => answer.IsCompleted, "the answer arrives");
+        Assert.Equal(expected, await answer);
+        window.Close();
+    }
+
+    /// <summary>A .phz file with the same image for two controllers.</summary>
+    private string TwoControllers(string bin)
+    {
+        string file = Path.Combine(engine.DataFolder, "bins", "two.phz");
+        PhzFile.CreateNew(file, File.ReadAllBytes(bin), "12596857");
+        using var zip = System.IO.Compression.ZipFile.Open(file, System.IO.Compression.ZipArchiveMode.Update);
+        var manifest = zip.GetEntry("manifest.json")!;
+        JsonNode json;
+        using (var stream = manifest.Open())
+            json = JsonNode.Parse(stream)!;
+        JsonNode second = json["controllers"]![0]!.DeepClone();
+        second["id"] = 2;
+        second["type"] = "TCM";
+        json["controllers"]!.AsArray().Add(second);
+        manifest.Delete();
+        using (var writer = new StreamWriter(zip.CreateEntry("manifest.json").Open()))
+            writer.Write(json.ToJsonString());
+        var image = zip.Entries.Single(e => e.Name == "main.bin");
+        using (var target = zip.CreateEntry(image.FullName.Replace("1", "2")).Open())
+            target.Write(File.ReadAllBytes(bin));
+        return file;
+    }
+
+    [AvaloniaTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task File_with_two_controllers_asks_which_one_to_open(bool choose)
+    {
+        using var bin = engine.OpenSynthetic("e38-good");
+        string phz = TwoControllers(bin.Path);
+        var window = await ShowAsync(CopyOf(bin.Path, "before.bin"));
+        var opening = window.ViewModel.OpenAsync(phz);
+        await Until(() => window.OwnedWindows.Count == 1, "the question appears");
+        Window dialog = window.OwnedWindows[0];
+        Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), t => (t.Text ?? "").StartsWith("two.phz holds more than one controller."));
+        var buttons = dialog.GetVisualDescendants().OfType<Button>().ToList();
+        Assert.Equal(["ID 1   OS 12596857   2,097,152 bytes", "ID 2   TCM   OS 12596857   2,097,152 bytes"], buttons.Select(b => (string)b.Content!));
+        if (choose)
+            Click(dialog, buttons[1]);
+        else
+            dialog.Close();
+        await Until(() => opening.IsCompleted, "the file is opened or left alone");
+        Assert.Equal(choose ? "two.phz" : "before.bin", Text(window, "FileNameText"));
+        Assert.Equal(choose ? "8 segments" : "two.phz was not opened: no controller was chosen.", Text(window, "StatusText"));
+        Assert.Equal(choose, LogOnScreen(window).Contains("PHZ: two.phz, controller 2, main image 2,097,152 bytes"));
+        Assert.True(window.ViewModel.CanOpen);
         window.Close();
     }
 }

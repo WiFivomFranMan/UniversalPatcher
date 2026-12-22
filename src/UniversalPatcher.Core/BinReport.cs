@@ -12,7 +12,9 @@ namespace UniversalPatcher
         Ok,
         Fail,
         /// <summary>Calculated only: the file has no stored value to compare with.</summary>
-        NotStored
+        NotStored,
+        /// <summary>The stored value could not be read, or the right one could not be calculated.</summary>
+        Unreadable
     }
 
     public sealed class ChecksumReport
@@ -38,6 +40,7 @@ namespace UniversalPatcher
         /// <summary>"[stock]", "[modded]", "[n/a]"... or empty when the segment has no CVN.</summary>
         public string Stock { get; init; } = "";
         public string EepromKey { get; init; } = "";
+        public bool EepromKeyFailed { get { return EepromKey.EndsWith("[Fail]", StringComparison.Ordinal); } }
         public ChecksumReport Checksum1 { get; init; } = new ChecksumReport();
         public ChecksumReport Checksum2 { get; init; } = new ChecksumReport();
         /// <summary>Set when part of the segment could not be read.</summary>
@@ -53,7 +56,7 @@ namespace UniversalPatcher
         public string PlatformVersion { get; init; } = "";
         public string OS { get; init; } = "";
         public bool Recognised { get; init; }
-        /// <summary>The file matched a platform (or several), but its definition could not be used. The log has the reason.</summary>
+        /// <summary>The file matched a platform (or several), but its segments could not be listed. The log has the reason.</summary>
         public bool PlatformFailed { get; init; }
         public IReadOnlyList<SegmentReport> Segments { get; init; } = Array.Empty<SegmentReport>();
         /// <summary>Segments the platform defines but this file does not contain.</summary>
@@ -74,17 +77,33 @@ namespace UniversalPatcher
                 else
                     segments.Add(ReadSegment(pcm, i));
             }
+            string ignored = "";    // The OS segment's own row says what is wrong with it.
             return new BinReport
             {
                 FileName = Path.GetFileName(pcm.FileName),
                 Size = pcm.fsize,
                 Platform = pcm.configFile,
                 PlatformVersion = pcm.Segments[0].Version,
-                OS = pcm.OS,
+                OS = Read(() => pcm.OS, "unreadable", ref ignored),
                 Recognised = true,
                 Segments = segments,
                 MissingSegments = missing
             };
+        }
+
+        /// <summary>A damaged file can point anywhere: keeps what is readable and says what is not.</summary>
+        private static T Read<T>(Func<T> get, T fallback, ref string error)
+        {
+            try
+            {
+                return get();
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                if (error == "")
+                    error = ex.Message;
+                return fallback;
+            }
         }
 
         private static SegmentReport ReadSegment(PcmFile pcm, int i)
@@ -92,22 +111,9 @@ namespace UniversalPatcher
             SegmentConfig config = pcm.Segments[i];
             SegmentInfo info = pcm.segmentinfos[i];
             string error = "";
-            T Read<T>(Func<T> get, T fallback)
-            {
-                try
-                {
-                    return get();
-                }
-                catch (Exception ex) when (ex is IndexOutOfRangeException or ArgumentException or NullReferenceException or OverflowException or FormatException)
-                {
-                    // A damaged file can point anywhere. Show what is readable and say what is not.
-                    if (error == "")
-                        error = ex.Message;
-                    return fallback;
-                }
-            }
+            T Read<T>(Func<T> get, T fallback) { return BinReport.Read(get, fallback, ref error); }
 
-            ChecksumReport none = new ChecksumReport();
+            ChecksumReport unreadable = new ChecksumReport { State = ChecksumState.Unreadable };
             return new SegmentReport
             {
                 Name = config.Name,
@@ -122,9 +128,9 @@ namespace UniversalPatcher
                 Stock = Read(() => info.Stock, ""),
                 EepromKey = config.Eeprom ? Read(() => GmEeprom.GetKeyStatus(pcm.buf), "").Trim() : "",
                 Checksum1 = Read(() => Checksum(config.Checksum1Method, pcm.segmentAddressDatas[i].CS1Address,
-                    info.GetCS1, info.GetCS1Calc, () => info.CS1, () => info.CS1Calc), none),
+                    info.GetCS1, info.GetCS1Calc, () => info.CS1, () => info.CS1Calc), unreadable),
                 Checksum2 = Read(() => Checksum(config.Checksum2Method, pcm.segmentAddressDatas[i].CS2Address,
-                    info.GetCS2, info.GetCS2Calc, () => info.CS2, () => info.CS2Calc), none),
+                    info.GetCS2, info.GetCS2Calc, () => info.CS2, () => info.CS2Calc), unreadable),
                 Error = error
             };
         }
@@ -134,11 +140,15 @@ namespace UniversalPatcher
         {
             if (method == CSMethod.None)
                 return new ChecksumReport();
-            if (address.Address == uint.MaxValue)
+            bool isStored = address.Address != uint.MaxValue;
+            ulong right = calculated();
+            if (right == ulong.MaxValue)    // CalculateChecksum's sign for "failed". The original compares it like any other value.
+                return new ChecksumReport { State = ChecksumState.Unreadable, Stored = isStored ? storedText() : "" };
+            if (!isStored)
                 return new ChecksumReport { State = ChecksumState.NotStored, Calculated = calculatedText() };
             return new ChecksumReport
             {
-                State = stored() == calculated() ? ChecksumState.Ok : ChecksumState.Fail,
+                State = stored() == right ? ChecksumState.Ok : ChecksumState.Fail,
                 Stored = storedText(),
                 Calculated = calculatedText()
             };

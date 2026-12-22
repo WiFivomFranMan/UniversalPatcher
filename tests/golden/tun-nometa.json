@@ -1,0 +1,16 @@
+{
+  "file": "tun-nometa.tun",
+  "size": "!NullReferenceException",
+  "openedSha256": "!ArgumentNullException",
+  "configFile": "",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "!ArgumentNullException"
+  },
+  "log": [
+    "tun-nometa.tun: not a .tun file (metadata end not found)",
+    "Fixing Checksums:"
+  ]
+}

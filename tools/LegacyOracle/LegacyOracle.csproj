@@ -46,6 +46,12 @@
     <Compile Include="..\..\tests\Shared\SyntheticBin.cs">
       <Link>SyntheticBin.cs</Link>
     </Compile>
+    <Compile Include="..\..\tests\Shared\SyntheticPackage.cs">
+      <Link>SyntheticPackage.cs</Link>
+    </Compile>
+    <Compile Include="..\..\tests\Shared\OlsText.cs">
+      <Link>OlsText.cs</Link>
+    </Compile>
   </ItemGroup>
   <Target Name="CheckLegacyDir" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(LegacyDir)\UniversalPatcher.exe')" Text="Set /p:LegacyDir= to the folder of the built original UniversalPatcher.exe, see README.md" />

@@ -1,0 +1,16 @@
+{
+  "file": "kp-mappack.kp",
+  "size": "!NullReferenceException",
+  "openedSha256": "!ArgumentNullException",
+  "configFile": "",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "!ArgumentNullException"
+  },
+  "log": [
+    "kp-mappack.kp is a map pack (definitions only, no binary data). Open the .bin and load the .kp as a tablelist (Load tablelist), or name it like the .bin to have it offered automatically.",
+    "Fixing Checksums:"
+  ]
+}

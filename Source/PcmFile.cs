@@ -2069,6 +2069,11 @@ namespace UniversalPatcher
                 uint calStart = ReadUInt32(addr1);
                 v6CalStart = calStart.ToString("X4");
                 Debug.WriteLine("Found V6 Cal start: " + v6CalStart);
+#if CROSSPLATFORM
+                //A damaged file can point anywhere. Array.Copy below refuses that, but only after calcSize (up to 4 GB) is reserved.
+                if (calStart < 0x8000 || calStart > buf.Length)
+                    throw new ArgumentException("V6 calibration start is outside of the file: " + v6CalStart);
+#endif
                 uint crcEnd = calStart - 1; //6e2ff
                 uint calcSize = 0x4000 + crcEnd - 0x8000 +1;
                 byte[] calcBuf = new byte[calcSize];

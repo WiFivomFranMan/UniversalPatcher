@@ -6,6 +6,8 @@ using UniversalPatcher;
 
 // Cross-platform versions of the engine's file pickers, with the same names and folder memory as
 // the originals. The window itself is supplied by the running application through HostServices.
+// One difference: picking several bins starts in the last bin folder. The original looks that folder
+// up under the generated filter text, which is never stored, so it starts nowhere in particular.
 public static partial class Helpers
 {
     public static List<string> SelectMultipleFiles(string Title = "Select files", string Filter = "", string defaultFile = "")

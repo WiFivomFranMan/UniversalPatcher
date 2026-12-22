@@ -2212,6 +2212,14 @@ public partial class Upatcher
                 BufSize += B.End - B.Start + 1;
             }
 
+#if CROSSPLATFORM
+            //A damaged file can point anywhere. Array.Copy below refuses such blocks, but only after BufSize (up to 4 GB) is reserved.
+            foreach (Block B in Blocks)
+            {
+                if ((UInt64)B.Start + (uint)(B.End - B.Start + 1) > (UInt64)Data.Length)
+                    throw new ArgumentException("Block is outside of the file: " + B.Start.ToString("X") + " - " + B.End.ToString("X"));
+            }
+#endif
             byte[] tmp = new byte[BufSize];
             uint Offset = 0;
             foreach (Block B in Blocks)

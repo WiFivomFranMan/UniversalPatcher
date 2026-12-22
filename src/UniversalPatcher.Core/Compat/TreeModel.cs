@@ -30,7 +30,6 @@ namespace System.Windows.Forms
         public TreeNodeCollection(TreeNode owner = null) { this.owner = owner; }
 
         public int Count { get { return items.Count; } }
-        public TreeNode this[int index] { get { return items[index]; } }
         public TreeNode this[string key] { get { return items.Find(n => Matches(n, key)); } }
         public bool ContainsKey(string key) { return this[key] != null; }
 
@@ -61,6 +60,5 @@ namespace System.Windows.Forms
     public sealed class TabPage
     {
         public string Name { get; set; } = "";
-        public string Text { get; set; } = "";
     }
 }

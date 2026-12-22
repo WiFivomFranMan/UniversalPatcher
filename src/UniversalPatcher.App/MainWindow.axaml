@@ -4,21 +4,25 @@
         x:Class="UniversalPatcher.App.MainWindow"
         x:DataType="local:MainViewModel"
         Title="{Binding Title}"
-        Width="1180" Height="760" MinWidth="640" MinHeight="420"
+        Width="1280" Height="760" MinWidth="640" MinHeight="420"
         DragDrop.AllowDrop="True">
   <Window.Styles>
     <Style Selector="DataGridCell">
       <Setter Property="FontSize" Value="13" />
       <Setter Property="MinHeight" Value="30" />
     </Style>
+    <Style Selector="DataGridCell TextBlock#CellTextBlock">
+      <Setter Property="Margin" Value="8,0" />
+    </Style>
     <Style Selector="DataGridColumnHeader">
       <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="8,0,0,0" />
     </Style>
     <Style Selector="TextBlock.mono">
       <Setter Property="FontFamily" Value="{DynamicResource MonoFont}" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="12,0" />
+      <Setter Property="Margin" Value="8,0" />
     </Style>
     <Style Selector="TextBlock.ok"><Setter Property="Foreground" Value="{DynamicResource OkBrush}" /></Style>
     <Style Selector="TextBlock.fail">
@@ -78,7 +82,11 @@
               <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="Auto" />
               <DataGridTextColumn Header="Size (hex)" Binding="{Binding Size}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
               <DataGridTextColumn Header="Address" Binding="{Binding Address}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
-              <DataGridTextColumn Header="Details" Binding="{Binding Notes}" Width="Auto" />
+              <DataGridTemplateColumn Header="Details" Width="320" SortMemberPath="Notes">
+                <DataTemplate x:DataType="local:SegmentRow">
+                  <TextBlock Text="{Binding Notes}" ToolTip.Tip="{Binding NotesTip}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="8,0" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
             </DataGrid.Columns>
           </DataGrid>
         </DockPanel>

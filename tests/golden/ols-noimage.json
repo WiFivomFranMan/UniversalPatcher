@@ -1,0 +1,17 @@
+{
+  "file": "ols-noimage.ols",
+  "size": "!NullReferenceException",
+  "openedSha256": "!ArgumentNullException",
+  "configFile": "",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "!ArgumentNullException"
+  },
+  "maps": [],
+  "log": [
+    "ols-noimage.ols: no binary data found",
+    "Fixing Checksums:"
+  ]
+}

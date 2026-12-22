@@ -98,7 +98,7 @@ namespace LegacyOracle
                             string hash = null, message;
                             try
                             {
-                                message = RunCase(app, c.Name, outDir, bins, out hash);
+                                message = RunCase(app, c, outDir, bins, out hash);
                             }
                             catch (Exception ex)
                             {
@@ -110,7 +110,7 @@ namespace LegacyOracle
                                 if (hash == null)
                                     failed.Add(c.Name);
                                 else
-                                    hashes.Add(c.Name, hash);
+                                    hashes.Add(c.Name, hash + "  " + c.FileName);
                             }
                         }
                     });
@@ -134,18 +134,18 @@ namespace LegacyOracle
                 //The images are not stored. With this the user of the generator can check that it made the same ones.
                 StringBuilder sb = new StringBuilder();
                 foreach (KeyValuePair<string, string> h in hashes)
-                    sb.Append(h.Value).Append("  ").Append(h.Key).Append(".bin\n");
+                    sb.Append(h.Value).Append('\n');
                 File.WriteAllText(Path.Combine(outDir, "inputs.sha256"), sb.ToString(), new UTF8Encoding(false));
             }
             Console.WriteLine(cases.Count + " cases OK");
             return 0;
         }
 
-        private static string RunCase(AppFolder app, string name, string outDir, string bins, out string hash)
+        private static string RunCase(AppFolder app, SyntheticBin.Case c, string outDir, string bins, out string hash)
         {
             hash = null;
             app.Restore();
-            ProcessStartInfo si = new ProcessStartInfo(Path.Combine(app.Dir, "LegacyOracle.exe"), "--worker \"" + name + "\" result.json");
+            ProcessStartInfo si = new ProcessStartInfo(Path.Combine(app.Dir, "LegacyOracle.exe"), "--worker \"" + c.Name + "\" result.json");
             si.WorkingDirectory = app.Dir;
             si.UseShellExecute = false;
             si.CreateNoWindow = true;
@@ -164,10 +164,10 @@ namespace LegacyOracle
                 if (p.ExitCode != 0)
                     throw new Exception("exit code " + p.ExitCode + ": " + err);
             }
-            string bin = Path.Combine(app.Dir, "bins", name + ".bin");
-            File.Copy(Path.Combine(app.Dir, "result.json"), Path.Combine(outDir, name + ".json"), true);
+            string bin = Path.Combine(app.Dir, "bins", c.FileName);
+            File.Copy(Path.Combine(app.Dir, "result.json"), Path.Combine(outDir, c.Name + ".json"), true);
             if (bins != null)
-                File.Copy(bin, Path.Combine(bins, name + ".bin"), true);
+                File.Copy(bin, Path.Combine(bins, c.FileName), true);
             hash = Worker.Sha256(File.ReadAllBytes(bin));
             string changes = string.Join(", ", app.Changes().ToArray());
             return "ok" + (changes.Length > 0 ? ", the original changed " + changes : "");
@@ -250,20 +250,23 @@ namespace LegacyOracle
             string dir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
             string xml = Path.Combine(dir, "XML");
             SyntheticBin.Case c = SyntheticBin.Cases(xml).First(x => x.Name == name);
-            string bin = Path.Combine(dir, "bins", name + ".bin");
+            string bin = Path.Combine(dir, "bins", c.FileName);
             Directory.CreateDirectory(Path.GetDirectoryName(bin));
             File.WriteAllBytes(bin, SyntheticBin.Build(xml, c));
 
             Initialise();
 
             capture = true;
-            PcmFile pcm = new PcmFile(bin, true, "");
+            PcmFile pcm = new PcmFile(bin, true, "", c.Image);
             capture = false;        //The property getters below log again what the constructor already logged
 
             Json j = new Json();
             j.Open("{");
-            j.Value("file", name + ".bin");
+            j.Value("file", c.FileName);
             j.Value("size", Get(() => pcm.buf.Length));
+            //For a plain bin this is the hash of the file, which inputs.sha256 already has
+            if (c.Extension != ".bin")
+                j.Value("openedSha256", Get(() => Sha256(pcm.buf)));
             j.Value("configFile", Get(() => pcm.configFile));
             j.Value("os", Get(() => pcm.OS));
             j.Open("segments", "[");
@@ -276,6 +279,13 @@ namespace LegacyOracle
             capture = false;
             j.Value("sha256", Get(() => Sha256(pcm.buf)));
             j.Close("}");
+            if (pcm.Ols != null)
+            {
+                j.Open("maps", "[");
+                foreach (string map in OlsText.Maps(pcm.Ols))
+                    j.Item(map);
+                j.Close("]");
+            }
             j.Open("log", "[");
             foreach (string line in LogLines(dir))
                 j.Item(line);

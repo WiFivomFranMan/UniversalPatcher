@@ -1,0 +1,16 @@
+{
+  "file": "phz-badhash.phz",
+  "size": "!NullReferenceException",
+  "openedSha256": "!ArgumentNullException",
+  "configFile": "",
+  "os": "Unknown",
+  "segments": [],
+  "fixed": {
+    "needFix": false,
+    "sha256": "!ArgumentNullException"
+  },
+  "log": [
+    "phz-badhash.phz: 2/flash.bin failed its SHA-256 check - the file is corrupt or altered.",
+    "Fixing Checksums:"
+  ]
+}

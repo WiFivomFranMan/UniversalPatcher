@@ -14,8 +14,9 @@ public sealed class App : Application
         {
             var window = new MainWindow();
             desktop.MainWindow = window;
-            // A file on the command line opens at startup, so the program works with "Open with".
-            window.Start(DataFolder.Locate(), desktop.Args?.FirstOrDefault(File.Exists));
+            // "Open with" on Windows and Linux passes the file on the command line. macOS sends an event instead,
+            // and only to programs packaged as an .app, which is part of milestone M8.
+            window.Start(DataFolder.Locate, desktop.Args ?? []);
         }
         base.OnFrameworkInitializationCompleted();
     }

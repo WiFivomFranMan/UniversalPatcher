@@ -78,6 +78,7 @@ namespace UniversalPatcher
             catch { }
         }
 
+#if !CROSSPLATFORM   //Windows Forms only
         public void DisplayText(string LogText, bool Bold, System.Windows.Forms.RichTextBox rtb)
         {
             try
@@ -106,6 +107,7 @@ namespace UniversalPatcher
                 Debug.WriteLine("Error, UPLogger line " + line + ": " + ex.Message);
             }
         }
+#endif
 
         public void EnableLogFile(string FileName)
         {

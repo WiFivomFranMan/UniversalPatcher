@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+#if !CROSSPLATFORM
 using System.Data.OleDb;
+#endif
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -13,10 +15,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using UniversalPatcher;
+#if !CROSSPLATFORM
 using UniversalPatcher.Properties;
+#endif
 using static Helpers;
 
-public class Upatcher
+public partial class Upatcher
 {
     public class DetectRule
     {
@@ -592,7 +596,9 @@ public class Upatcher
     public static List<SegmentSeek> segmentSeeks;
     //public static List<TableData> XdfElements;
     public static List<Units> unitList;
+#if !CROSSPLATFORM   //Windows Forms only
     public static List<RichTextBox> LogReceivers;
+#endif
     public static List<PidInfo> PidDescriptions;
     public static List<CANDevice> CanModules;
     public static List<ReDo> RedoLog;
@@ -602,9 +608,15 @@ public class Upatcher
     //public static string tableSeekFile = "";
     public static MathParser parser;
     public static SavingMath savingMath;
+#if !CROSSPLATFORM   //Windows Forms only
     public static FrmPatcher frmpatcher;
+#endif
+#if !CROSSPLATFORM   //Windows Forms only
     public static frmLogger frmlogger;
+#endif
+#if !CROSSPLATFORM   //Windows Forms only
     private static frmSplashScreen frmSplash = new frmSplashScreen();
+#endif
     public static DataLogger datalogger;
     public static Analyzer analyzer;
     public static OBDConnection MainConnection;
@@ -672,6 +684,7 @@ public class Upatcher
         LSB
     }
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void Startup(string[] args)
     {
         AppSettings = new UpatcherSettings();
@@ -826,12 +839,17 @@ public class Upatcher
             }
         }
     }
+#endif
 
     private static void ShowSplash(string txt, bool newLine = true)
     {
+#if CROSSPLATFORM
+        HostServices.ReportStartupProgress(txt);
+#else
         frmSplash.labelProgress.Text += txt;
         if (newLine)
             frmSplash.labelProgress.Text += Environment.NewLine;
+#endif
     }
 
     private static void LoadAppSettings()
@@ -2425,10 +2443,14 @@ public class Upatcher
             {
                 if (Path.GetFileName(XMLFile) != res[c]["xmlfile"].ToString() && res[c]["alternatexml"].ToString().Length == 0)
                 {
-                    OleDbCommandBuilder builder = new OleDbCommandBuilder(cvnDB.stockAdapter);
                     res[c]["alternatexml"] = Path.GetFileName(XMLFile);
+#if CROSSPLATFORM
+                    cvnDB.SaveAlternateXml(res[c]);
+#else
+                    OleDbCommandBuilder builder = new OleDbCommandBuilder(cvnDB.stockAdapter);
                     cvnDB.stockAdapter.UpdateCommand = builder.GetUpdateCommand();
                     cvnDB.stockAdapter.Update(cvnDB.stockCvn);
+#endif
                 }
                 uint stockCvnInt = 0;
                 if (HexToUint(res[c]["cvn"].ToString(), out stockCvnInt))
@@ -2884,6 +2906,7 @@ public class Upatcher
         }
     }
 
+#if !CROSSPLATFORM   //Windows Forms only
     private class LoggerClass
     {
         public void RunLoggerForm()
@@ -2906,7 +2929,9 @@ public class Upatcher
 
         }
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void StartLogger(PcmFile PCM)
     {
         try
@@ -2936,6 +2961,7 @@ public class Upatcher
             LoggerBold(ex.Message);
         }
     }
+#endif
 
     public static void StartFlashApp(PcmFile PCM, bool WriteCalibration)
     {

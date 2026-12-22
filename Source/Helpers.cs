@@ -8,7 +8,9 @@ using System.IO.Pipes;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+#if !CROSSPLATFORM
 using System.Runtime.Serialization.Formatters.Binary;
+#endif
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
@@ -16,7 +18,7 @@ using System.Xml.Serialization;
 using UniversalPatcher;
 using static Upatcher;
 
-public static class Helpers
+public static partial class Helpers
 {
     public static string ExtraCategories = "* * * * Extra categories * * * *";
     public static string EmptyCategories = "(Empty)";
@@ -158,6 +160,7 @@ public static class Helpers
         }
     }
     */
+#if !CROSSPLATFORM   //Windows Forms only
     public static List<string> SelectMultipleFiles(string Title = "Select files", string Filter = "BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*", string defaultFile = "")
     {
         List<string> fileList = new List<string>();
@@ -191,6 +194,7 @@ public static class Helpers
         }
         return fileList;
     }
+#endif
 
     private static string GenerateFilter()
     {
@@ -292,6 +296,7 @@ public static class Helpers
             LoggerBold("Error, j2534Client line " + line + ": " + ex.Message);
         }
     }
+#if !CROSSPLATFORM   //Windows Forms only
     public static string SelectFile(string Title = "Select file", string Filter = "BIN files (*.bin)|*.bin|All files (*.*)|*.*", string defaultFile = "")
     {
         OpenFileDialog fdlg = new OpenFileDialog();
@@ -320,7 +325,9 @@ public static class Helpers
         }
         return "";
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static string SelectSaveFile(string Filter = "", string defaultFileName = "")
     {
         SaveFileDialog fdlg = new SaveFileDialog();
@@ -353,7 +360,9 @@ public static class Helpers
         else
             return "";
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static string SelectFolder(string Title, string defaultFolder = "")
     {
         string folderPath = "";
@@ -374,13 +383,19 @@ public static class Helpers
         }
         return folderPath;
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     [DllImport("shell32.dll", SetLastError = true)]
     public static extern int SHOpenFolderAndSelectItems(IntPtr pidlFolder, uint cidl, [In, MarshalAs(UnmanagedType.LPArray)] IntPtr[] apidl, uint dwFlags);
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     [DllImport("shell32.dll", SetLastError = true)]
     public static extern void SHParseDisplayName([MarshalAs(UnmanagedType.LPWStr)] string name, IntPtr bindingContext, [Out] out IntPtr pidl, uint sfgaoIn, [Out] out uint psfgaoOut);
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void OpenFolderAndSelectItem(string folderPath, string file)
     {
         IntPtr nativeFolder;
@@ -415,6 +430,7 @@ public static class Helpers
             Marshal.FreeCoTaskMem(nativeFile);
         }
     }
+#endif
 
     public static string ReplaceFileNameInvalidChars(string filename)
     {
@@ -660,6 +676,7 @@ public static class Helpers
         return BitConverter.ToUInt64(tmp, 0);
     }
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void UseComboBoxForEnums(DataGridView g)
     {
         try
@@ -694,7 +711,9 @@ public static class Helpers
             Debug.WriteLine(ex.Message);
         }
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static string GetShortcutTarget(string shortcutFilename)
     {
         try
@@ -717,8 +736,10 @@ public static class Helpers
             return "";
         }
     }
+#endif
 
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void CreateShortcut(string DestinationFolder, string scName, string args)
     {
         object shDesktop = (object)"Desktop";
@@ -734,6 +755,7 @@ public static class Helpers
         shortcut.TargetPath = Application.ExecutablePath;
         shortcut.Save();
     }
+#endif
 
     private static string GetNextBase26(string a)
     {
@@ -822,6 +844,7 @@ public static class Helpers
         return result;
     }
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static byte[] ObjectToByteArray(object obj)
     {
         if (obj == null)
@@ -833,7 +856,9 @@ public static class Helpers
             return ms.ToArray();
         }
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static Object ByteArrayToObject(byte[] arrBytes)
     {
         try
@@ -857,7 +882,9 @@ public static class Helpers
         }
         return null;
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void SaveCsvDatagridview(DataGridView dgv)
     {
         try
@@ -898,7 +925,9 @@ public static class Helpers
             LoggerBold(ex.Message);
         }
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static void LoadCsvDatagridview(DataGridView dgv)
     {
         try
@@ -943,6 +972,7 @@ public static class Helpers
             LoggerBold(ex.Message);
         }
     }
+#endif
 
     public class EnumWithName<T>
     {
@@ -967,6 +997,7 @@ public static class Helpers
         }
     }
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static int GetRichBoxDisplayableLines(RichTextBox rtb)
     {
         Size s = TextRenderer.MeasureText("A", rtb.Font, rtb.Size, TextFormatFlags.WordBreak);
@@ -974,7 +1005,9 @@ public static class Helpers
         int displayableLines = rtb.Height / letterHeight - 3;
         return displayableLines;
     }
+#endif
 
+#if !CROSSPLATFORM   //Windows Forms only
     public static TableLayoutPanel CreateValueEditor(string header, int count)
     {
         string[] values = header.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
@@ -1012,4 +1045,5 @@ public static class Helpers
 
         return table;
     }
+#endif
 }

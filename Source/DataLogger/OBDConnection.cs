@@ -6,7 +6,9 @@ using static Upatcher;
 using System.IO;
 using System.Xml.Linq;
 using static UniversalPatcher.DataLogger;
+#if !CROSSPLATFORM
 using System.Management;
+#endif
 using J2534DotNet;
 
 namespace UniversalPatcher

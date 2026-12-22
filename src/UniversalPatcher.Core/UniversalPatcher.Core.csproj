@@ -1,0 +1,136 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Shared files use "#if !CROSSPLATFORM" around the few Windows-only parts. -->
+    <DefineConstants>$(DefineConstants);CROSSPLATFORM</DefineConstants>
+    <!-- DEBUG stays on in Release too. The shared files send adapter commands inside Debug.WriteLine(...),
+         for example the ELM327 setup, and without DEBUG the compiler drops those calls. The original
+         program is only released as a Debug build. -->
+    <DefineConstants Condition="'$(Configuration)' != 'Debug'">$(DefineConstants);DEBUG</DefineConstants>
+    <LegacySource>../../Source/</LegacySource>
+    <!-- Warnings that come from the shared original files, not from code written here. -->
+    <NoWarn>$(NoWarn);CS0168;CS0219;CS0169;CS0649;CS0414;CS0067;CS0162;CS0108;CS1591;CS1587;CS1573;CS1570;CA2200</NoWarn>
+  </PropertyGroup>
+
+  <!-- The engine: the original source files, shared rather than copied. -->
+  <ItemGroup>
+    <Compile Include="$(LegacySource)AiExport.cs" Link="Shared/AiExport.cs" />
+    <Compile Include="$(LegacySource)AutoDetect.cs" Link="Shared/AutoDetect.cs" />
+    <Compile Include="$(LegacySource)CalImageFile.cs" Link="Shared/CalImageFile.cs" />
+    <Compile Include="$(LegacySource)ComputeSimilarity.cs" Link="Shared/ComputeSimilarity.cs" />
+    <Compile Include="$(LegacySource)Crc.cs" Link="Shared/Crc.cs" />
+    <Compile Include="$(LegacySource)DataLogger/AldlLogger.cs" Link="Shared/DataLogger/AldlLogger.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Analyzer.cs" Link="Shared/DataLogger/Analyzer.cs" />
+    <Compile Include="$(LegacySource)DataLogger/CANQuery.cs" Link="Shared/DataLogger/CANQuery.cs" />
+    <Compile Include="$(LegacySource)DataLogger/DataLogger.cs" Link="Shared/DataLogger/DataLogger.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/AldlDevice.cs" Link="Shared/DataLogger/Devices/AldlDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/AllProDeviceImplementation.cs" Link="Shared/DataLogger/Devices/AllProDeviceImplementation.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/AvtDevice.cs" Link="Shared/DataLogger/Devices/AvtDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/Device.cs" Link="Shared/DataLogger/Devices/Device.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/Elm327Device.cs" Link="Shared/DataLogger/Devices/Elm327Device.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/ElmDevice.cs" Link="Shared/DataLogger/Devices/ElmDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/ElmDeviceImplementation.cs" Link="Shared/DataLogger/Devices/ElmDeviceImplementation.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/IPort.cs" Link="Shared/DataLogger/Devices/IPort.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/J2534Device.cs" Link="Shared/DataLogger/Devices/J2534Device.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/JetDevice.cs" Link="Shared/DataLogger/Devices/JetDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/LegacyElmDeviceImplementation.cs" Link="Shared/DataLogger/Devices/LegacyElmDeviceImplementation.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/MockDevice.cs" Link="Shared/DataLogger/Devices/MockDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/OBDXProDevice.cs" Link="Shared/DataLogger/Devices/OBDXProDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/Rs232Port.cs" Link="Shared/DataLogger/Devices/Rs232Port.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/ScanToolDeviceImplementation.cs" Link="Shared/DataLogger/Devices/ScanToolDeviceImplementation.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/SerialDevice.cs" Link="Shared/DataLogger/Devices/SerialDevice.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Devices/TcpIpPort.cs" Link="Shared/DataLogger/Devices/TcpIpPort.cs" />
+    <Compile Include="$(LegacySource)DataLogger/EECV.cs" Link="Shared/DataLogger/EECV.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Hertz.cs" Link="Shared/DataLogger/Hertz.cs" />
+    <Compile Include="$(LegacySource)DataLogger/isotphandler.cs" Link="Shared/DataLogger/isotphandler.cs" />
+    <Compile Include="$(LegacySource)DataLogger/isotphandlerdefs.cs" Link="Shared/DataLogger/isotphandlerdefs.cs" />
+    <Compile Include="$(LegacySource)DataLogger/J2534InitParameters.cs" Link="Shared/DataLogger/J2534InitParameters.cs" />
+    <Compile Include="$(LegacySource)DataLogger/JConsole.cs" Link="Shared/DataLogger/JConsole.cs" />
+    <Compile Include="$(LegacySource)DataLogger/KeyAlgorithm.cs" Link="Shared/DataLogger/KeyAlgorithm.cs" />
+    <Compile Include="$(LegacySource)DataLogger/LogConverter.cs" Link="Shared/DataLogger/LogConverter.cs" />
+    <Compile Include="$(LegacySource)DataLogger/LogFileReader.cs" Link="Shared/DataLogger/LogFileReader.cs" />
+    <Compile Include="$(LegacySource)DataLogger/LoggerUtils.cs" Link="Shared/DataLogger/LoggerUtils.cs" />
+    <Compile Include="$(LegacySource)DataLogger/LogParam.cs" Link="Shared/DataLogger/LogParam.cs" />
+    <Compile Include="$(LegacySource)DataLogger/LogParamFile.cs" Link="Shared/DataLogger/LogParamFile.cs" />
+    <Compile Include="$(LegacySource)DataLogger/MessageReceiver.cs" Link="Shared/DataLogger/MessageReceiver.cs" />
+    <Compile Include="$(LegacySource)DataLogger/NgcKeys.cs" Link="Shared/DataLogger/NgcKeys.cs" />
+    <Compile Include="$(LegacySource)DataLogger/OBDConnection.cs" Link="Shared/DataLogger/OBDConnection.cs" />
+    <Compile Include="$(LegacySource)DataLogger/ObdEmu.cs" Link="Shared/DataLogger/ObdEmu.cs" />
+    <Compile Include="$(LegacySource)DataLogger/OBDMessage.cs" Link="Shared/DataLogger/OBDMessage.cs" />
+    <Compile Include="$(LegacySource)DataLogger/PidConfig.cs" Link="Shared/DataLogger/PidConfig.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Response.cs" Link="Shared/DataLogger/Response.cs" />
+    <Compile Include="$(LegacySource)DataLogger/SampleStore.cs" Link="Shared/DataLogger/SampleStore.cs" />
+    <Compile Include="$(LegacySource)DataLogger/SBEC.cs" Link="Shared/DataLogger/SBEC.cs" />
+    <Compile Include="$(LegacySource)DataLogger/SerialData.cs" Link="Shared/DataLogger/SerialData.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Simulator.cs" Link="Shared/DataLogger/Simulator.cs" />
+    <Compile Include="$(LegacySource)DataLogger/SlotHandler.cs" Link="Shared/DataLogger/SlotHandler.cs" />
+    <Compile Include="$(LegacySource)DataLogger/Utility.cs" Link="Shared/DataLogger/Utility.cs" />
+    <Compile Include="$(LegacySource)DataLogger/VPW.cs" Link="Shared/DataLogger/VPW.cs" />
+    <Compile Include="$(LegacySource)DataLogger/WideBand.cs" Link="Shared/DataLogger/WideBand.cs" />
+    <Compile Include="$(LegacySource)DBC.cs" Link="Shared/DBC.cs" />
+    <Compile Include="$(LegacySource)DtcSearch.cs" Link="Shared/DtcSearch.cs" />
+    <Compile Include="$(LegacySource)ForeignFormatPlugin.cs" Link="Shared/ForeignFormatPlugin.cs" />
+    <Compile Include="$(LegacySource)GmEeprom.cs" Link="Shared/GmEeprom.cs" />
+    <Compile Include="$(LegacySource)Hc11AdcTrace.cs" Link="Shared/Hc11AdcTrace.cs" />
+    <Compile Include="$(LegacySource)Hc11Axis.cs" Link="Shared/Hc11Axis.cs" />
+    <Compile Include="$(LegacySource)Hc11Library.cs" Link="Shared/Hc11Library.cs" />
+    <Compile Include="$(LegacySource)Helpers.cs" Link="Shared/Helpers.cs" />
+    <Compile Include="$(LegacySource)Histogram.cs" Link="Shared/Histogram.cs" />
+    <Compile Include="$(LegacySource)IntelHex.cs" Link="Shared/IntelHex.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/IJ2534.cs" Link="Shared/J2534DotNet/IJ2534.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/J2534.cs" Link="Shared/J2534DotNet/J2534.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/J2534Defs.cs" Link="Shared/J2534DotNet/J2534Defs.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/J2534Detect.cs" Link="Shared/J2534DotNet/J2534Detect.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/J2534Device.cs" Link="Shared/J2534DotNet/J2534Device.cs" />
+    <Compile Include="$(LegacySource)J2534DotNet/J2534DllWrapper.cs" Link="Shared/J2534DotNet/J2534DllWrapper.cs" />
+    <Compile Include="$(LegacySource)MathConverter.cs" Link="Shared/MathConverter.cs" />
+    <Compile Include="$(LegacySource)MathParser.cs" Link="Shared/MathParser.cs" />
+    <Compile Include="$(LegacySource)Ngc3Checksum.cs" Link="Shared/Ngc3Checksum.cs" />
+    <Compile Include="$(LegacySource)OlsFile.cs" Link="Shared/OlsFile.cs" />
+    <Compile Include="$(LegacySource)OlsTables.cs" Link="Shared/OlsTables.cs" />
+    <Compile Include="$(LegacySource)OpcodeLibrary.cs" Link="Shared/OpcodeLibrary.cs" />
+    <Compile Include="$(LegacySource)PatcherFunctions.cs" Link="Shared/PatcherFunctions.cs" />
+    <Compile Include="$(LegacySource)PcmFile.cs" Link="Shared/PcmFile.cs" />
+    <Compile Include="$(LegacySource)PcmPlatform.cs" Link="Shared/PcmPlatform.cs" />
+    <Compile Include="$(LegacySource)PhzFile.cs" Link="Shared/PhzFile.cs" />
+    <Compile Include="$(LegacySource)pidSearch.cs" Link="Shared/pidSearch.cs" />
+    <Compile Include="$(LegacySource)ReDo.cs" Link="Shared/ReDo.cs" />
+    <Compile Include="$(LegacySource)RootFinding.cs" Link="Shared/RootFinding.cs" />
+    <Compile Include="$(LegacySource)SavingMath.cs" Link="Shared/SavingMath.cs" />
+    <Compile Include="$(LegacySource)SegmentConfig.cs" Link="Shared/SegmentConfig.cs" />
+    <Compile Include="$(LegacySource)SegmentInfo.cs" Link="Shared/SegmentInfo.cs" />
+    <Compile Include="$(LegacySource)SegmentSeek.cs" Link="Shared/SegmentSeek.cs" />
+    <Compile Include="$(LegacySource)Serializer.cs" Link="Shared/Serializer.cs" />
+    <Compile Include="$(LegacySource)SGM.cs" Link="Shared/SGM.cs" />
+    <Compile Include="$(LegacySource)SRecord.cs" Link="Shared/SRecord.cs" />
+    <Compile Include="$(LegacySource)StaticSegmentInfo.cs" Link="Shared/StaticSegmentInfo.cs" />
+    <Compile Include="$(LegacySource)SubroutineMatcher.cs" Link="Shared/SubroutineMatcher.cs" />
+    <Compile Include="$(LegacySource)TableData.cs" Link="Shared/TableData.cs" />
+    <Compile Include="$(LegacySource)TableInfo.cs" Link="Shared/TableInfo.cs" />
+    <Compile Include="$(LegacySource)tableSearch.cs" Link="Shared/tableSearch.cs" />
+    <Compile Include="$(LegacySource)TableSeek.cs" Link="Shared/TableSeek.cs" />
+    <Compile Include="$(LegacySource)TableSeekGenerator.cs" Link="Shared/TableSeekGenerator.cs" />
+    <Compile Include="$(LegacySource)TimestampFormat.cs" Link="Shared/TimestampFormat.cs" />
+    <Compile Include="$(LegacySource)TreeParts.cs" Link="Shared/TreeParts.cs" />
+    <Compile Include="$(LegacySource)TunerPaths.cs" Link="Shared/TunerPaths.cs" />
+    <Compile Include="$(LegacySource)TunImageFile.cs" Link="Shared/TunImageFile.cs" />
+    <Compile Include="$(LegacySource)UnitConversion.cs" Link="Shared/UnitConversion.cs" />
+    <Compile Include="$(LegacySource)Units.cs" Link="Shared/Units.cs" />
+    <Compile Include="$(LegacySource)UpatcherSettings.cs" Link="Shared/UpatcherSettings.cs" />
+    <Compile Include="$(LegacySource)UPLogger.cs" Link="Shared/UPLogger.cs" />
+    <Compile Include="$(LegacySource)xdf.cs" Link="Shared/xdf.cs" />
+    <Compile Include="$(LegacySource)XmlPaths.cs" Link="Shared/XmlPaths.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.*" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.*" />
+  </ItemGroup>
+
+</Project>

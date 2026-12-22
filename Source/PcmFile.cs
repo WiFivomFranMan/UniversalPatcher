@@ -109,6 +109,14 @@ namespace UniversalPatcher
                 if (autodetect)
                 {
                     string cfgFile = AutoDetect(this);
+#if CROSSPLATFORM
+                    //One line per matching platform. .NET Framework stops here with "Illegal characters in path."
+                    if (cfgFile.Contains("\n"))
+                    {
+                        _configFileFullName = "";
+                        throw new InvalidDataException("More than one platform matches this file: " + cfgFile.Replace(Environment.NewLine, ", "));
+                    }
+#endif
                     if (cfgFile.Length > 0)
                     {
                         _configFileFullName = XmlPaths.Get(cfgFile);
@@ -601,12 +609,14 @@ namespace UniversalPatcher
             }
         }
 
+#if !CROSSPLATFORM   //Windows Forms only
         public void ImportTinyTunerDB()
         {
             TinyTuner tt = new TinyTuner();
             Logger("Reading TinyTuner DB...", false);
             Logger(tt.ReadTinyDBtoTableData(this, tableDatas));
         }
+#endif
 
         public void UpdateAddressesByOS()
         {

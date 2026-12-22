@@ -768,6 +768,7 @@ namespace UniversalPatcher
             }
         }
 
+#if !CROSSPLATFORM   //Windows Forms only
         public static List<string> GetCurrentNodePath(TreeViewMS tv)
         {
             try
@@ -801,6 +802,7 @@ namespace UniversalPatcher
             }
             return null;
         }
+#endif
 
         public static void AddTablesToTree(TreeNode Node)
         {
@@ -848,6 +850,7 @@ namespace UniversalPatcher
             Application.DoEvents();
         }
 
+#if !CROSSPLATFORM   //Windows Forms only
         public static void RestoreNodePath(TreeViewMS tv, List<string> path, PcmFile PCM)
         {
             try
@@ -911,5 +914,6 @@ namespace UniversalPatcher
                 Debug.WriteLine("Error, TreeParts line " + line + ": " + ex.Message);
             }
         }
+#endif
     }
 }

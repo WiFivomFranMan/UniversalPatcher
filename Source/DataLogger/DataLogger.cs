@@ -353,7 +353,11 @@ namespace UniversalPatcher
             try
             {
                 if (portType == iPortType.FTDI)
+#if CROSSPLATFORM
+                    throw new PlatformNotSupportedException("FTDI direct access is Windows only. Select the adapter's serial port instead.");
+#else
                     port = new FTDIPort(serialPortName);
+#endif
                 else if (portType == iPortType.Serial)
                     port = new Rs232Port(serialPortName);
                 else if (portType == iPortType.TcpIP)

@@ -462,6 +462,20 @@ namespace UniversalPatcher
                 }
                 else
                 {
+#if CROSSPLATFORM
+                    PidMismatchChoice choice = HostServices.Required(HostServices.ResolvePidMismatch, nameof(HostServices.ResolvePidMismatch))(
+                        new PidMismatchRequest { MasterXml = ParameterToXml(masterParms.Last()).ToString(), ProfileXml = ParameterToXml(parm).ToString() });
+                    if (choice == null)
+                    {
+                        LoggerBold("Unknown selection!");
+                        return null;
+                    }
+                    misMatch = choice.Action;
+                    AppSettings.LoggerPidMismatchRemember = choice.Remember;
+                    if (choice.Remember)
+                        AppSettings.LoggerPidMismatch = misMatch;
+                    AppSettings.Save();
+#else
                     frmPidMismatch fpm = new frmPidMismatch();
                     fpm.labelMessage.Text = "Profile's PID settings differ from masterlist, please select method:";
                     fpm.labelMasterPid.Text = ParameterToXml(masterParms.Last()).ToString();
@@ -497,6 +511,7 @@ namespace UniversalPatcher
                         LoggerBold("Unknown selection!");
                         return null;
                     }
+#endif
                 }
                 switch (misMatch)
                 {

@@ -18,3 +18,14 @@ Source/Release/
 Uptools/Debug/
 Uptools/Release/
 Reorganize-Source.ps1
+# Cross-platform port build output
+/src/**/bin/
+/src/**/obj/
+/tests/**/bin/
+/tests/**/obj/
+/tools/**/bin/
+/tools/**/obj/
+/artifacts/
+# Private working notes. Only the public roadmap in docs/port is tracked.
+/docs/*
+!/docs/port/

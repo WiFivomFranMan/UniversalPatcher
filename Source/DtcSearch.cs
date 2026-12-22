@@ -6,8 +6,10 @@ using static Upatcher;
 using System.IO;
 using System.Windows.Forms;
 using System.Diagnostics;
+#if !CROSSPLATFORM
 using System.Runtime.Remoting.Messaging;
 using System.Management.Instrumentation;
+#endif
 using static Helpers;
 
 namespace UniversalPatcher

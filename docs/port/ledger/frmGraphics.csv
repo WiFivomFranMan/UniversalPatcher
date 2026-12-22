@@ -1,0 +1,6 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmGraphics,todo,frmGraphics,,frmGraphics,,,,Source/frmGraphics.cs:13,128,b5d925a249,,,,,
+action:frmGraphics.chart1.Click,todo,chart1,,frmGraphics,chart1,Click,chart1_Click,Source/frmGraphics.Designer.cs:61,4,d1c1e961a8,,,,,
+action:frmGraphics.this.FormClosing,todo,frmGraphics,frmGraphics,frmGraphics,this,FormClosing,frmGraphics_FormClosing,Source/frmGraphics.Designer.cs:72,18,b84fae7049,,,,,
+action:frmGraphics.this.Load,todo,frmGraphics,frmGraphics,frmGraphics,this,Load,frmGraphics_Load,Source/frmGraphics.Designer.cs:73,17,39e739a26f,,,,,
+method:frmGraphics.ctor(),todo,,,frmGraphics,,,ctor(),Source/frmGraphics.cs:15,4,f7e57f5f4f,,,,,

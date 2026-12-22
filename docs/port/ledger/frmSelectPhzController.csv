@@ -1,0 +1,7 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSelectPhzController,partial,,,frmSelectPhzController,,,,Source/frmSelectPhzController.cs:10,77,98f8547891,ChoiceDialog.PickControllerAsync,,,,One button per controller instead of a list. No test.
+action:frmSelectPhzController.ctor().btnOK.Click>lambda,todo,Open,,frmSelectPhzController,btnOK,Click,(lambda),Source/frmSelectPhzController.cs:58,1,3a2256267d,,,,,
+action:frmSelectPhzController.ctor().listControllers.DoubleClick>lambda,todo,,,frmSelectPhzController,listControllers,DoubleClick,(lambda),Source/frmSelectPhzController.cs:54,1,3a2256267d,,,,,
+method:frmSelectPhzController.Accept(),todo,,,frmSelectPhzController,,,Accept(),Source/frmSelectPhzController.cs:69,8,9c78dd325e,,,,,
+method:frmSelectPhzController.Select(PhzFile),todo,,,frmSelectPhzController,,,Select(PhzFile),Source/frmSelectPhzController.cs:79,7,744ea61aed,,,,,
+method:frmSelectPhzController.ctor(PhzFile),todo,,,frmSelectPhzController,,,ctor(PhzFile),Source/frmSelectPhzController.cs:18,50,fdaf7cf2b2,,,,,

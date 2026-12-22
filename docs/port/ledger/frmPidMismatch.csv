@@ -1,0 +1,9 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmPidMismatch,todo,Resolve Pid Mismatch,,frmPidMismatch,,,,Source/DataLogger/frmPidMismatch.cs:12,214,64cf740f26,,,,,
+action:frmPidMismatch.btnOK.Click,todo,OK,,frmPidMismatch,btnOK,Click,btnOK_Click,Source/DataLogger/frmPidMismatch.Designer.cs:78,5,35186e88be,,,,,
+control:frmPidMismatch.chkSaveSelection,todo,Remember selection,,frmPidMismatch,chkSaveSelection,,(not used by the form's code),Source/DataLogger/frmPidMismatch.Designer.cs:35,,ddba522951,,,,,
+control:frmPidMismatch.radioNewCustom,todo,Add as new custom PID,,frmPidMismatch,radioNewCustom,,(not used by the form's code),Source/DataLogger/frmPidMismatch.Designer.cs:38,,d1833c8d3f,,,,,
+control:frmPidMismatch.radioUseMaster,todo,Use PID from master list,,frmPidMismatch,radioUseMaster,,(not used by the form's code),Source/DataLogger/frmPidMismatch.Designer.cs:37,,89776dcf5e,,,,,
+control:frmPidMismatch.radioUseMasterAndSave,todo,Use PID from master list and save updated profile,,frmPidMismatch,radioUseMasterAndSave,,(not used by the form's code),Source/DataLogger/frmPidMismatch.Designer.cs:43,,b176b7cacd,,,,,
+control:frmPidMismatch.radioUseProfile,todo,Update masterlist from profile,,frmPidMismatch,radioUseProfile,,(not used by the form's code),Source/DataLogger/frmPidMismatch.Designer.cs:36,,2377fafdc9,,,,,
+method:frmPidMismatch.ctor(),todo,,,frmPidMismatch,,,ctor(),Source/DataLogger/frmPidMismatch.cs:14,4,8893deb049,,,,,

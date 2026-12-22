@@ -1,0 +1,7 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmJ2534Server,todo,J2534 Server,,frmJ2534Server,,,,Source/DataLogger/Devices/frmJ2534Server.cs:16,102,17b28ba9f2,,,,,
+action:frmJ2534Server.this.FormClosing,todo,J2534 Server,J2534 Server,frmJ2534Server,this,FormClosing,FrmJ2534Server_FormClosing,Source/DataLogger/Devices/frmJ2534Server.cs:32,9,7de4565be8,,,,,
+action:frmJ2534Server.this.Load,todo,J2534 Server,J2534 Server,frmJ2534Server,this,Load,frmJ2534Server_Load,Source/DataLogger/Devices/frmJ2534Server.Designer.cs:55,8,3dee6e6915,,,,,
+action:frmJ2534Server.txtResult.TextChanged,todo,[RichTextBox],,frmJ2534Server,txtResult,TextChanged,txtResult_TextChanged,Source/DataLogger/Devices/frmJ2534Server.Designer.cs:45,4,a69c24c26a,,,,,
+method:frmJ2534Server.ctor(J2534DotNet.J2534Device),todo,,,frmJ2534Server,,,ctor(J2534DotNet.J2534Device),Source/DataLogger/Devices/frmJ2534Server.cs:22,6,35d01c4158,,,,,
+event:frmJ2534Server.uPLogger.UpLogUpdated,todo,,,frmJ2534Server,uPLogger,UpLogUpdated,UPLogger_UpLogUpdated,Source/DataLogger/Devices/frmJ2534Server.cs:31,4,e1067c8ad9,,,,,

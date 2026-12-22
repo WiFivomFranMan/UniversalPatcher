@@ -1,0 +1,13 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmTunerMain,todo,Tuner Main Window,,frmTunerMain,,,,Source/frmTunerMain.cs:15,218,02aeb0387f,,,,,
+action:frmTunerMain.this.FormClosing,todo,Tuner Main Window,Tuner Main Window,frmTunerMain,this,FormClosing,FrmTunerMain_FormClosing,Source/frmTunerMain.cs:53,25,1cb1ca435f,,,,,
+action:frmTunerMain.this.Load,todo,Tuner Main Window,Tuner Main Window,frmTunerMain,this,Load,frmTunerMain_Load,Source/frmTunerMain.Designer.cs:54,19,6c437ca785,,,,,
+method:frmTunerMain.AddSession(SessionType),todo,,,frmTunerMain,,,AddSession(SessionType),Source/frmTunerMain.cs:87,54,bb5d66467c,,,,,
+method:frmTunerMain.CloseSession(TabPage),todo,,,frmTunerMain,,,CloseSession(TabPage),Source/frmTunerMain.cs:142,10,64a207ed1b,,,,,
+"method:frmTunerMain.createMapSessionToolStripMenuItem_Click(object,EventArgs)",todo,,,frmTunerMain,,,"createMapSessionToolStripMenuItem_Click(object,EventArgs)",Source/frmTunerMain.cs:153,4,f1f87fa115,,,,,
+method:frmTunerMain.ctor(),todo,,,frmTunerMain,,,ctor(),Source/frmTunerMain.cs:17,4,e0af26fd15,,,,,
+method:frmTunerMain.ctor(PcmFile),todo,,,frmTunerMain,,,ctor(PcmFile),Source/frmTunerMain.cs:22,5,ce3809a6e9,,,,,
+"method:frmTunerMain.menuStrip1_ItemClicked(object,ToolStripItemClickedEventArgs)",todo,,,frmTunerMain,,,"menuStrip1_ItemClicked(object,ToolStripItemClickedEventArgs)",Source/frmTunerMain.cs:158,4,886ee720a9,,,,,
+"method:frmTunerMain.newSessionToolStripMenuItem_Click(object,EventArgs)",todo,,,frmTunerMain,,,"newSessionToolStripMenuItem_Click(object,EventArgs)",Source/frmTunerMain.cs:83,3,e10f716170,,,,,
+"method:frmTunerMain.saveAsToolStripMenuItem_Click(object,EventArgs)",todo,,,frmTunerMain,,,"saveAsToolStripMenuItem_Click(object,EventArgs)",Source/frmTunerMain.cs:169,5,698557452a,,,,,
+"method:frmTunerMain.saveToolStripMenuItem_Click(object,EventArgs)",todo,,,frmTunerMain,,,"saveToolStripMenuItem_Click(object,EventArgs)",Source/frmTunerMain.cs:163,5,4b7907dc71,,,,,

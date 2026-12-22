@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmPidSelector,todo,Select PID and Conversion,,frmPidSelector,,,,Source/DataLogger/frmPidSelector.cs:15,170,f76faf839b,,,,,
+action:frmPidSelector.btnCancel.Click,todo,Cancel,,frmPidSelector,btnCancel,Click,btnCancel_Click,Source/DataLogger/frmPidSelector.Designer.cs:69,5,9ea13d41e3,,,,,
+action:frmPidSelector.btnOK.Click,todo,OK,,frmPidSelector,btnOK,Click,btnOK_Click,Source/DataLogger/frmPidSelector.Designer.cs:58,12,eab1f44b21,,,,,
+action:frmPidSelector.dataGridView1.DataError,todo,[DataGridView],,frmPidSelector,dataGridView1,DataError,DataGridView1_DataError,Source/DataLogger/frmPidSelector.cs:26,4,4f7e511aff,,,,,
+action:frmPidSelector.this.Load,todo,Select PID and Conversion,Select PID and Conversion,frmPidSelector,this,Load,frmPidSelector_Load,Source/DataLogger/frmPidSelector.Designer.cs:81,5,158df0ca45,,,,,
+method:frmPidSelector.SetupDg(),todo,,,frmPidSelector,,,SetupDg(),Source/DataLogger/frmPidSelector.cs:35,42,9dc092c362,,,,,
+method:frmPidSelector.ctor(),todo,,,frmPidSelector,,,ctor(),Source/DataLogger/frmPidSelector.cs:17,4,34954214af,,,,,

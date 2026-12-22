@@ -1,0 +1,10 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSetDTC,todo,Set DTC,,frmSetDTC,,,,Source/frmSetDTC.cs:13,232,1bfb974ed0,,,,,
+action:frmSetDTC.btnCancel.Click,todo,Cancel,,frmSetDTC,btnCancel,Click,btnCancel_Click,Source/frmSetDTC.Designer.cs:88,5,9ea13d41e3,,,,,
+action:frmSetDTC.btnOK.Click,todo,Set,,frmSetDTC,btnOK,Click,btnOK_Click,Source/frmSetDTC.Designer.cs:78,5,35186e88be,,,,,
+action:frmSetDTC.this.Load,todo,Set DTC,Set DTC,frmSetDTC,this,Load,frmSetDTC_Load,Source/frmSetDTC.Designer.cs:151,4,7b1cf69424,,,,,
+control:frmSetDTC.comboDtcStatus,todo,[ComboBox],,frmSetDTC,comboDtcStatus,,,Source/frmSetDTC.Designer.cs:32,,b3e4c4b598,,,,,
+control:frmSetDTC.comboMIL,todo,[ComboBox],,frmSetDTC,comboMIL,,,Source/frmSetDTC.Designer.cs:39,,b3e4c4b598,,,,,
+control:frmSetDTC.comboType,todo,[ComboBox],,frmSetDTC,comboType,,,Source/frmSetDTC.Designer.cs:40,,b3e4c4b598,,,,,
+"method:frmSetDTC.StartMe(int,PcmFile,List<DtcCode>)",todo,,,frmSetDTC,,,"StartMe(int,PcmFile,List<DtcCode>)",Source/frmSetDTC.cs:27,39,57e604f107,,,,,
+method:frmSetDTC.ctor(),todo,,,frmSetDTC,,,ctor(),Source/frmSetDTC.cs:15,4,634f88ee49,,,,,

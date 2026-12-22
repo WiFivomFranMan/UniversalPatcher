@@ -1,0 +1,7 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSearchSegment,todo,Search segment,,frmSearchSegment,,,,Source/frmSearchSegment.cs:13,148,73247b9957,,,,,
+action:frmSearchSegment.btnOK.Click,todo,OK,,frmSearchSegment,btnOK,Click,btnOK_Click,Source/frmSearchSegment.Designer.cs:82,10,985ae8bdb1,,,,,
+control:frmSearchSegment.txtSearchAddresses,todo,[TextBox],,frmSearchSegment,txtSearchAddresses,,,Source/frmSearchSegment.Designer.cs:34,,ff2e7abfcd,,,,,
+control:frmSearchSegment.txtSearchfor,todo,[TextBox],,frmSearchSegment,txtSearchfor,,,Source/frmSearchSegment.Designer.cs:32,,ff2e7abfcd,,,,,
+"method:frmSearchSegment.InitMe(PcmFile,int)",todo,,,frmSearchSegment,,,"InitMe(PcmFile,int)",Source/frmSearchSegment.cs:22,10,30de5b7469,,,,,
+method:frmSearchSegment.ctor(),todo,,,frmSearchSegment,,,ctor(),Source/frmSearchSegment.cs:15,4,d49cc735b8,,,,,

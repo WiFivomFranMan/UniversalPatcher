@@ -1,0 +1,10 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmExtraOffset,todo,Extra offset range,,frmExtraOffset,,,,Source/frmExtraOffset.cs:12,157,ecfd0efa28,,,,,
+action:frmExtraOffset.btnCancel.Click,todo,Cancel,,frmExtraOffset,btnCancel,Click,btnCancel_Click,Source/frmExtraOffset.Designer.cs:59,5,9ea13d41e3,,,,,
+action:frmExtraOffset.btnOK.Click,todo,OK,,frmExtraOffset,btnOK,Click,btnOK_Click,Source/frmExtraOffset.Designer.cs:69,5,35186e88be,,,,,
+action:frmExtraOffset.this.Load,todo,Extra offset range,Extra offset range,frmExtraOffset,this,Load,frmExtraOffset_Load,Source/frmExtraOffset.Designer.cs:121,4,8aec44741f,,,,,
+control:frmExtraOffset.TextBox1,todo,[TextBox],,frmExtraOffset,TextBox1,,(not used by the form's code),Source/frmExtraOffset.Designer.cs:35,,ff2e7abfcd,,,,,
+control:frmExtraOffset.chkColorCoding,todo,Color coding,,frmExtraOffset,chkColorCoding,,(not used by the form's code),Source/frmExtraOffset.Designer.cs:37,,2313a6eadf,,,,,
+control:frmExtraOffset.chkFilterOutOfRange,todo,Filter out of range tables,,frmExtraOffset,chkFilterOutOfRange,,(not used by the form's code),Source/frmExtraOffset.Designer.cs:32,,867353c0e3,,,,,
+control:frmExtraOffset.chkOffsetBytes,todo,Search offset bytes,,frmExtraOffset,chkOffsetBytes,,(not used by the form's code),Source/frmExtraOffset.Designer.cs:38,,a35664602f,,,,,
+method:frmExtraOffset.ctor(),todo,,,frmExtraOffset,,,ctor(),Source/frmExtraOffset.cs:14,4,06c52f52b7,,,,,

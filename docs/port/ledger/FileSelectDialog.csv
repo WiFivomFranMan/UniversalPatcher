@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:FileSelectDialog.Show()/dialog,todo,=title,dialog built in code,FileSelectDialog,f,,,Source/FileSelectDialog.cs:14,49,92c008a5f9,,,,,
+form:FileSelectDialog.ShowSingle()/dialog,todo,=title,dialog built in code,FileSelectDialog,f,,,Source/FileSelectDialog.cs:66,66,38ce03bfa4,,,,,
+action:FileSelectDialog.Show().add.Click>lambda,todo,Add...,,FileSelectDialog,add,Click,(lambda),Source/FileSelectDialog.cs:41,1,12be5dfc6c,,,,,
+action:FileSelectDialog.Show().bottom.Resize>lambda,todo,,,FileSelectDialog,bottom,Resize,(lambda),Source/FileSelectDialog.cs:35,5,fc187159e5,,,,,
+action:FileSelectDialog.ShowSingle().bottom.Resize>lambda,todo,,,FileSelectDialog,bottom,Resize,(lambda),Source/FileSelectDialog.cs:95,5,fc187159e5,,,,,
+action:FileSelectDialog.ShowSingle().browse.Click>lambda,todo,Browse...,,FileSelectDialog,browse,Click,(lambda),Source/FileSelectDialog.cs:100,14,ccb1b1fee1,,,,,
+action:FileSelectDialog.ShowSingle().lb.DoubleClick>lambda,todo,,,FileSelectDialog,lb,DoubleClick,(lambda),Source/FileSelectDialog.cs:114,1,836705ea5f,,,,,

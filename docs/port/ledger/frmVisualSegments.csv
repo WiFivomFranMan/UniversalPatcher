@@ -1,0 +1,7 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmVisualSegments,todo,Visualize segments,,frmVisualSegments,,,,Source/frmVisualSegments.cs:15,215,d5124ca6c2,,,,,
+action:frmVisualSegments.chkShowOS.CheckedChanged,todo,Show OS and Free space,,frmVisualSegments,chkShowOS,CheckedChanged,chkShowOS_CheckedChanged,Source/frmVisualSegments.Designer.cs:62,4,588f9bf432,,,,,
+action:frmVisualSegments.this.Load,todo,Visualize segments,Visualize segments,frmVisualSegments,this,Load,frmVisualSegments_Load,Source/frmVisualSegments.Designer.cs:73,3,c10e0b0533,,,,,
+control:frmVisualSegments.chart1,todo,chart1,,frmVisualSegments,chart1,,,Source/frmVisualSegments.Designer.cs:34,,d1ca6cfe2f,,,,,
+method:frmVisualSegments.ctor(),todo,,,frmVisualSegments,,,ctor(),Source/frmVisualSegments.cs:17,4,0517b2cf76,,,,,
+method:frmVisualSegments.showChart(PcmFile),todo,,,frmVisualSegments,,,showChart(PcmFile),Source/frmVisualSegments.cs:31,109,5ca3150d54,,,,,

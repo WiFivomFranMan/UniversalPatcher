@@ -1,0 +1,12 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+action:ExtensionMethods.EnableContextMenu().cms.Opening>lambda,todo,,,ExtensionMethods,cms,Opening,(lambda),Source/ExtensionMethods.cs:79,10,a17edda856,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiCopy.Click>lambda,todo,Copy,,ExtensionMethods,tsmiCopy,Click,(lambda),Source/ExtensionMethods.cs:41,1,6601680b57,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiCut.Click>lambda,todo,Cut,,ExtensionMethods,tsmiCut,Click,(lambda),Source/ExtensionMethods.cs:36,1,94d245c0df,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiDelete.Click>lambda,todo,Delete,,ExtensionMethods,tsmiDelete,Click,(lambda),Source/ExtensionMethods.cs:51,1,ca65a6788a,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiFont.Click>lambda,todo,Font,,ExtensionMethods,tsmiFont,Click,(lambda),Source/ExtensionMethods.cs:64,1,5a086522e6,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiPaste.Click>lambda,todo,Paste,,ExtensionMethods,tsmiPaste,Click,(lambda),Source/ExtensionMethods.cs:46,1,5c4a6484a6,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiRedo.Click>lambda,todo,Redo,,ExtensionMethods,tsmiRedo,Click,(lambda),Source/ExtensionMethods.cs:28,1,1520c52af8,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiSavefile.Click>lambda,todo,Save...,,ExtensionMethods,tsmiSavefile,Click,(lambda),Source/ExtensionMethods.cs:70,1,b7df84f8b7,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiSearch.Click>lambda,todo,Search...,,ExtensionMethods,tsmiSearch,Click,(lambda),Source/ExtensionMethods.cs:74,1,9164d2525d,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiSelectAll.Click>lambda,todo,Select All,,ExtensionMethods,tsmiSelectAll,Click,(lambda),Source/ExtensionMethods.cs:59,1,966625615d,,,,,
+action:ExtensionMethods.EnableContextMenu().tsmiUndo.Click>lambda,todo,Undo,,ExtensionMethods,tsmiUndo,Click,(lambda),Source/ExtensionMethods.cs:23,1,c1b9d9ee6c,,,,,

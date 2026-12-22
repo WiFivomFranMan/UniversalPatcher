@@ -1,0 +1,6 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmData,todo,Edit Data,,frmData,,,,Source/frmData.cs:12,101,d6488160bc,,,,,
+action:frmData.btnOK.Click,todo,OK,,frmData,btnOK,Click,btnOK_Click,Source/frmData.Designer.cs:54,5,35186e88be,,,,,
+action:frmData.this.Load,todo,Edit Data,Edit Data,frmData,this,Load,frmData_Load,Source/frmData.Designer.cs:66,4,b46542d6e1,,,,,
+action:frmData.txtData.KeyDown,todo,[TextBox],,frmData,txtData,KeyDown,TxtData_KeyDown,Source/frmData.cs:27,8,071f5cab64,,,,,
+method:frmData.ctor(),todo,,,frmData,,,ctor(),Source/frmData.cs:14,4,5ee0e6446b,,,,,

@@ -1,0 +1,13 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmCheckword,todo,Setup Checkwords,,frmCheckword,,,,Source/frmCheckword.cs:13,304,76f3d89f9f,,,,,
+action:frmCheckword.btnAdd.Click,todo,Add,,frmCheckword,btnAdd,Click,btnAdd_Click,Source/frmCheckword.Designer.cs:75,10,2e57958301,,,,,
+action:frmCheckword.btnDel.Click,todo,Delete,,frmCheckword,btnDel,Click,btnDel_Click,Source/frmCheckword.Designer.cs:120,6,19d44e9ecd,,,,,
+action:frmCheckword.btnOK.Click,todo,OK,,frmCheckword,btnOK,Click,btnOK_Click,Source/frmCheckword.Designer.cs:130,14,455592747c,,,,,
+action:frmCheckword.btnReplace.Click,todo,Replace,,frmCheckword,btnReplace,Click,btnReplace_Click,Source/frmCheckword.Designer.cs:110,11,351d462130,,,,,
+action:frmCheckword.listCheckwords.SelectedIndexChanged,todo,[ListView],,frmCheckword,listCheckwords,SelectedIndexChanged,listCheckwords_SelectedIndexChanged,Source/frmCheckword.Designer.cs:56,9,b2f4cc16d7,,,,,
+control:frmCheckword.txtCheckword,todo,[TextBox],,frmCheckword,txtCheckword,,,Source/frmCheckword.Designer.cs:42,,ff2e7abfcd,,,,,
+control:frmCheckword.txtCheckwordLocation,todo,[TextBox],,frmCheckword,txtCheckwordLocation,,,Source/frmCheckword.Designer.cs:35,,ff2e7abfcd,,,,,
+control:frmCheckword.txtDatalocation,todo,[TextBox],,frmCheckword,txtDatalocation,,,Source/frmCheckword.Designer.cs:37,,ff2e7abfcd,,,,,
+control:frmCheckword.txtKey,todo,[TextBox],,frmCheckword,txtKey,,,Source/frmCheckword.Designer.cs:43,,ff2e7abfcd,,,,,
+"method:frmCheckword.InitMe(PcmFile,int)",todo,,,frmCheckword,,,"InitMe(PcmFile,int)",Source/frmCheckword.cs:22,36,8824b3aeaa,,,,,
+method:frmCheckword.ctor(),todo,,,frmCheckword,,,ctor(),Source/frmCheckword.cs:15,4,f7b9a9aabc,,,,,

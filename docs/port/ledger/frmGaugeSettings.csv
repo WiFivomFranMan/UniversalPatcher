@@ -1,0 +1,13 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmGaugeSettings,todo,Gauge Settings,,frmGaugeSettings,,,,Source/DataLogger/frmGaugeSettings.cs:14,291,ee64aff2f6,,,,,
+action:frmGaugeSettings.btnApply.Click,todo,Apply,,frmGaugeSettings,btnApply,Click,btnApply_Click,Source/DataLogger/frmGaugeSettings.Designer.cs:58,9,68852cb827,,,,,
+action:frmGaugeSettings.btnRemove.Click,todo,Remove,,frmGaugeSettings,btnRemove,Click,btnRemove_Click,Source/DataLogger/frmGaugeSettings.Designer.cs:163,5,502ed3f67c,,,,,
+action:frmGaugeSettings.comboPidName.SelectedIndexChanged,todo,[ComboBox],,frmGaugeSettings,comboPidName,SelectedIndexChanged,comboPidName_SelectedIndexChanged,Source/DataLogger/frmGaugeSettings.Designer.cs:103,5,49c4e73dba,,,,,
+action:frmGaugeSettings.this.Load,todo,Gauge Settings,Gauge Settings,frmGaugeSettings,this,Load,frmGaugeSettings_Load,Source/DataLogger/frmGaugeSettings.Designer.cs:202,18,084a9170b7,,,,,
+control:frmGaugeSettings.comboGaugetype,todo,[ComboBox],,frmGaugeSettings,comboGaugetype,,,Source/DataLogger/frmGaugeSettings.Designer.cs:44,,b3e4c4b598,,,,,
+control:frmGaugeSettings.numMax,todo,[NumericUpDown],,frmGaugeSettings,numMax,,,Source/DataLogger/frmGaugeSettings.Designer.cs:41,,61da3c4181,,,,,
+control:frmGaugeSettings.numMin,todo,[NumericUpDown],,frmGaugeSettings,numMin,,,Source/DataLogger/frmGaugeSettings.Designer.cs:40,,61da3c4181,,,,,
+control:frmGaugeSettings.txtCaption,todo,[TextBox],,frmGaugeSettings,txtCaption,,,Source/DataLogger/frmGaugeSettings.Designer.cs:39,,ff2e7abfcd,,,,,
+method:frmGaugeSettings.LoadPidSettings(),todo,,,frmGaugeSettings,,,LoadPidSettings(),Source/DataLogger/frmGaugeSettings.cs:42,14,bad2cd5d2c,,,,,
+"method:frmGaugeSettings.btnAdvanced_Click(object,EventArgs)",todo,,,frmGaugeSettings,,(never called),"btnAdvanced_Click(object,EventArgs)",Source/DataLogger/frmGaugeSettings.cs:66,6,754512a386,,,,,
+method:frmGaugeSettings.ctor(UpGauge),todo,,,frmGaugeSettings,,,ctor(UpGauge),Source/DataLogger/frmGaugeSettings.cs:17,5,31d07d3d03,,,,,

@@ -1,0 +1,10 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmImportLogFile,todo,Import logfile,,frmImportLogFile,,,,Source/frmImportLogFile.cs:18,282,305f2d112a,,,,,
+action:frmImportLogFile.btnOK.Click,todo,Apply,,frmImportLogFile,btnOK,Click,btnOK_Click,Source/frmImportLogFile.Designer.cs:81,12,254ba920f2,,,,,
+action:frmImportLogFile.btnSelectFile.Click,todo,File:,,frmImportLogFile,btnSelectFile,Click,btnSelectFile_Click,Source/frmImportLogFile.Designer.cs:49,9,f22c7ce0cb,,,,,
+action:frmImportLogFile.dataGridTimeStamps.DataError,todo,[DataGridView],,frmImportLogFile,dataGridTimeStamps,DataError,DataGridTimeStamps_DataError,Source/frmImportLogFile.cs:26,3,2d0972e98f,,,,,
+action:frmImportLogFile.this.Load,todo,Import logfile,Import logfile,frmImportLogFile,this,Load,frmImportLogFile_Load,Source/frmImportLogFile.Designer.cs:116,6,8e3b9aeab8,,,,,
+action:frmImportLogFile.txtFileName.TextChanged,todo,[TextBox],,frmImportLogFile,txtFileName,TextChanged,txtFileName_TextChanged,Source/frmImportLogFile.Designer.cs:59,4,3b2c818ea5,,,,,
+control:frmImportLogFile.chkElapsed,todo,Elapsed time,,frmImportLogFile,chkElapsed,,,Source/frmImportLogFile.Designer.cs:37,,259d14f8be,,,,,
+method:frmImportLogFile.LoadTimeStamps(),todo,,,frmImportLogFile,,,LoadTimeStamps(),Source/frmImportLogFile.cs:52,102,83a395c8f8,,,,,
+method:frmImportLogFile.ctor(),todo,,,frmImportLogFile,,,ctor(),Source/frmImportLogFile.cs:20,4,a51b1f99a6,,,,,

@@ -1,0 +1,12 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSortColumns,todo,Select/Sort Columns,,frmSortColumns,,,,Source/frmSortColumns.cs:15,251,dbd3b4c8b6,,,,,
+action:frmSortColumns.btnApply.Click,todo,Apply,,frmSortColumns,btnApply,Click,btnApply_Click,Source/frmSortColumns.Designer.cs:63,6,b32dfe4d8e,,,,,
+action:frmSortColumns.btnSaveAs.Click,todo,Save as...,,frmSortColumns,btnSaveAs,Click,btnSaveAs_Click,Source/frmSortColumns.Designer.cs:86,8,cfcb1a11be,,,,,
+action:frmSortColumns.chkSelectAll.CheckedChanged,todo,Select all,,frmSortColumns,chkSelectAll,CheckedChanged,chkSelectAll_CheckedChanged,Source/frmSortColumns.Designer.cs:75,7,bea248f821,,,,,
+action:frmSortColumns.dataGridView1.DragDrop,todo,[DataGridView],,frmSortColumns,dataGridView1,DragDrop,DataGridView1_DragDrop,Source/frmSortColumns.cs:50,20,299d84fc4f,,,,,
+action:frmSortColumns.dataGridView1.DragOver,todo,[DataGridView],,frmSortColumns,dataGridView1,DragOver,DataGridView1_DragOver,Source/frmSortColumns.cs:51,4,3e3a26ccc3,,,,,
+action:frmSortColumns.dataGridView1.MouseDown,todo,[DataGridView],,frmSortColumns,dataGridView1,MouseDown,DataGridView1_MouseDown,Source/frmSortColumns.cs:49,21,5cc3e533f1,,,,,
+action:frmSortColumns.dataGridView1.MouseMove,todo,[DataGridView],,frmSortColumns,dataGridView1,MouseMove,DataGridView1_MouseMove,Source/frmSortColumns.cs:48,16,9659aa6484,,,,,
+action:frmSortColumns.this.Load>frmSortColumns2_Load,todo,Select/Sort Columns,Select/Sort Columns,frmSortColumns,this,Load,frmSortColumns2_Load,Source/frmSortColumns.Designer.cs:99,24,24a0a4a4bc,,,,,
+method:frmSortColumns.ApplyChanges(),todo,,,frmSortColumns,,,ApplyChanges(),Source/frmSortColumns.cs:119,14,8a4f11f18e,,,,,
+method:frmSortColumns.ctor(List<ColumnOrder>),todo,,,frmSortColumns,,,ctor(List<ColumnOrder>),Source/frmSortColumns.cs:17,5,ca027ac486,,,,,

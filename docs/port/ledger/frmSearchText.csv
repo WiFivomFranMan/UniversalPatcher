@@ -1,0 +1,13 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSearchText,todo,Search,,frmSearchText,,,,Source/frmSearchText.cs:13,206,5d6056193d,,,,,
+action:frmSearchText.btnSearchNext.Click,todo,Search Next,,frmSearchText,btnSearchNext,Click,btnSearchNext_Click,Source/frmSearchText.Designer.cs:45,19,17af9a85f0,,,,,
+action:frmSearchText.btnSearchPrev.Click,todo,Search Prev,,frmSearchText,btnSearchPrev,Click,btnSearchPrev_Click,Source/frmSearchText.Designer.cs:55,22,687c6ccbf0,,,,,
+action:frmSearchText.this.FormClosing>frmSearchText_UnLoad,todo,Search,Search,frmSearchText,this,FormClosing,frmSearchText_UnLoad,Source/frmSearchText.Designer.cs:78,4,4a16c9423e,,,,,
+action:frmSearchText.txtSearch.TextChanged,todo,[TextBox],,frmSearchText,txtSearch,TextChanged,txtSearch_TextChanged,Source/frmSearchText.Designer.cs:65,5,217e4a415c,,,,,
+"method:frmSearchText.FindAll(RichTextBox,string,int)",todo,,,frmSearchText,,,"FindAll(RichTextBox,string,int)",Source/frmSearchText.cs:98,13,00806f168e,,,,,
+"method:frmSearchText.HighlightAll(RichTextBox,Color,List<int>,int)",todo,,,frmSearchText,,,"HighlightAll(RichTextBox,Color,List<int>,int)",Source/frmSearchText.cs:111,8,01307ad89a,,,,,
+method:frmSearchText.InitMe(RichTextBox),todo,,,frmSearchText,,,InitMe(RichTextBox),Source/frmSearchText.cs:23,6,831a826afa,,,,,
+method:frmSearchText.SearchAll(),todo,,,frmSearchText,,,SearchAll(),Source/frmSearchText.cs:64,12,5b8af01f01,,,,,
+"method:frmSearchText.btnSearchAll_Click(object,EventArgs)",todo,,,frmSearchText,,(never called),"btnSearchAll_Click(object,EventArgs)",Source/frmSearchText.cs:55,8,588edf85bd,,,,,
+method:frmSearchText.clearHighlights(RichTextBox),todo,,,frmSearchText,,,clearHighlights(RichTextBox),Source/frmSearchText.cs:119,7,12e58b6d8b,,,,,
+method:frmSearchText.ctor(),todo,,,frmSearchText,,,ctor(),Source/frmSearchText.cs:15,4,3632afdada,,,,,

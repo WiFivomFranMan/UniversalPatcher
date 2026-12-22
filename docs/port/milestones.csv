@@ -1,0 +1,506 @@
+milestone,match,area
+M0,action:FrmPatcher.openToolStripMenuItem.*,Open bin and segment info
+M0,action:FrmPatcher.btnDisplayFileInfo.*,Open bin and segment info
+M0,action:FrmPatcher.this.Drag*,Open bin and segment info
+M0,action:FrmPatcher.chkAutodetect.*,Open bin and segment info
+M0,control:FrmPatcher.chkCS1,Open bin and segment info
+M0,control:FrmPatcher.chkCS2,Open bin and segment info
+M0,control:FrmPatcher.chkSize,Open bin and segment info
+M0,control:FrmPatcher.chkRange,Open bin and segment info
+M0,control:FrmPatcher.chkExtra,Open bin and segment info
+M0,control:FrmPatcher.txtResult,Open bin and segment info
+M0,method:FrmPatcher.OpenBaseFile(*,Open bin and segment info
+M0,method:FrmPatcher.GetFileInfo(*,Open bin and segment info
+M0,method:FrmPatcher.ShowFileInfo(*,Open bin and segment info
+M4,path:FrmPatcher/CVN*,CVN and TinyTuner databases
+M4,path:FrmPatcher/Mismatch CVN*,CVN and TinyTuner databases
+M4,path:FrmPatcher/Settings > CVN database*,CVN and TinyTuner databases
+M4,action:FrmPatcher.btnReadTinyTunerDB.*,CVN and TinyTuner databases
+M4,action:FrmPatcher.tabFakeCvn.*,CVN and TinyTuner databases
+M4,method:FrmPatcher.ClearCVNlist(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.ClearBadCVNlist(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.RefreshCVNlist(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.RefreshBadCVNlist(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.FilterCVN(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.ClearFakeCVN(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.FakeCvn(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.GetTargetCvn(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.ShowFakeCvnSelectedBytes(*,CVN and TinyTuner databases
+M4,method:FrmPatcher.stockCVNToolStripMenuItem_Click(*,CVN and TinyTuner databases
+M7,action:FrmPatcher.flasherToolStripMenuItem.*,Read and write a PCM (PCM Hammer)
+M7,method:FrmPatcher.btnStartFlashApp_Click(*,Read and write a PCM (PCM Hammer)
+M7,path:FrmTuner/Tools > Read/Write PCM*,Read and write a PCM (PCM Hammer)
+M7,setting:FlashApp,Read and write a PCM (PCM Hammer)
+M7,setting:FLashParams,Read and write a PCM (PCM Hammer)
+M7,format:ext/exe,Read and write a PCM (PCM Hammer)
+M8,path:*/*Create program shortcuts*,Shortcuts and packaging
+M1,path:FrmPatcher/File info*,"File info, checksum fix and save"
+M1,path:FrmPatcher/File >*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Log*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Debug*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Modify bin > Checksum*,"File info, checksum fix and save"
+M1,path:FrmPatcher/bad chk file*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Settings > Mode*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Settings > All settings*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Settings > More settings*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Settings > Remember*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Help*,"File info, checksum fix and save"
+M1,path:FrmPatcher/Universal patcher*,"File info, checksum fix and save"
+M1,action:FrmPatcher.timerDebug.*,"File info, checksum fix and save"
+M1,action:FrmPatcher.menuStrip1.*,"File info, checksum fix and save"
+M1,method:FrmPatcher.ctor(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.RefreshFileInfo(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.SaveBin(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.FixFileChecksum(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.RefreshBadChkFile(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.ShowCustomSearchResult(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.SetWorkingMode(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.fontToolStripMenuItem*(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.btnSaveBin_Click(*,"File info, checksum fix and save"
+M1,method:FrmPatcher.saveToolStripMenuItem_Click(*,"File info, checksum fix and save"
+M3,group:FrmPatcher,Patcher window
+M7,path:frmLogger/J2534*,J2534 console and settings
+M7,path:frmLogger/Settings > J2534*,J2534 console and settings
+M7,path:frmLogger/File > Save J-Console*,J2534 console and settings
+M7,path:frmLogger/Action > Clear J-Console*,J2534 console and settings
+M7,path:frmLogger/Action > Query all devices (J-Console)*,J2534 console and settings
+M7,action:frmLogger.timerJconsole*,J2534 console and settings
+M7,action:frmLogger.mi.Click>Configs*,J2534 console and settings
+M7,action:frmLogger.mi.Click>ConnFlags*,J2534 console and settings
+M7,action:frmLogger.mi.Click>ConnectFlags*,J2534 console and settings
+M7,action:frmLogger.contextMenuConnectFlags.*,J2534 console and settings
+M7,event:frmLogger.jConsole.*,J2534 console and settings
+M7,method:frmLogger.*J2534**,J2534 console and settings
+M7,method:frmLogger.*JConsole**,J2534 console and settings
+M7,method:frmLogger.AppendJconsole**,J2534 console and settings
+M7,method:frmLogger.LoadJPorts*,J2534 console and settings
+M6,path:frmLogger/Tools > Dashboard*,"Graphs, dashboard and histogram"
+M6,path:frmLogger/Tools > Graphics*,"Graphs, dashboard and histogram"
+M6,path:frmLogger/Tools > Histogram*,"Graphs, dashboard and histogram"
+M6,method:frmLogger.ShowGraphics(*,"Graphs, dashboard and histogram"
+M5,group:frmLogger,Logger window
+M0,group:frmSelectPhzController,Open bin and segment info
+M1,group:FrmMain,Main window and shared dialogs
+M1,group:AboutBox1,Main window and shared dialogs
+M1,group:frmCredits,Main window and shared dialogs
+M1,group:frmSplashScreen,Main window and shared dialogs
+M1,group:frmMoreSettings,Main window and shared dialogs
+M1,group:frmFileSelection,Main window and shared dialogs
+M1,group:FileSelectDialog,Main window and shared dialogs
+M1,group:ConfigSelectDialog,Main window and shared dialogs
+M1,group:FrmAsk,Main window and shared dialogs
+M1,group:frmSearchText,Main window and shared dialogs
+M1,group:frmPropertyEditor,Main window and shared dialogs
+M1,group:ExtensionMethods,Main window and shared dialogs
+M2,group:FrmTuner,Tuner window
+M2,group:frmTunerMain,Tuner window
+M2,group:TreeViewMS,Tuner window
+M2,group:FrmTunerTheme,Tuner window
+M2,group:frmSortColumns,Tuner window
+M2,group:frmMapSession,Tuner window
+M2,group:frmRedo,Tuner window
+M2,group:frmData,Tuner window
+M2,group:frmSetDTC,Tuner window
+M2,group:frmEditPairs,Tuner window
+M2,group:frmTableEditor,Table editor and viewers
+M2,group:frmTableVis,Table editor and viewers
+M2,group:frmTableVisDouble,Table editor and viewers
+M2,group:frmTableVisDouble2,Table editor and viewers
+M2,group:HexPanel,Table editor and viewers
+M2,group:HexViewControl,Table editor and viewers
+M2,group:frmTdEditor,Table editor and viewers
+M2,group:frmHeaderSetup,Table editor and viewers
+M2,group:frmHdrSetup,Table editor and viewers
+M2,group:frmTableSelector,Table editor and viewers
+M2,group:frmTableDescription,Table editor and viewers
+M2,group:frmPasteSpecial,Table editor and viewers
+M2,group:frmGraphics,Table editor and viewers
+M2,group:frmEditFlag,Table editor and viewers
+M2,group:frmExtraOffset,"Compare, search and mass edit"
+M2,group:frmHexDiff,"Compare, search and mass edit"
+M2,group:frmMassCompare,"Compare, search and mass edit"
+M2,group:frmMassCopyTables,"Compare, search and mass edit"
+M2,group:frmMassModifyTableData,"Compare, search and mass edit"
+M2,group:frmSelectMassTarget,"Compare, search and mass edit"
+M2,group:frmSelectTableDataProperties,"Compare, search and mass edit"
+M2,group:frmSearchTables,"Compare, search and mass edit"
+M2,group:frmImportFile,"Compare, search and mass edit"
+M3,group:frmEditXML,Segment and XML editors
+M3,group:frmAutodetect,Segment and XML editors
+M3,group:frmRenameXML,Segment and XML editors
+M3,group:frmSegmentSettings,Segment and XML editors
+M3,group:frmSegmenList,Segment and XML editors
+M3,group:frmEditSegmentAddr,Segment and XML editors
+M3,group:frmEditAddress,Segment and XML editors
+M3,group:frmEditDetectAddress,Segment and XML editors
+M3,group:frmEditExtra,Segment and XML editors
+M3,group:frmCheckword,Segment and XML editors
+M3,group:frmSearchSegment,Segment and XML editors
+M3,group:frmSwapSegmentList,Segment and patch tools
+M3,group:frmExtractSegments,Segment and patch tools
+M3,group:frmVisualSegments,Segment and patch tools
+M3,group:frmByteSwap,Segment and patch tools
+M3,group:frmManualPatch,Segment and patch tools
+M3,group:frmPatchSelector,Segment and patch tools
+M3,group:frmChecksumResearch,Checksum and CPU research
+M3,group:frmChecksumResults,Checksum and CPU research
+M3,group:CpuIdentifyForm,Checksum and CPU research
+M4,group:frmDB,CVN and TinyTuner databases
+M5,group:frmSerialPortServer,Logger tools
+M5,group:frmControlCommands,Logger tools
+M5,group:frmLogConverter,Logger tools
+M5,group:frmBinToScript,Logger tools
+M5,group:frmPidMismatch,Logger tools
+M5,group:frmPidSelector,Logger tools
+M5,group:frmSelectDBC,Logger tools
+M5,group:frmSignalView,Logger tools
+M5,group:FrmDeviceTree,Logger tools
+M5,group:AldlLibrary,Logger tools
+M5,group:PopupWindow,Logger tools
+M6,group:frmLoggerGraphics,"Graphs, dashboard and histogram"
+M6,group:frmDashboard,"Graphs, dashboard and histogram"
+M6,group:frmGaugeSettings,"Graphs, dashboard and histogram"
+M6,group:frmHistogram,"Graphs, dashboard and histogram"
+M6,group:frmTableHeaders,"Graphs, dashboard and histogram"
+M6,group:GDISpeedometer,"Graphs, dashboard and histogram"
+M6,group:BarGraph,"Graphs, dashboard and histogram"
+M6,group:frmImportLogFile,"Graphs, dashboard and histogram"
+M7,group:frmJ2534Server,J2534 console and settings
+M7,group:frmJ2534Filters,J2534 console and settings
+M7,group:frmSconfigs,J2534 console and settings
+M8,group:frmCreateShortcuts,Shortcuts and packaging
+M0,file:Source/PcmFile.cs,"Engine: file formats, detection, segments"
+M0,file:Source/AutoDetect.cs,"Engine: file formats, detection, segments"
+M0,file:Source/SegmentConfig.cs,"Engine: file formats, detection, segments"
+M0,file:Source/SegmentInfo.cs,"Engine: file formats, detection, segments"
+M0,file:Source/SegmentSeek.cs,"Engine: file formats, detection, segments"
+M0,file:Source/StaticSegmentInfo.cs,"Engine: file formats, detection, segments"
+M0,file:Source/PcmPlatform.cs,"Engine: file formats, detection, segments"
+M0,file:Source/XmlPaths.cs,"Engine: file formats, detection, segments"
+M0,file:Source/Helpers.cs,"Engine: file formats, detection, segments"
+M0,file:Source/PatcherFunctions.cs,"Engine: file formats, detection, segments"
+M0,file:Source/Crc.cs,"Engine: file formats, detection, segments"
+M0,file:Source/GmEeprom.cs,"Engine: file formats, detection, segments"
+M0,file:Source/Ngc3Checksum.cs,"Engine: file formats, detection, segments"
+M0,file:Source/CalImageFile.cs,"Engine: file formats, detection, segments"
+M0,file:Source/PhzFile.cs,"Engine: file formats, detection, segments"
+M0,file:Source/TunImageFile.cs,"Engine: file formats, detection, segments"
+M0,file:Source/OlsFile.cs,"Engine: file formats, detection, segments"
+M0,file:Source/ForeignFormatPlugin.cs,"Engine: file formats, detection, segments"
+M0,file:Source/UPLogger.cs,"Engine: file formats, detection, segments"
+M1,file:Source/UpatcherSettings.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/Program.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/Debug.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/ExtensionMethods.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/Serializer.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/FileSelectDialog.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/ConfigSelectDialog.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/ListViewSorter.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/VerticalProgressBar.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/MyCheckBox.cs,"Engine: settings, start-up and shared code"
+M1,file:Source/win32.cs,"Engine: settings, start-up and shared code"
+M2,file:Source/TableData.cs,"Engine: tables, search and units"
+M2,file:Source/TableInfo.cs,"Engine: tables, search and units"
+M2,file:Source/TableSeek.cs,"Engine: tables, search and units"
+M2,file:Source/tableSearch.cs,"Engine: tables, search and units"
+M2,file:Source/TableSeekGenerator.cs,"Engine: tables, search and units"
+M2,file:Source/TreeParts.cs,"Engine: tables, search and units"
+M2,file:Source/TunerPaths.cs,"Engine: tables, search and units"
+M2,file:Source/TunerTheme.cs,"Engine: tables, search and units"
+M2,file:Source/MathParser.cs,"Engine: tables, search and units"
+M2,file:Source/MathConverter.cs,"Engine: tables, search and units"
+M2,file:Source/SavingMath.cs,"Engine: tables, search and units"
+M2,file:Source/RootFinding.cs,"Engine: tables, search and units"
+M2,file:Source/Units.cs,"Engine: tables, search and units"
+M2,file:Source/UnitConversion.cs,"Engine: tables, search and units"
+M2,file:Source/OlsTables.cs,"Engine: tables, search and units"
+M2,file:Source/xdf.cs,"Engine: tables, search and units"
+M2,file:Source/SGM.cs,"Engine: tables, search and units"
+M2,file:Source/IntelHex.cs,"Engine: tables, search and units"
+M2,file:Source/SRecord.cs,"Engine: tables, search and units"
+M2,file:Source/ReDo.cs,"Engine: tables, search and units"
+M2,file:Source/DtcSearch.cs,"Engine: tables, search and units"
+M2,file:Source/pidSearch.cs,"Engine: tables, search and units"
+M2,file:Source/ComputeSimilarity.cs,"Engine: tables, search and units"
+M2,file:Source/SubroutineMatcher.cs,"Engine: tables, search and units"
+M2,file:Source/OpcodeLibrary.cs,"Engine: tables, search and units"
+M2,file:Source/Hc11AdcTrace.cs,"Engine: tables, search and units"
+M2,file:Source/Hc11Axis.cs,"Engine: tables, search and units"
+M2,file:Source/Hc11Library.cs,"Engine: tables, search and units"
+M2,file:Source/AiExport.cs,"Engine: tables, search and units"
+M3,file:Source/ChecksumSearcher.cs,Checksum and CPU research
+M3,file:Source/CpuIdentifyForm.cs,Checksum and CPU research
+M4,file:Source/CvnDB.cs,CVN and TinyTuner databases
+M4,file:Source/TinyTuner.cs,CVN and TinyTuner databases
+M4,file:Source/V6crossref.cs,CVN and TinyTuner databases
+M7,file:Source/DataLogger/Devices/J2534Client.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/Devices/J2534Device.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/Devices/J2534Server.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/Devices/FTD2XX_NET.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/Devices/FTDIPort.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/Devices/FTDI_Finder.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/J2534InitParameters.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/JConsole.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/DataLogger/GmKeys.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/IJ2534.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/J2534.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/J2534Defs.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/J2534Detect.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/J2534Device.cs,"Engine: J2534, FTDI and GM keys"
+M7,file:Source/J2534DotNet/J2534DllWrapper.cs,"Engine: J2534, FTDI and GM keys"
+M6,file:Source/Histogram.cs,"Graphs, dashboard and histogram"
+M6,file:Source/DataLogger/GraphSettings.cs,"Graphs, dashboard and histogram"
+M6,file:Source/DataLogger/UpGauge.cs,"Graphs, dashboard and histogram"
+M5,file:Source/DBC.cs,Engine: logging and serial devices
+M5,file:Source/TimestampFormat.cs,Engine: logging and serial devices
+M5,file:Source/AldlLibrary.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/AldlDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/AllProDeviceImplementation.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/AvtDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/DetectPortChange.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/Device.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/Elm327Device.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/ElmDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/ElmDeviceImplementation.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/IPort.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/JetDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/LegacyElmDeviceImplementation.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/MockDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/OBDXProDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/Rs232Port.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/ScanToolDeviceImplementation.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/SerialDevice.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Devices/TcpIpPort.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/AldlLogger.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Analyzer.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/CANQuery.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/DataLogger.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/EECV.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Hertz.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/KeyAlgorithm.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LogConverter.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LogFileReader.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LogParam.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LogParamFile.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LogToBinConverter.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/LoggerUtils.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/MessageReceiver.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/NgcKeys.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/OBDConnection.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/OBDMessage.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/OBDScript.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/ObdEmu.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/PidConfig.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Response.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/SBEC.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/SampleStore.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/SerialData.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Simulator.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/SlotHandler.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/Utility.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/VPW.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/WideBand.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/isotphandler.cs,Engine: logging and serial devices
+M5,file:Source/DataLogger/isotphandlerdefs.cs,Engine: logging and serial devices
+M2,file:Source/frmTuner.cs,Tuner window
+M2,file:Source/HexPanel.cs,Table editor and viewers
+M2,file:Source/HexViewControl.cs,Table editor and viewers
+M5,file:Source/DataLogger/frmControlCommands.cs,Logger tools
+M2,file:Source/frmHexDiff.cs,"Compare, search and mass edit"
+M2,file:Source/frmImportFile.cs,"Compare, search and mass edit"
+M6,file:Source/frmImportLogFile.cs,"Graphs, dashboard and histogram"
+M7,file:Source/DataLogger/frmJ2534Filters.cs,J2534 console and settings
+M5,file:Source/DataLogger/frmLogger.cs,Logger window
+M6,file:Source/DataLogger/frmLoggerGraphics.cs,"Graphs, dashboard and histogram"
+M2,file:Source/frmMassCompare.cs,"Compare, search and mass edit"
+M2,file:Source/frmMassCopyTables.cs,"Compare, search and mass edit"
+M2,file:Source/frmMassModifyTableData.cs,"Compare, search and mass edit"
+M3,file:Source/frmPatchSelector.cs,Segment and patch tools
+M3,file:Source/frmSwapSegmentList.cs,Segment and patch tools
+M2,file:Source/frmTableEditor.cs,Table editor and viewers
+M2,file:Source/frmTableVis.cs,Table editor and viewers
+M2,file:Source/frmTableVisDouble.cs,Table editor and viewers
+M2,file:Source/frmTableVisDouble_HexView.cs,Table editor and viewers
+M3,file:Source/frmVisualSegments.cs,Segment and patch tools
+M1,cli:arg0/-,Command line
+M1,cli:arg0/tourist,Command line
+M1,cli:arg0/basic,Command line
+M1,cli:arg0/advanced,Command line
+M1,cli:*/launcher,Command line
+M1,cli:*/Launcher,Command line
+M1,cli:*/patcher,Command line
+M1,cli:*/Patcher,Command line
+M2,cli:*/tuner,Command line
+M2,cli:*/Tuner,Command line
+M5,cli:*/logger,Command line
+M5,cli:*/Logger,Command line
+M5,cli:arg1/serialport,Command line
+M7,cli:arg0/j2534server,Command line
+M7,script:ioctl,Script commands for J2534
+M7,script:setconfigs,Script commands for J2534
+M7,script:setfilter,Script commands for J2534
+M7,script:clearfilters,Script commands for J2534
+M7,script:programminvoltage,Script commands for J2534
+M7,script:*functmsg,Script commands for J2534
+M7,script:*periodic,Script commands for J2534
+M5,script:*,Script commands
+M7,device:*J2534*,Hardware: J2534 and FTDI
+M7,device:*FTDI*,Hardware: J2534 and FTDI
+M5,device:*,Hardware: serial and network adapters
+M7,setting:*J2534*,Settings: J2534
+M7,setting:*JConsole*,Settings: J2534
+M7,setting:LastJScriptFile,Settings: J2534
+M6,setting:LoggerGraph*,Settings: graphs and dashboard
+M6,setting:LoggerGrapohics*,Settings: graphs and dashboard
+M6,setting:Histogram*,Settings: graphs and dashboard
+M6,setting:Dashboard*,Settings: graphs and dashboard
+M5,setting:Logger*,Settings: logger
+M5,setting:loggerProtocol,Settings: logger
+M5,setting:LogImport*,Settings: logger
+M5,setting:LastLogConverterXml,Settings: logger
+M5,setting:LastScriptFile,Settings: logger
+M5,setting:Timeout*,Settings: logger
+M5,setting:WB*,Settings: logger
+M5,setting:Wbtype,Settings: logger
+M5,setting:SerialServer*,Settings: logger
+M5,setting:UpxLastBaudrate,Settings: logger
+M5,setting:IsoTpDebug,Settings: logger
+M5,setting:AnalyzerNumMessages,Settings: logger
+M5,setting:RetryWrite*,Settings: logger
+M5,setting:ClearFuncAddrOnDisconnect,Settings: logger
+M5,setting:ControlCommandsFile,Settings: logger
+M2,setting:Tuner*,Settings: tuner
+M2,setting:Table*,Settings: tuner
+M2,setting:Mass*,Settings: tuner
+M2,setting:MultitableChars,Settings: tuner
+M2,setting:keyPressWait100ms,Settings: tuner
+M2,setting:Navigator*,Settings: tuner
+M2,setting:PasteSpecial*,Settings: tuner
+M2,setting:frmTd*,Settings: tuner
+M2,setting:frmGraphics*,Settings: tuner
+M2,setting:MapSession*,Settings: tuner
+M2,setting:RecentBin*,Settings: tuner
+M2,setting:xdfImportUseTableName,Settings: tuner
+M2,setting:disableTunerAutoloadSettings,Settings: tuner
+M2,setting:AutomaticOpenImportedFile,Settings: tuner
+M4,setting:AutorefreshCVNlist,Settings: CVN
+M4,setting:CvnPopupAccepted,Settings: CVN
+M4,setting:RequireValidVerForStock,Settings: CVN
+M3,setting:EditXML*,Settings: XML editor
+M1,setting:OpenInStartup,Settings: general
+M1,setting:SuppressAfter,Settings: general
+M1,setting:DebugOn,Settings: general
+M1,setting:DebugFont,Settings: general
+M1,setting:PatcherLogFont,Settings: general
+M1,setting:AutorefreshFileinfo,Settings: general
+M1,setting:MainWindow*,Settings: general
+M1,setting:FileSelection*,Settings: general
+M1,setting:PatcherSplitterDistance,Settings: general
+M1,setting:DisableAutoFixChecksum,Settings: general
+M1,setting:WorkingMode,Settings: general
+M1,setting:SplashShowTime,Settings: general
+M1,setting:ConfirmProgramExit,Settings: general
+M1,setting:XmlRootCleanup,Settings: general
+M0,format:ext/bin,File formats
+M0,format:ext/phz,File formats
+M0,format:ext/cal,File formats
+M0,format:ext/tun,File formats
+M0,format:ext/ols,File formats
+M0,format:ext/xml,File formats
+M0,format:filter/BinFilter,File formats
+M0,format:xml/List<DetectRule>,File formats
+M0,format:xml/List<SegmentConfig>,File formats
+M0,format:xml/List<SegmentSeek>,File formats
+M0,format:xml/List<osAddresses>,File formats
+M0,format:xml/PcmPlatform,File formats
+M1,format:ext/csv,File formats
+M1,format:ext/rtf,File formats
+M1,format:ext/txt,File formats
+M1,format:filter/CsvFilter,File formats
+M1,format:filter/RtfFilter,File formats
+M1,format:filter/RtfFTxtFilter,File formats
+M1,format:filter/TxtFilter,File formats
+M1,format:filter/DebuglogFilter,File formats
+M1,format:xml/UpatcherSettings,File formats
+M4,format:ext/mdb,File formats
+M4,format:xml/List<CVN>,File formats
+M4,format:xml/List<ReferenceCvn>,File formats
+M6,format:filter/DashboardFilter,File formats
+M6,format:filter/HistogramFilter,File formats
+M6,format:filter/DisplayProfileFilter,File formats
+M6,format:xml/HistogramSetup,File formats
+M6,format:xml/List<UpGauge>,File formats
+M6,format:xml/List<PidScalar>,File formats
+M7,format:filter/JProfileFilter,File formats
+M7,format:xml/*J2534InitParameters*,File formats
+M7,format:xml/List<JFilter>,File formats
+M5,format:ext/adx,File formats
+M5,format:ext/ds,File formats
+M5,format:ext/dat,File formats
+M5,format:ext/dbc,File formats
+M5,format:ext/logprofile,File formats
+M5,format:filter/AnalyzerFilter,File formats
+M5,format:filter/DbcFilter,File formats
+M5,format:filter/PidParmFilter,File formats
+M5,format:filter/ProfileFilter,File formats
+M5,format:filter/ScriptFilter,File formats
+M5,format:xml/LogConverter,File formats
+M5,format:xml/List<AldlStreamInfo>,File formats
+M5,format:xml/List<CANDevice>,File formats
+M5,format:xml/List<IdName>,File formats
+M5,format:xml/List<OBDResponse>,File formats
+M5,format:xml/List<PidConfig>,File formats
+M5,format:xml/List<PidProfile>,File formats
+M5,format:xml/List<RealTimeControl>,File formats
+M3,format:ext/patch,File formats
+M3,format:ext/xmlpatch,File formats
+M3,format:ext/py,File formats
+M3,format:filter/AutodetectFilter,File formats
+M3,format:filter/ChecksumSearchFilter,File formats
+M3,format:filter/PatchFilter,File formats
+M3,format:filter/XmlPatchFilter,File formats
+M3,format:filter/PlatformConfigFilter,File formats
+M3,format:filter/SegmentConfigFilter,File formats
+M3,format:filter/SegmentseekFilter,File formats
+M3,format:xml/ChecksumSearchSettings,File formats
+M3,format:xml/List<CkSearchResult>,File formats
+M3,format:xml/List<FileType>,File formats
+M3,format:xml/List<FiletypeFolder>,File formats
+M3,format:xml/List<SwapSegment>,File formats
+M3,format:xml/List<XmlPatch>,File formats
+M3,format:xml/List<XdfPlugin>,File formats
+M2,format:ext/hex,File formats
+M2,format:ext/kp,File formats
+M2,format:ext/s19,File formats
+M2,format:ext/sgm,File formats
+M2,format:ext/upx,File formats
+M2,format:ext/upxlog,File formats
+M2,format:ext/xdf,File formats
+M2,format:ext/xmlx,File formats
+M2,format:ext/zip,File formats
+M2,format:filter/Tablelist*,File formats
+M2,format:filter/Table*,File formats
+M2,format:filter/TunerSessionFilter,File formats
+M2,format:filter/UpxLogFilter,File formats
+M2,format:filter/XdfFilter,File formats
+M2,format:filter/XmlFilter,File formats
+M2,format:filter/XmlXFilter,File formats
+M2,format:filter/ZipFilter,File formats
+M2,format:xml/List<ColumnOrder>,File formats
+M2,format:xml/List<DtcSearchConfig>,File formats
+M2,format:xml/List<ExtraOffsetKeymap>,File formats
+M2,format:xml/List<Hc11RamInput>,File formats
+M2,format:xml/List<OBD2Code>,File formats
+M2,format:xml/List<PidInfo>,File formats
+M2,format:xml/List<PidSearchConfig>,File formats
+M2,format:xml/List<Table*,File formats
+M2,format:xml/List<Units>,File formats
+M2,format:xml/SWCNT,File formats
+M2,format:xml/SessionSettings,File formats
+M2,format:xml/UnitCatalog,File formats
+M5,event:Analyzer.*,Engine: logging and serial devices
+M5,event:WideBand.*,Engine: logging and serial devices
+M5,event:Rs232Port.*,Engine: logging and serial devices
+M5,event:SerialPortService.*,Engine: logging and serial devices
+M7,event:J2534Server.*,"Engine: J2534, FTDI and GM keys"
+M1,event:Program.*,"Engine: settings, start-up and shared code"

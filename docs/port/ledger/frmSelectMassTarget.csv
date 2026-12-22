@@ -1,0 +1,9 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSelectMassTarget,todo,Select target files,,frmSelectMassTarget,,,,Source/frmSelectMassTarget.cs:15,143,b3d8a1bdce,,,,,
+action:frmSelectMassTarget.btnOK.Click,todo,Apply!,,frmSelectMassTarget,btnOK,Click,btnOK_Click,Source/frmSelectMassTarget.Designer.cs:59,5,35186e88be,,,,,
+action:frmSelectMassTarget.chkSelectAll.CheckedChanged,todo,Select All,,frmSelectMassTarget,chkSelectAll,CheckedChanged,chkSelectAll_CheckedChanged,Source/frmSelectMassTarget.Designer.cs:72,10,66e59c4470,,,,,
+action:frmSelectMassTarget.dataGridView1.DataBindingComplete,todo,[DataGridView],,frmSelectMassTarget,dataGridView1,DataBindingComplete,DataGridView1_DataBindingComplete,Source/frmSelectMassTarget.cs:28,5,f568c6c31d,,,,,
+action:frmSelectMassTarget.dataGridView1.DataError,todo,[DataGridView],,frmSelectMassTarget,dataGridView1,DataError,DataGridView1_DataError,Source/frmSelectMassTarget.cs:29,4,12486099ac,,,,,
+action:frmSelectMassTarget.this.Load,todo,Select target files,Select target files,frmSelectMassTarget,this,Load,frmSelectMassTarget_Load,Source/frmSelectMassTarget.Designer.cs:85,3,a64fe652bb,,,,,
+method:frmSelectMassTarget.LoadData(List<frmMassModifyTableData.TableDataExtended>),todo,,,frmSelectMassTarget,,,LoadData(List<frmMassModifyTableData.TableDataExtended>),Source/frmSelectMassTarget.cs:24,7,531f4a5158,,,,,
+method:frmSelectMassTarget.ctor(),todo,,,frmSelectMassTarget,,,ctor(),Source/frmSelectMassTarget.cs:17,6,fd502a64c6,,,,,

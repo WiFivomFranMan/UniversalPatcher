@@ -1,0 +1,11 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSelectTableDataProperties,todo,Select properties,,frmSelectTableDataProperties,,,,Source/frmSelectTableDataProperties.cs:12,255,e7f9b70bbd,,,,,
+action:frmSelectTableDataProperties.btnOK.Click,todo,OK,,frmSelectTableDataProperties,btnOK,Click,btnOK_Click,Source/frmSelectTableDataProperties.Designer.cs:55,5,35186e88be,,,,,
+action:frmSelectTableDataProperties.chkSelectAll.CheckedChanged,todo,Select all,,frmSelectTableDataProperties,chkSelectAll,CheckedChanged,chkSelectAll_CheckedChanged,Source/frmSelectTableDataProperties.Designer.cs:66,13,ea74d26d05,,,,,
+control:frmSelectTableDataProperties.radioAdd,todo,Add as new,Copy mode:,frmSelectTableDataProperties,radioAdd,,(not used by the form's code),Source/frmSelectTableDataProperties.Designer.cs:40,,6ed026855c,,,,,
+control:frmSelectTableDataProperties.radioAddMissing,todo,Add if not exist,Copy mode:,frmSelectTableDataProperties,radioAddMissing,,(not used by the form's code),Source/frmSelectTableDataProperties.Designer.cs:37,,424f318787,,,,,
+control:frmSelectTableDataProperties.radioOwerwrite,todo,Owerwrite if exist,Copy mode:,frmSelectTableDataProperties,radioOwerwrite,,(not used by the form's code),Source/frmSelectTableDataProperties.Designer.cs:39,,8bacc0e021,,,,,
+control:frmSelectTableDataProperties.radioOwerwriteAdd,todo,"Owerwite if exist, add if not",Copy mode:,frmSelectTableDataProperties,radioOwerwriteAdd,,(not used by the form's code),Source/frmSelectTableDataProperties.Designer.cs:38,,c3dc30cde4,,,,,
+"method:frmSelectTableDataProperties.LoadFiles(List<frmMassModifyTableData.TunerFile>,List<string>)",todo,,,frmSelectTableDataProperties,,,"LoadFiles(List<frmMassModifyTableData.TunerFile>,List<string>)",Source/frmSelectTableDataProperties.cs:52,26,1ef3da67e6,,,,,
+"method:frmSelectTableDataProperties.LoadProperties(TableData,bool)",todo,,,frmSelectTableDataProperties,,,"LoadProperties(TableData,bool)",Source/frmSelectTableDataProperties.cs:26,25,b5479a37c5,,,,,
+method:frmSelectTableDataProperties.ctor(),todo,,,frmSelectTableDataProperties,,,ctor(),Source/frmSelectTableDataProperties.cs:14,4,f199ffaed5,,,,,

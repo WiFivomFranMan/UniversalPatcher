@@ -1,0 +1,3 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+action:FrmTunerTheme.dgv.CellPainting>DataGridView_CellPainting,todo,,,FrmTunerTheme,dgv,CellPainting,DataGridView_CellPainting,Source/TunerTheme.cs:218,13,5869e74bee,,,,,
+action:FrmTunerTheme.tc.Selected>TabControl_Selected,todo,,,FrmTunerTheme,tc,Selected,TabControl_Selected,Source/TunerTheme.cs:258,4,0a4bc020c1,,,,,

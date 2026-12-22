@@ -1,0 +1,10 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSearchTables,todo,Search Tables,,frmSearchTables,,,,Source/frmSearchTables.cs:15,215,aaca8ff25f,,,,,
+action:frmSearchTables.btnLoad.Click,todo,Load,Config,frmSearchTables,btnLoad,Click,btnLoad_Click,Source/frmSearchTables.Designer.cs:98,7,faaddcaaf5,,,,,
+action:frmSearchTables.btnSave.Click,todo,Save,Config,frmSearchTables,btnSave,Click,btnSave_Click,Source/frmSearchTables.Designer.cs:88,4,c101c29b76,,,,,
+action:frmSearchTables.btnSaveAs.Click,todo,Save as...,Config,frmSearchTables,btnSaveAs,Click,btnSaveAs_Click,Source/frmSearchTables.Designer.cs:78,9,3c880b01ae,,,,,
+control:frmSearchTables.dataGridConfig,todo,[DataGridView],Config,frmSearchTables,dataGridConfig,,,Source/frmSearchTables.Designer.cs:37,,bd6ce084fe,,,,,
+method:frmSearchTables.LoadConfig(),todo,,,frmSearchTables,,,LoadConfig(),Source/frmSearchTables.cs:23,10,a6f50d8ca5,,,,,
+method:frmSearchTables.LoadFile(string),todo,,,frmSearchTables,,,LoadFile(string),Source/frmSearchTables.cs:57,9,9b4bae40a0,,,,,
+method:frmSearchTables.SaveFile(string),todo,,,frmSearchTables,,,SaveFile(string),Source/frmSearchTables.cs:34,17,dd72362070,,,,,
+method:frmSearchTables.ctor(),todo,,,frmSearchTables,,,ctor(),Source/frmSearchTables.cs:17,4,c9fdc59840,,,,,

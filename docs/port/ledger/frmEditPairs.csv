@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmEditPairs,todo,Edit pairs,,frmEditPairs,,,,Source/frmEditPairs.cs:14,164,541a36f4ed,,,,,
+action:frmEditPairs.btnApply.Click,todo,Apply,,frmEditPairs,btnApply,Click,btnApply_Click,Source/frmEditPairs.Designer.cs:58,14,a9c34e1f8c,,,,,
+action:frmEditPairs.btnCancel.Click,todo,Cancel,,frmEditPairs,btnCancel,Click,btnCancel_Click,Source/frmEditPairs.Designer.cs:69,5,9ea13d41e3,,,,,
+action:frmEditPairs.this.Load,todo,Edit pairs,Edit pairs,frmEditPairs,this,Load,frmEditPairs_Load,Source/frmEditPairs.Designer.cs:81,4,85ef4131a2,,,,,
+control:frmEditPairs.dataGridView1,todo,[DataGridView],,frmEditPairs,dataGridView1,,,Source/frmEditPairs.Designer.cs:32,,bd6ce084fe,,,,,
+method:frmEditPairs.ParsePairs(),todo,,,frmEditPairs,,,ParsePairs(),Source/frmEditPairs.cs:38,39,b674098477,,,,,
+method:frmEditPairs.ctor(),todo,,,frmEditPairs,,,ctor(),Source/frmEditPairs.cs:16,4,8b6a703928,,,,,

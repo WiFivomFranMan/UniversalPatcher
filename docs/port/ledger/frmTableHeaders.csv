@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmTableHeaders,todo,Set Headers,,frmTableHeaders,,,,Source/frmTableHeaders.cs:12,204,0c356381f4,,,,,
+action:frmTableHeaders.btnApply.Click,todo,Apply,,frmTableHeaders,btnApply,Click,btnApply_Click,Source/frmTableHeaders.Designer.cs:134,11,453ab0d582,,,,,
+action:frmTableHeaders.btnCancel.Click,todo,Cancel,,frmTableHeaders,btnCancel,Click,btnCancel_Click,Source/frmTableHeaders.Designer.cs:144,5,9ea13d41e3,,,,,
+control:frmTableHeaders.numMax,todo,[NumericUpDown],,frmTableHeaders,numMax,,,Source/frmTableHeaders.Designer.cs:36,,61da3c4181,,,,,
+control:frmTableHeaders.numMin,todo,[NumericUpDown],,frmTableHeaders,numMin,,,Source/frmTableHeaders.Designer.cs:35,,61da3c4181,,,,,
+control:frmTableHeaders.numStep,todo,[NumericUpDown],,frmTableHeaders,numStep,,,Source/frmTableHeaders.Designer.cs:37,,61da3c4181,,,,,
+method:frmTableHeaders.ctor(),todo,,,frmTableHeaders,,,ctor(),Source/frmTableHeaders.cs:14,4,ea99f7cf7b,,,,,

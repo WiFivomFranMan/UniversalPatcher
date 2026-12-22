@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:BarGraph,todo,,custom control (Panel),BarGraph,,,,Source/BarGraph.cs:9,72,4622ba3e7d,,,,,
+method:BarGraph.DecreaseValue(),todo,,,BarGraph,,(never called),DecreaseValue(),Source/BarGraph.cs:61,4,f656d3603b,,,,,
+method:BarGraph.GetValue(),todo,,,BarGraph,,,GetValue(),Source/BarGraph.cs:53,4,5017695ede,,,,,
+method:BarGraph.IncreaseValue(),todo,,,BarGraph,,(never called),IncreaseValue(),Source/BarGraph.cs:57,4,eab45902cc,,,,,
+method:BarGraph.IncrementValue(float),todo,,,BarGraph,,,IncrementValue(float),Source/BarGraph.cs:65,4,08e33427dd,,,,,
+method:BarGraph.SetValue(float),todo,,,BarGraph,,,SetValue(float),Source/BarGraph.cs:69,11,ceb12ff242,,,,,
+method:BarGraph.ctor(),todo,,,BarGraph,,,ctor(),Source/BarGraph.cs:16,37,a4e6b6f36e,,,,,

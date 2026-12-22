@@ -1,0 +1,5 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmCredits,todo,Credits,,frmCredits,,,,Source/frmCredits.cs:12,78,1ba4c0116d,,,,,
+action:frmCredits.this.Load>Credits_Load,todo,Credits,Credits,frmCredits,this,Load,Credits_Load,Source/frmCredits.Designer.cs:52,13,de6a727502,,,,,
+control:frmCredits.richCredits,todo,[RichTextBox],,frmCredits,richCredits,,,Source/frmCredits.Designer.cs:32,,68c2b1c26a,,,,,
+method:frmCredits.ctor(),todo,,,frmCredits,,,ctor(),Source/frmCredits.cs:14,4,854d6f50aa,,,,,

@@ -1,0 +1,11 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmHeaderSetup,todo,Header Setup,,frmHeaderSetup,,,,Source/frmHeaderSetup.cs:14,348,e4d7af7fee,,,,,
+action:frmHeaderSetup.btnCancel.Click,todo,Cancel,,frmHeaderSetup,btnCancel,Click,btnCancel_Click,Source/frmHeaderSetup.Designer.cs:87,6,9ea13d41e3,,,,,
+action:frmHeaderSetup.btnOK.Click>btnOK_Click_1,todo,Apply & close,,frmHeaderSetup,btnOK,Click,btnOK_Click_1,Source/frmHeaderSetup.Designer.cs:98,12,b66d40d2e3,,,,,
+action:frmHeaderSetup.radioDisplayGrid.CheckedChanged,todo,Grid,Show,frmHeaderSetup,radioDisplayGrid,CheckedChanged,radioDisplayGrid_CheckedChanged,Source/frmHeaderSetup.Designer.cs:133,11,f9392b890d,,,,,
+action:frmHeaderSetup.this.Load,todo,Header Setup,Header Setup,frmHeaderSetup,this,Load,frmHeaderSetup_Load,Source/frmHeaderSetup.Designer.cs:147,8,73ac7429af,,,,,
+control:frmHeaderSetup.radioDisplayEditor,todo,Editor,Show,frmHeaderSetup,radioDisplayEditor,,(not used by the form's code),Source/frmHeaderSetup.Designer.cs:39,,3c5faf2b4d,,,,,
+"method:frmHeaderSetup.LoadHeaders(TableData,List<TableData>)",todo,,,frmHeaderSetup,,,"LoadHeaders(TableData,List<TableData>)",Source/frmHeaderSetup.cs:36,36,dae8e3bbfe,,,,,
+method:frmHeaderSetup.SwitchToEditor(),todo,,,frmHeaderSetup,,,SwitchToEditor(),Source/frmHeaderSetup.cs:145,43,0111429ae4,,,,,
+method:frmHeaderSetup.SwitchToGrid(),todo,,,frmHeaderSetup,,,SwitchToGrid(),Source/frmHeaderSetup.cs:93,52,83cbc6514f,,,,,
+method:frmHeaderSetup.ctor(),todo,,,frmHeaderSetup,,,ctor(),Source/frmHeaderSetup.cs:16,4,01c96e78cc,,,,,

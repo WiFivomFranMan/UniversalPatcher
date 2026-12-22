@@ -1,0 +1,12 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmTdEditor,todo,Table Config Editor,,frmTdEditor,,,,Source/frmTdEditor.cs:15,266,1ff84ab457,,,,,
+action:frmTdEditor.btnHeaders.Click,todo,Column/Row Headers...,,frmTdEditor,btnHeaders,Click,btnHeaders_Click,Source/frmTdEditor.Designer.cs:69,13,61bf5a5ad7,,,,,
+action:frmTdEditor.btnOK.Click,todo,OK,,frmTdEditor,btnOK,Click,btnOK_Click,Source/frmTdEditor.Designer.cs:58,23,3a3dbde379,,,,,
+action:frmTdEditor.this.FormClosing,todo,Table Config Editor,Table Config Editor,frmTdEditor,this,FormClosing,FrmTdEditor_FormClosing,Source/frmTdEditor.cs:49,17,0b43b81891,,,,,
+action:frmTdEditor.this.Load,todo,Table Config Editor,Table Config Editor,frmTdEditor,this,Load,frmTdEditor_Load,Source/frmTdEditor.Designer.cs:82,18,8557887a31,,,,,
+action:frmTdEditor.this.ResizeEnd,todo,Table Config Editor,Table Config Editor,frmTdEditor,this,ResizeEnd,FrmTdEditor_ResizeEnd,Source/frmTdEditor.cs:48,4,41e0f438cf,,,,,
+control:frmTdEditor.dataGridView1,todo,[DataGridView],,frmTdEditor,dataGridView1,,,Source/frmTdEditor.Designer.cs:32,,bd6ce084fe,,,,,
+"method:frmTdEditor.DataGridView1_DataError(object,System.Windows.Forms.DataGridViewDataErrorEventArgs)",todo,,,frmTdEditor,,,"DataGridView1_DataError(object,System.Windows.Forms.DataGridViewDataErrorEventArgs)",Source/frmTdEditor.cs:131,4,7e0dcbc5a3,,,,,
+method:frmTdEditor.LoadTd(),todo,,,frmTdEditor,,,LoadTd(),Source/frmTdEditor.cs:69,37,4eca95c95a,,,,,
+"method:frmTdEditor.ctor(TableData,List<TableData>)",todo,,,frmTdEditor,,,"ctor(TableData,List<TableData>)",Source/frmTdEditor.cs:17,6,02f5ffc50e,,,,,
+"method:frmTdEditor.reverseColumnHeadersToolStripMenuItem_Click(object,EventArgs)",todo,,,frmTdEditor,,(never called),"reverseColumnHeadersToolStripMenuItem_Click(object,EventArgs)",Source/frmTdEditor.cs:141,31,dd4c377a69,,,,,

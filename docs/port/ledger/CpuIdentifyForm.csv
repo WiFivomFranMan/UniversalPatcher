@@ -1,0 +1,12 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:CpuIdentifyForm,todo,,,CpuIdentifyForm,,,,Source/CpuIdentifyForm.cs:22,255,98f8547891,,,,,
+action:CpuIdentifyForm.btnCopy.Click,todo,Copy report,,CpuIdentifyForm,btnCopy,Click,BtnCopy_Click,Source/CpuIdentifyForm.cs:124,15,33e4e47670,,,,,
+action:CpuIdentifyForm.btnIda.Click,todo,IDA setup...,,CpuIdentifyForm,btnIda,Click,BtnIda_Click,Source/CpuIdentifyForm.cs:132,28,e63126fef9,,,,,
+action:CpuIdentifyForm.btnRegs.Click,todo,Base registers,,CpuIdentifyForm,btnRegs,Click,BtnRegs_Click,Source/CpuIdentifyForm.cs:138,16,898ab8b70b,,,,,
+action:CpuIdentifyForm.list.SelectedIndexChanged,todo,,,CpuIdentifyForm,list,SelectedIndexChanged,List_SelectedIndexChanged,Source/CpuIdentifyForm.cs:98,12,9b3db72a32,,,,,
+method:CpuIdentifyForm.CpuBase(),todo,,,CpuIdentifyForm,,,CpuBase(),Source/CpuIdentifyForm.cs:207,6,a5c0f7642d,,,,,
+method:CpuIdentifyForm.FillList(),todo,,,CpuIdentifyForm,,,FillList(),Source/CpuIdentifyForm.cs:148,44,6a302f8a7c,,,,,
+"method:CpuIdentifyForm.ShowResult(IWin32Window,List<CpuGuess>)",todo,,,CpuIdentifyForm,,,"ShowResult(IWin32Window,List<CpuGuess>)",Source/CpuIdentifyForm.cs:32,4,1244c531b7,,,,,
+"method:CpuIdentifyForm.ShowResult(IWin32Window,List<CpuGuess>,byte[],string)",todo,,,CpuIdentifyForm,,,"ShowResult(IWin32Window,List<CpuGuess>,byte[],string)",Source/CpuIdentifyForm.cs:37,8,794679e4c7,,,,,
+method:CpuIdentifyForm.ctor(List<CpuGuess>),todo,,,CpuIdentifyForm,,,ctor(List<CpuGuess>),Source/CpuIdentifyForm.cs:46,3,003d541570,,,,,
+"method:CpuIdentifyForm.ctor(List<CpuGuess>,byte[],string)",todo,,,CpuIdentifyForm,,,"ctor(List<CpuGuess>,byte[],string)",Source/CpuIdentifyForm.cs:50,97,fd993e5c49,,,,,

@@ -1,0 +1,6 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:ConfigSelectDialog.Show()/dialog,todo,=title,dialog built in code,ConfigSelectDialog,f,,,Source/ConfigSelectDialog.cs:21,90,25ed990248,,,,,
+action:ConfigSelectDialog.MakeHeader().add.Click>lambda,todo,Add...,,ConfigSelectDialog,add,Click,(lambda),Source/ConfigSelectDialog.cs:126,1,4aa8bce7b8,,,,,
+action:ConfigSelectDialog.MakeHeader().all.Click>lambda,todo,All,,ConfigSelectDialog,all,Click,(lambda),Source/ConfigSelectDialog.cs:127,1,0bcde8908b,,,,,
+action:ConfigSelectDialog.MakeHeader().none.Click>lambda,todo,None,,ConfigSelectDialog,none,Click,(lambda),Source/ConfigSelectDialog.cs:128,1,01b478f9f1,,,,,
+action:ConfigSelectDialog.MakeList().clb.MouseMove>lambda,todo,,,ConfigSelectDialog,clb,MouseMove,(lambda),Source/ConfigSelectDialog.cs:185,8,fd4073503e,,,,,

@@ -1,0 +1,7 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmByteSwap,todo,Swap bytes,,frmByteSwap,,,,Source/frmByteSwap.cs:12,126,596eba7b42,,,,,
+action:frmByteSwap.btnApply.Click,todo,Apply,Treat data as,frmByteSwap,btnApply,Click,btnApply_Click,Source/frmByteSwap.Designer.cs:93,5,b8bcee076e,,,,,
+control:frmByteSwap.radioEight,todo,Quad (64 bit),Treat data as,frmByteSwap,radioEight,,(not used by the form's code),Source/frmByteSwap.Designer.cs:35,,de674061d6,,,,,
+control:frmByteSwap.radioFour,todo,Dword (32 bit),Treat data as,frmByteSwap,radioFour,,(not used by the form's code),Source/frmByteSwap.Designer.cs:34,,f1c2e2d8e6,,,,,
+control:frmByteSwap.radioTwo,todo,Ushort (16 bits),Treat data as,frmByteSwap,radioTwo,,(not used by the form's code),Source/frmByteSwap.Designer.cs:33,,b8f2223c8d,,,,,
+method:frmByteSwap.ctor(),todo,,,frmByteSwap,,,ctor(),Source/frmByteSwap.cs:14,4,79366ff678,,,,,

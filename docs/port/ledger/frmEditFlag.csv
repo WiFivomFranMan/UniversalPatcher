@@ -1,0 +1,8 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmEditFlag,todo,Set flag,,frmEditFlag,,,,Source/frmEditFlag.cs:13,250,3b7033a8c6,,,,,
+action:frmEditFlag.btnCancel.Click,todo,Cancel,,frmEditFlag,btnCancel,Click,btnCancel_Click,Source/frmEditFlag.Designer.cs:84,4,3a1a1f27f8,,,,,
+action:frmEditFlag.btnSave.Click,todo,Save,,frmEditFlag,btnSave,Click,btnSave_Click,Source/frmEditFlag.Designer.cs:73,67,271d02652a,,,,,
+action:frmEditFlag.this.Load,todo,Set flag,Set flag,frmEditFlag,this,Load,frmEditFlag_Load,Source/frmEditFlag.Designer.cs:107,4,35cef27f6c,,,,,
+control:frmEditFlag.chkFlag,todo,Set,,frmEditFlag,chkFlag,,,Source/frmEditFlag.Designer.cs:33,,2ea33c72e1,,,,,
+method:frmEditFlag.ctor(),todo,,,frmEditFlag,,,ctor(),Source/frmEditFlag.cs:15,4,45d3fdab80,,,,,
+"method:frmEditFlag.loadFlag(PcmFile,TableData)",todo,,,frmEditFlag,,(never called),"loadFlag(PcmFile,TableData)",Source/frmEditFlag.cs:25,44,b034f9ce81,,,,,

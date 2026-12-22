@@ -1,0 +1,6 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmRenameXML,todo,Rename XML,,frmRenameXML,,,,Source/frmRenameXML.cs:12,117,77cc3fc18f,,,,,
+action:frmRenameXML.btnOK.Click,todo,OK,,frmRenameXML,btnOK,Click,btnOK_Click,Source/frmRenameXML.Designer.cs:79,5,35186e88be,,,,,
+control:frmRenameXML.txtNewXML,todo,[TextBox],,frmRenameXML,txtNewXML,,(not used by the form's code),Source/frmRenameXML.Designer.cs:35,,ff2e7abfcd,,,,,
+control:frmRenameXML.txtOldXML,todo,[TextBox],,frmRenameXML,txtOldXML,,(not used by the form's code),Source/frmRenameXML.Designer.cs:34,,ff2e7abfcd,,,,,
+method:frmRenameXML.ctor(),todo,,,frmRenameXML,,,ctor(),Source/frmRenameXML.cs:14,4,26a9a80f83,,,,,

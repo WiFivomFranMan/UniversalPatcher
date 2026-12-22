@@ -1,0 +1,9 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmSignalView,todo,Signal View,,frmSignalView,,,,Source/DataLogger/frmSignalView.cs:12,326,5c6c3e290b,,,,,
+action:frmSignalView.this.Load,todo,Signal View,Signal View,frmSignalView,this,Load,frmSignalView_Load,Source/DataLogger/frmSignalView.Designer.cs:136,14,81f32ae1c5,,,,,
+control:frmSignalView.dataGridBitView,todo,[DataGridView],,frmSignalView,dataGridBitView,,,Source/DataLogger/frmSignalView.Designer.cs:32,,bd6ce084fe,,,,,
+control:frmSignalView.dataGridCanData,todo,[DataGridView],,frmSignalView,dataGridCanData,,,Source/DataLogger/frmSignalView.Designer.cs:33,,bd6ce084fe,,,,,
+control:frmSignalView.dataGridMask,todo,[DataGridView],,frmSignalView,dataGridMask,,,Source/DataLogger/frmSignalView.Designer.cs:34,,bd6ce084fe,,,,,
+control:frmSignalView.txtValue,todo,[TextBox],,frmSignalView,txtValue,,(not used by the form's code),Source/DataLogger/frmSignalView.Designer.cs:35,,ff2e7abfcd,,,,,
+"method:frmSignalView.LoadSignal(byte[],LogParam.PidParameter)",todo,,,frmSignalView,,,"LoadSignal(byte[],LogParam.PidParameter)",Source/DataLogger/frmSignalView.cs:33,151,89ff38c9c2,,,,,
+method:frmSignalView.ctor(),todo,,,frmSignalView,,,ctor(),Source/DataLogger/frmSignalView.cs:14,4,1daf869c81,,,,,

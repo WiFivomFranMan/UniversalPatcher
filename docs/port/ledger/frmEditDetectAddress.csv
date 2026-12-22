@@ -1,0 +1,11 @@
+id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
+form:frmEditDetectAddress,todo,Edit address,,frmEditDetectAddress,,,,Source/frmEditDetectAddress.cs:12,235,6d3261939b,,,,,
+action:frmEditDetectAddress.btnCancel.Click,todo,Cancel,,frmEditDetectAddress,btnCancel,Click,btnCancel_Click,Source/frmEditDetectAddress.Designer.cs:62,4,3a1a1f27f8,,,,,
+action:frmEditDetectAddress.btnOK.Click,todo,OK,,frmEditDetectAddress,btnOK,Click,btnOK_Click,Source/frmEditDetectAddress.Designer.cs:72,20,c7a8ea9bba,,,,,
+control:frmEditDetectAddress.chkEndofFile,todo,From end of file,,frmEditDetectAddress,chkEndofFile,,,Source/frmEditDetectAddress.Designer.cs:36,,f31ad8ba46,,,,,
+control:frmEditDetectAddress.numBytes,todo,[NumericUpDown],,frmEditDetectAddress,numBytes,,,Source/frmEditDetectAddress.Designer.cs:38,,61da3c4181,,,,,
+control:frmEditDetectAddress.radioStartAbsolute,todo,Use address (HEX):,,frmEditDetectAddress,radioStartAbsolute,,,Source/frmEditDetectAddress.Designer.cs:37,,7693a16d9c,,,,,
+control:frmEditDetectAddress.radioStartRead,todo,Read address from (HEX):,,frmEditDetectAddress,radioStartRead,,,Source/frmEditDetectAddress.Designer.cs:39,,7a7b6171e3,,,,,
+control:frmEditDetectAddress.txtStart,todo,[TextBox],,frmEditDetectAddress,txtStart,,,Source/frmEditDetectAddress.Designer.cs:40,,ff2e7abfcd,,,,,
+method:frmEditDetectAddress.ParseAddress(string),todo,,,frmEditDetectAddress,,,ParseAddress(string),Source/frmEditDetectAddress.cs:21,22,dbc056b7de,,,,,
+method:frmEditDetectAddress.ctor(),todo,,,frmEditDetectAddress,,,ctor(),Source/frmEditDetectAddress.cs:14,4,939e66ed07,,,,,

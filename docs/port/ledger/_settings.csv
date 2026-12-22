@@ -15,7 +15,7 @@ setting:DashboardWindowSize,todo,Size,,,DashboardWindowSize,,,Source/UpatcherSet
 setting:DashboardWindowState,todo,FormWindowState,,,DashboardWindowState,,,Source/UpatcherSettings.cs:397,,a4ef819383,,,,,
 setting:DebugFont,todo,SerializableFont,,,DebugFont,,,Source/UpatcherSettings.cs:449,,b1ee8d4d8a,,,,,
 setting:DebugOn,todo,bool,,,DebugOn,,,Source/UpatcherSettings.cs:176,,a1c05e2c4d,,,,,
-setting:DisableAutoFixChecksum,todo,bool,,,DisableAutoFixChecksum,,,Source/UpatcherSettings.cs:248,,5eec953838,,,,,
+setting:DisableAutoFixChecksum,done,bool,,,DisableAutoFixChecksum,,,Source/UpatcherSettings.cs:248,,5eec953838,MainViewModel.FixWhenSaving,EditingTests.Save_as_fixes_checksums_unless_that_is_switched_off,,5eec953838,"Test: clicks ""Fix checksums when saving"" in the Checksums menu."
 setting:EditXMLWindowLocation,todo,Point,,,EditXMLWindowLocation,,,Source/UpatcherSettings.cs:185,,fc2bb7e022,,,,,
 setting:EditXMLWindowSize,todo,Size,,,EditXMLWindowSize,,,Source/UpatcherSettings.cs:183,,84e4016cad,,,,,
 setting:EditXMLWindowState,todo,FormWindowState,,,EditXMLWindowState,,,Source/UpatcherSettings.cs:184,,92e7843b2a,,,,,

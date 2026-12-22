@@ -1,7 +1,7 @@
 id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
 format:ext/adx,todo,file extension,,,.adx,,,Source/AldlLibrary.cs:487,,799cb24fca,,,,,
-format:ext/bin,done,file extension,,,.bin,,,Source/Helpers.cs:28,,51a1f05af8,MainWindow.OnOpenClick,WindowTests.Open_button_and_shortcut_open_the_picked_file,,51a1f05af8,"Test: clicks the Open button (and presses Ctrl+O) with the system's file dialog replaced, and checks that the picked file opens. SegmentTests.Matches_the_original compares the contents."
-format:ext/cal,todo,file extension,,,.cal,,,Source/Helpers.cs:28,,f28c5d59eb,,,,,
+format:ext/bin,done,file extension,,,.bin,,,Source/Helpers.cs:28,,51a1f05af8,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,51a1f05af8,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
+format:ext/cal,done,file extension,,,.cal,,,Source/Helpers.cs:28,,f28c5d59eb,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,f28c5d59eb,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/csv,todo,file extension,,,.csv,,,Source/Helpers.cs:27,,53bb9b0b38,,,,,
 format:ext/dat,todo,file extension,,,.dat,,,Source/frmEditXML.cs:566,,947d5a35ff,,,,,
 format:ext/dbc,todo,file extension,,,.dbc,,,Source/DataLogger/frmLogger.cs:8619,,e93f0a474e,,,,,
@@ -11,25 +11,25 @@ format:ext/hex,todo,file extension,,,.hex,,,Source/frmTuner.cs:6670,,128df13c1e,
 format:ext/kp,todo,file extension,,,.kp,,,Source/Helpers.cs:40,,5147a6de6c,,,,,
 format:ext/logprofile,todo,file extension,,,.logprofile,,,Source/Helpers.cs:56,,42dceceb8d,,,,,
 format:ext/mdb,todo,file extension,,,.mdb,,,Source/CvnDB.cs:27,,a8584e4d63,,,,,
-format:ext/ols,todo,file extension,,,.ols,,,Source/Helpers.cs:28,,56b3097935,,,,,
+format:ext/ols,done,file extension,,,.ols,,,Source/Helpers.cs:28,,56b3097935,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,56b3097935,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/patch,todo,file extension,,,.patch,,,Source/Helpers.cs:25,,a4895eb44a,,,,,
-format:ext/phz,partial,file extension,,,.phz,,,Source/Helpers.cs:28,,3de8e91cf3,MainWindow.OnOpenClick,,,,"Package reading and writing are tested, opening one in the window is not."
+format:ext/phz,done,file extension,,,.phz,,,Source/Helpers.cs:28,,3de8e91cf3,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,3de8e91cf3,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/py,todo,file extension,,,.py,,,Source/CpuIdentifyForm.cs:239,,6e491c0288,,,,,
 format:ext/rtf,todo,file extension,,,.rtf,,,Source/Helpers.cs:54,,b97d62f2e9,,,,,
 format:ext/s19,todo,file extension,,,.s19,,,Source/frmTuner.cs:6699,,d1b5690351,,,,,
 format:ext/sgm,todo,file extension,,,.sgm,,,Source/frmTuner.cs:6640,,81628bd711,,,,,
-format:ext/tun,todo,file extension,,,.tun,,,Source/Helpers.cs:28,,3cee866e17,,,,,
+format:ext/tun,done,file extension,,,.tun,,,Source/Helpers.cs:28,,3cee866e17,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,3cee866e17,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/txt,todo,file extension,,,.txt,,,Source/DataLogger/frmLogger.cs:1362,,486b9a6fc8,,,,,
 format:ext/upx,todo,file extension,,,.upx,,,Source/ConfigSelectDialog.cs:142,,7f196630cc,,,,,
 format:ext/upxlog,todo,file extension,,,.upxlog,,,Source/Helpers.cs:27,,77801a060b,,,,,
 format:ext/xdf,todo,file extension,,,.xdf,,,Source/Helpers.cs:53,,96ffb9b207,,,,,
-format:ext/xml,todo,file extension,,,.xml,,,Source/ConfigSelectDialog.cs:142,,bf92a04e60,,,,,
+format:ext/xml,done,file extension,,,.xml,,,Source/ConfigSelectDialog.cs:142,,bf92a04e60,MainWindow.OnAutodetectClick,EditingTests.Shipped_definitions_are_read_completely,,bf92a04e60,Test: reads every shipped definition file with the original's classes and compares all values with the XML. Without_autodetect_files_are_read_with_the_chosen_config picks one in the window.
 format:ext/xmlpatch,todo,file extension,,,.xmlpatch,,,Source/Helpers.cs:26,,6d33e80d39,,,,,
 format:ext/xmlx,todo,file extension,,,.xmlx,,,Source/Helpers.cs:48,,b5ffa2b60f,,,,,
 format:ext/zip,todo,file extension,,,.zip,,,Source/Helpers.cs:57,,4a70fe9aa6,,,,,
 format:filter/AnalyzerFilter,todo,Analyzer files (*.txt)|*.txt|All files (*.*)|*.*,,,AnalyzerFilter,save,,Source/Helpers.cs:51,,32da013bb1,,,,,
 format:filter/AutodetectFilter,todo,Autodetect files (*.xml)|*.xml|All files (*.*)|*.*,,,AutodetectFilter,open,,Source/Helpers.cs:44,,355afe4ca8,,,,,
-format:filter/BinFilter,todo,BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*,,,BinFilter,open+save,,Source/Helpers.cs:28,,2ef141b7e4,,,,,
+format:filter/BinFilter,done,BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*,,,BinFilter,open+save,,Source/Helpers.cs:28,,2ef141b7e4,FilePicker.FileTypes,EditingTests.File_windows_get_the_types_of_the_original_filters,,2ef141b7e4,
 format:filter/ChecksumSearchFilter,todo,Cksum files (*.xml)|*.xml|All files (*.*)|*.*,,,ChecksumSearchFilter,open+save,,Source/Helpers.cs:35,,56dca50443,,,,,
 format:filter/CsvFilter,todo,CSV files (*.csv)|*.csv|All files (*.*)|*.*,,,CsvFilter,open+save,,Source/Helpers.cs:29,,a89a41b477,,,,,
 format:filter/DashboardFilter,todo,Dash files (*.xml)|*.xml|All files (*.*)|*.*,,,DashboardFilter,open+save,,Source/Helpers.cs:47,,c799bd797d,,,,,
@@ -67,7 +67,7 @@ format:xml/List<CANDevice>,todo,XML document,,,List<CANDevice>,,,Source/PatcherF
 format:xml/List<CVN>,todo,XML document,,,List<CVN>,,,Source/frmDB.cs:315,,a223fbae2d,,,,,
 format:xml/List<CkSearchResult>,todo,XML document,,,List<CkSearchResult>,,,Source/frmChecksumResearch.cs:867,,5dd92b978f,,,,,
 format:xml/List<ColumnOrder>,todo,XML document,,,List<ColumnOrder>,,,Source/PatcherFunctions.cs:2104,,b23270c47e,,,,,
-format:xml/List<DetectRule>,todo,XML document,,,List<DetectRule>,,,Source/PatcherFunctions.cs:1004,,fbbc6a329c,,,,,
+format:xml/List<DetectRule>,done,XML document,,,List<DetectRule>,,,Source/PatcherFunctions.cs:1004,,fbbc6a329c,Upatcher.DetectRule,EditingTests.Shipped_definitions_are_read_completely,,fbbc6a329c,Test: reads every shipped file of this type and compares all values with the XML. The classes are the original's own source.
 format:xml/List<DtcSearchConfig>,todo,XML document,,,List<DtcSearchConfig>,,,Source/PatcherFunctions.cs:974,,1075ece7c1,,,,,
 format:xml/List<ExtraOffsetKeymap>,todo,XML document,,,List<ExtraOffsetKeymap>,,,Source/PatcherFunctions.cs:1074,,1f597913bc,,,,,
 format:xml/List<FileType>,todo,XML document,,,List<FileType>,,,Source/PatcherFunctions.cs:921,,4b72f4d5b2,,,,,
@@ -85,8 +85,8 @@ format:xml/List<PidScalar>,todo,XML document,,,List<PidScalar>,,,Source/DataLogg
 format:xml/List<PidSearchConfig>,todo,XML document,,,List<PidSearchConfig>,,,Source/PatcherFunctions.cs:989,,573c4c7906,,,,,
 format:xml/List<RealTimeControl>,todo,XML document,,,List<RealTimeControl>,,,Source/DataLogger/LoggerUtils.cs:664,,ada6858cf9,,,,,
 format:xml/List<ReferenceCvn>,todo,XML document,,,List<ReferenceCvn>,,,Source/frmDB.cs:362,,fd44cbfa48,,,,,
-format:xml/List<SegmentConfig>,todo,XML document,,,List<SegmentConfig>,,,Source/PcmFile.cs:1170,,ce15bee866,,,,,
-format:xml/List<SegmentSeek>,todo,XML document,,,List<SegmentSeek>,,,Source/SegmentSeek.cs:298,,f9d2b4ffac,,,,,
+format:xml/List<SegmentConfig>,done,XML document,,,List<SegmentConfig>,,,Source/PcmFile.cs:1170,,ce15bee866,UniversalPatcher.SegmentConfig,EditingTests.Shipped_definitions_are_read_completely,,ce15bee866,Test: reads every shipped file of this type and compares all values with the XML. The classes are the original's own source.
+format:xml/List<SegmentSeek>,done,XML document,,,List<SegmentSeek>,,,Source/SegmentSeek.cs:298,,f9d2b4ffac,UniversalPatcher.SegmentSeek,EditingTests.Shipped_definitions_are_read_completely,,f9d2b4ffac,Test: reads every shipped file of this type and compares all values with the XML. The classes are the original's own source.
 format:xml/List<SwapSegment>,todo,XML document,,,List<SwapSegment>,,,Source/PatcherFunctions.cs:1018,,88e0550fe7,,,,,
 format:xml/List<TableData>,todo,XML document,,,List<TableData>,,,Source/PcmFile.cs:960,,ca5e6ec441,,,,,
 format:xml/List<TableSearchConfig>,todo,XML document,,,List<TableSearchConfig>,,,Source/frmSearchTables.cs:40,,92fdf9e592,,,,,
@@ -95,9 +95,9 @@ format:xml/List<Units>,todo,XML document,,,List<Units>,,,Source/PatcherFunctions
 format:xml/List<UpGauge>,todo,XML document,,,List<UpGauge>,,,Source/DataLogger/frmDashboard.cs:71,,68cdbd950c,,,,,
 format:xml/List<XdfPlugin>,todo,XML document,,,List<XdfPlugin>,,,Source/frmEditXML.cs:532,,a857603cb7,,,,,
 format:xml/List<XmlPatch>,todo,XML document,,,List<XmlPatch>,,,Source/PatcherFunctions.cs:2864,,e36d8974c4,,,,,
-format:xml/List<osAddresses>,todo,XML document,,,List<osAddresses>,,,Source/PcmFile.cs:1469,,345d3d308e,,,,,
+format:xml/List<osAddresses>,done,XML document,,,List<osAddresses>,,,Source/PcmFile.cs:1469,,345d3d308e,UniversalPatcher.PcmFile.osAddresses,EditingTests.Shipped_definitions_are_read_completely,,345d3d308e,Test: reads every shipped file of this type and compares all values with the XML. The classes are the original's own source.
 format:xml/LogConverter,todo,XML document,,,LogConverter,,,Source/DataLogger/frmLogConverter.cs:462,,9d47592bdd,,,,,
-format:xml/PcmPlatform,todo,XML document,,,PcmPlatform,,,Source/PcmFile.cs:470,,fe2da489ef,,,,,
+format:xml/PcmPlatform,done,XML document,,,PcmPlatform,,,Source/PcmFile.cs:470,,fe2da489ef,UniversalPatcher.PcmPlatform,EditingTests.Shipped_definitions_are_read_completely,,fe2da489ef,Test: reads every shipped file of this type and compares all values with the XML. The classes are the original's own source.
 format:xml/SWCNT,todo,XML document,,,SWCNT,,,Source/frmImportFile.cs:363,,916a10eea3,,,,,
 format:xml/SessionSettings,todo,XML document,,,SessionSettings,,,Source/frmTuner.cs:8182,,111f2e42d5,,,,,
 format:xml/UnitCatalog,todo,XML document,,,UnitCatalog,,,Source/UnitConversion.cs:141,,f479f3030a,,,,,

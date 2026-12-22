@@ -68,6 +68,13 @@ public sealed class EngineFixture : IDisposable
         finally { PhzFile.SelectControllerHandler = select; }
     }
 
+    /// <summary>The bytes of a synthetic image, without opening it.</summary>
+    public byte[] Build(string name)
+    {
+        string xml = Path.Combine(DataFolder, "XML");
+        return Testing.SyntheticBin.Build(xml, Testing.SyntheticBin.Cases(xml).Single(c => c.Name == name));
+    }
+
     private readonly Dictionary<string, (DateTime Time, long Length)> shipped = [];
 
     private void RestoreDataFolder()

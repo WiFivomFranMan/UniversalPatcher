@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:UniversalPatcher.App"
+        x:Class="UniversalPatcher.App.FileSelectionWindow"
+        x:DataType="local:FileSelection"
+        Title="Select files"
+        Width="860" Height="560" MinWidth="520" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel Margin="16">
+    <DockPanel DockPanel.Dock="Top" HorizontalSpacing="8">
+      <TextBlock Text="Folder" VerticalAlignment="Center" />
+      <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse…" Click="OnBrowseClick" />
+      <TextBox x:Name="FolderBox" Text="{Binding Folder, Mode=TwoWay}" KeyDown="OnFolderKeyDown" />
+    </DockPanel>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,8" ItemSpacing="24">
+      <CheckBox x:Name="SelectAllBox" Content="Select all" IsChecked="{Binding SelectAll}" />
+      <CheckBox x:Name="SubfoldersBox" Content="Include subfolders" IsChecked="{Binding IncludeSubfolders}" />
+      <CheckBox x:Name="CustomTypesBox" Content="Include custom file types" IsChecked="{Binding IncludeCustomFileTypes}" />
+    </WrapPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" HorizontalSpacing="8">
+      <Button x:Name="OkButton" DockPanel.Dock="Right" Classes="accent" Click="OnOkClick" IsEnabled="{Binding HasChecked}" />
+      <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Click="OnCancelClick" />
+      <TextBlock x:Name="StatusText" Text="{Binding Status}" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+    <DataGrid x:Name="FileGrid" ItemsSource="{Binding Files}" IsReadOnly="True" SelectionMode="Extended" CanUserResizeColumns="True" GridLinesVisibility="Horizontal"
+              HeadersVisibility="Column" KeyDown="OnGridKeyDown">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Width="44" CanUserResize="False" CanUserSort="False">
+          <DataTemplate x:DataType="local:FileItem">
+            <CheckBox IsChecked="{Binding IsChecked}" HorizontalAlignment="Center" MinWidth="0" />
+          </DataTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="File" Binding="{Binding Name}" Width="*" />
+        <DataGridTextColumn Header="Folder" Binding="{Binding Folder}" Width="*" />
+        <DataGridTextColumn Header="Size" Binding="{Binding Size, StringFormat={}{0:N0}}" SortMemberPath="Size" Width="120" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</Window>

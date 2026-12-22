@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows.Forms;
@@ -9,7 +8,6 @@ using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Input.Raw;
-using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -19,62 +17,11 @@ using Button = Avalonia.Controls.Button;
 
 namespace UniversalPatcher.Tests;
 
-/// <summary>Drives the real window, drawn off-screen, and keeps screenshots in artifacts/screenshots.</summary>
+/// <summary>Opening files, and what the window shows about them.</summary>
 [Collection(EngineCollection.Name)]
-public sealed class WindowTests(EngineFixture engine)
+public sealed class WindowTests(EngineFixture engine) : WindowTest(engine)
 {
-    private async Task<MainWindow> ShowAsync(string? file = null)
-    {
-        var window = new MainWindow();
-        window.Show();
-        await window.ViewModel.InitializeAsync(() => engine.DataFolder);
-        Assert.Equal("Ready", Text(window, "StatusText"));
-        if (file != null)
-            await window.ViewModel.OpenAsync(file);
-        Dispatcher.UIThread.RunJobs();
-        return window;
-    }
-
-    private static void Screenshot(Window window, string name)
-    {
-        string folder = Path.Combine(Repo.Root, "artifacts", "screenshots");
-        Directory.CreateDirectory(folder);
-        using var frame = window.CaptureRenderedFrame();
-        Assert.NotNull(frame);
-        frame.Save(Path.Combine(folder, name + ".png"), new PngBitmapEncoderOptions());
-    }
-
-    private static T Find<T>(Window window, string name) where T : Avalonia.Controls.Control =>
-        window.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
-    private static string Text(Window window, string name) => Find<TextBlock>(window, name).Text ?? "";
-    private static string[] LogOnScreen(Window window) =>
-        Find<ItemsControl>(window, "LogList").GetVisualDescendants().OfType<SelectableTextBlock>().Select(t => t.Text ?? "").ToArray();
-
-    /// <summary>What one cell of the segment list shows, found by its column's title.</summary>
-    private static TextBlock Cell(DataGrid grid, SegmentRow row, string header)
-    {
-        var column = grid.Columns.Single(c => (string)c.Header == header);
-        grid.ScrollIntoView(row, column);
-        Dispatcher.UIThread.RunJobs();
-        var content = column.GetCellContent(row)!;
-        return content as TextBlock ?? content.GetVisualDescendants().OfType<TextBlock>().Single();
-    }
-
-    private static void Click(Window window, Visual target)
-    {
-        Point centre = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), window)!.Value;
-        window.MouseDown(centre, MouseButton.Left);
-        window.MouseUp(centre, MouseButton.Left);
-        Dispatcher.UIThread.RunJobs();
-    }
-
-    /// <summary>Lets the window work until something is true, as handlers cannot be awaited from outside.</summary>
-    private static async Task Until(Func<bool> done, string what)
-    {
-        for (var end = DateTime.UtcNow.AddSeconds(30); !done(); await Task.Delay(10))
-            Assert.True(DateTime.UtcNow < end, "Still waiting: " + what);
-        Dispatcher.UIThread.RunJobs();
-    }
+    private readonly EngineFixture engine = engine;
 
     [AvaloniaFact]
     public async Task Empty_window_offers_to_open_a_file()
@@ -88,47 +35,41 @@ public sealed class WindowTests(EngineFixture engine)
 
     // ---------------------------------------------------------------- opening files
 
-    /// <summary>What a file picker or another program hands over. Avalonia does not let other code implement this interface directly.</summary>
-    public class FakeFile : DispatchProxy
-    {
-        private Uri uri = null!;
-        public static IStorageFile At(string pathOrUri)
-        {
-            var file = Create<IStorageFile, FakeFile>();
-            ((FakeFile)(object)file).uri = new Uri(pathOrUri);
-            return file;
-        }
-        protected override object? Invoke(MethodInfo? method, object?[]? args) => method!.Name switch
-        {
-            "get_Path" => uri,
-            "get_Name" => Uri.UnescapeDataString(uri.Segments[^1]),
-            "Dispose" => null,
-            _ => throw new NotSupportedException(method.Name)
-        };
-    }
-
     [AvaloniaTheory]
-    [InlineData(true)]
-    [InlineData(false)]
+    [InlineData("button", "e38-good")]
+    [InlineData("shortcut", "cal-p01")]
+    [InlineData("menu", "tun-one")]
+    [InlineData("menu", "phz-one")]
+    [InlineData("button", "ols-old-second")]
+    [Trait("Parity", "action:FrmPatcher.openToolStripMenuItem.Click")]
     [Trait("Parity", "format:ext/bin")]
-    public async Task Open_button_and_shortcut_open_the_picked_file(bool mouse)
+    [Trait("Parity", "format:ext/cal")]
+    [Trait("Parity", "format:ext/ols")]
+    [Trait("Parity", "format:ext/phz")]
+    [Trait("Parity", "format:ext/tun")]
+    public async Task Open_button_menu_and_shortcut_open_the_picked_file(string how, string name)
     {
-        using var bin = engine.OpenSynthetic("e38-good");
+        using var bin = engine.OpenSynthetic(name);
         var window = await ShowAsync();
-        FilePickerOpenOptions? asked = null;
-        window.PickFiles = options =>
-        {
-            asked = options;
-            return Task.FromResult<IReadOnlyList<IStorageFile>>([FakeFile.At(bin.Path)]);
-        };
-        if (mouse)
+        window.Storage = FakeStorage.With(_ => [bin.Path], out var picker);
+        if (how == "button")
             Click(window, Find<Button>(window, "OpenButton"));
+        else if (how == "menu")
+            ClickMenu(window, "FileMenu", "OpenItem");
         else
-            window.KeyPressQwerty(PhysicalKey.O, OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control);
+            Shortcut(window, PhysicalKey.O);
         await Until(() => window.ViewModel is { HasFile: true, IsBusy: false }, "the picked file opens");
-        Assert.Equal(["*.bin", "*.phz", "*.cal", "*.tun", "*.ols"], asked!.FileTypeFilter![0].Patterns);
-        Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
-        Assert.Equal("e38-good.bin - Universal Patcher", window.Title);
+        var types = ((FilePickerOpenOptions)picker.Asked!).FileTypeFilter!;
+        string[] shown = ["*.bin", "*.phz", "*.cal", "*.tun", "*.ols"];
+        Assert.Equal(OperatingSystem.IsLinux() ? shown.Concat(shown.Select(s => s.ToUpperInvariant())) : shown, types[0].Patterns);
+        Assert.Equal(["*"], types[^1].Patterns);
+        string file = Path.GetFileName(bin.Path);
+        Assert.Equal(file, Text(window, "FileNameText"));
+        Assert.Equal(file + " - Universal Patcher", window.Title);
+        var original = SegmentTests.Recorded(name);
+        Assert.Contains("OS " + original.GetProperty("os").GetString(), Text(window, "SummaryText"));
+        Assert.Equal(original.GetProperty("segments").EnumerateArray().Where(s => !s.GetProperty("missing").GetBoolean()).Select(s => s.GetProperty("name").GetString()),
+            ((IEnumerable<SegmentRow>)Find<DataGrid>(window, "SegmentGrid").ItemsSource).Select(r => r.Name));
         window.Close();
     }
 
@@ -138,13 +79,13 @@ public sealed class WindowTests(EngineFixture engine)
         using var bin = engine.OpenSynthetic("e38-good");
         var window = await ShowAsync(bin.Path);
         bool asked = false;
-        window.PickFiles = _ =>
+        window.Storage = FakeStorage.With(_ =>
         {
             asked = true;
-            return Task.FromResult<IReadOnlyList<IStorageFile>>([]);
-        };
+            return [];
+        });
         Click(window, Find<Button>(window, "OpenButton"));
-        Assert.True(asked);
+        await Until(() => asked && !window.ViewModel.IsBusy, "the file window is closed");
         Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
         Assert.Equal("8 segments", Text(window, "StatusText"));
         window.Close();
@@ -154,39 +95,51 @@ public sealed class WindowTests(EngineFixture engine)
     public async Task Picker_problems_are_reported()
     {
         var window = await ShowAsync();
-        window.PickFiles = _ => throw new PlatformNotSupportedException("no file chooser");
+        window.Storage = FakeStorage.With(_ => throw new PlatformNotSupportedException("no file chooser"));
         Click(window, Find<Button>(window, "OpenButton"));
+        await Until(() => window.ViewModel.Status.Contains("no file chooser"), "the problem is shown");
         Assert.Equal("The file window could not be opened: no file chooser", Text(window, "StatusText"));
 
-        window.PickFiles = _ => Task.FromResult<IReadOnlyList<IStorageFile>>([FakeFile.At("content://phone/tune%20one.bin")]);
+        window.Storage = FakeStorage.With(_ => ["content://phone/tune%20one.bin"]);
         Click(window, Find<Button>(window, "OpenButton"));
+        await Until(() => window.ViewModel.Status.StartsWith("tune one.bin"), "the problem is shown");
         Assert.StartsWith("tune one.bin is not in a folder", Text(window, "StatusText"));
-        Assert.Contains(LogOnScreen(window), l => l.StartsWith("tune one.bin is not in a folder"));
+        Assert.Contains(LogOf(window), l => l.StartsWith("tune one.bin is not in a folder"));
         window.Close();
     }
 
     [AvaloniaFact]
-    public async Task Dropped_files_open_and_extra_ones_are_mentioned()
+    [Trait("Parity", "action:FrmPatcher.this.DragEnter")]
+    [Trait("Parity", "action:FrmPatcher.this.DragDrop")]
+    public async Task Every_dropped_file_opens_and_the_last_one_stays()
     {
         using var bin = engine.OpenSynthetic("e38-good");
+        string second = CopyOf(bin.Path, "second.bin");
         var window = await ShowAsync();
-        void Drop(params DataTransferItem[] items)
+        DragDropEffects Drop(params DataTransferItem[] items)
         {
             var data = new DataTransfer();
             foreach (var item in items)
                 data.Add(item);
+            DragDropEffects effect = DragDropEffects.Copy | DragDropEffects.Move;
+            // Avalonia tells the system about the effect in the event itself, so read it after the window's own handler.
+            void Read(object? sender, DragEventArgs e) => effect = e.DragEffects;
+            window.AddHandler(DragDrop.DragOverEvent, Read);
             foreach (var step in new[] { RawDragEventType.DragEnter, RawDragEventType.DragOver, RawDragEventType.Drop })
-                window.DragDrop(new Point(400, 300), step, data, DragDropEffects.Copy);
+                window.DragDrop(new Point(400, 300), step, data, DragDropEffects.Copy | DragDropEffects.Move);
+            window.RemoveHandler(DragDrop.DragOverEvent, Read);
             Dispatcher.UIThread.RunJobs();
+            return effect;
         }
 
-        Drop(DataTransferItem.CreateText("only text"));
+        Assert.Equal(DragDropEffects.None, Drop(DataTransferItem.CreateText("only text")));
         Assert.Equal("Only files can be dropped here.", Text(window, "StatusText"));
 
-        Drop(DataTransferItem.CreateFile(FakeFile.At(bin.Path)), DataTransferItem.CreateFile(FakeFile.At(Path.Combine(engine.DataFolder, "second.bin"))));
-        await Until(() => window.ViewModel is { HasFile: true, IsBusy: false }, "the dropped file opens");
-        Assert.Equal("e38-good.bin", Text(window, "FileNameText"));
-        Assert.Contains("Opening only the first of 2 files: e38-good.bin", LogOnScreen(window));
+        Assert.Equal(DragDropEffects.Copy, Drop(DataTransferItem.CreateFile(FakeFile.At(bin.Path)), DataTransferItem.CreateFile(FakeFile.At(second))));
+        await Until(() => window.ViewModel is { Report.FileName: "second.bin", IsBusy: false }, "both files open");
+        string[] log = LogOf(window);
+        int first = Array.FindIndex(log, l => l == "e38-good.bin (e38 (v 3))"), last = Array.FindIndex(log, l => l == "second.bin (e38 (v 3))");
+        Assert.True(first >= 0 && last > first, string.Join("\n", log));
         window.Close();
     }
 
@@ -239,7 +192,7 @@ public sealed class WindowTests(EngineFixture engine)
         await window.ViewModel.OpenAsync(Path.Combine(engine.DataFolder, "nope.bin"));
         Dispatcher.UIThread.RunJobs();
         Assert.Equal("Could not open nope.bin. The log has the reason.", Text(window, "StatusText"));
-        Assert.Contains(LogOnScreen(window), l => l.Contains("Could not find file") && l.Contains("nope.bin"));
+        Assert.Contains(LogOf(window), l => l.Contains("Could not find file") && l.Contains("nope.bin"));
         Assert.Equal("No file open", Text(window, "FileNameText"));
         Assert.Equal("Universal Patcher", window.Title);
         Assert.False(Find<TextBlock>(window, "ChecksumText").IsEffectivelyVisible);
@@ -255,15 +208,8 @@ public sealed class WindowTests(EngineFixture engine)
         using var bin = engine.OpenSynthetic("e40-multimatch");
         var window = await ShowAsync(bin.Path);
         Assert.Contains("could not be listed", Text(window, "NotRecognisedText"));
-        Assert.Contains(LogOnScreen(window), l => l.Contains("More than one platform matches") && l.Contains("e40.xml") && l.Contains("p01-p59.xml"));
+        Assert.Contains(LogOf(window), l => l.Contains("More than one platform matches") && l.Contains("e40.xml") && l.Contains("p01-p59.xml"));
         window.Close();
-    }
-
-    private static string CopyOf(string file, string name)
-    {
-        string copy = Path.Combine(Path.GetDirectoryName(file)!, name);
-        File.Copy(file, copy, true);
-        return copy;
     }
 
     // ---------------------------------------------------------------- what the list shows
@@ -401,8 +347,12 @@ public sealed class WindowTests(EngineFixture engine)
         using var bin = engine.OpenSynthetic("e38-good");
         var window = await ShowAsync(bin.Path);
         foreach (string line in bin.Log.ReplaceLineEndings("\n").Split('\n').Where(l => l != ""))
-            Assert.Contains(line, LogOnScreen(window));
-        Assert.Contains("Loading file: e38.xml [OK]", LogOnScreen(window));
+            Assert.Contains(line, LogOf(window));
+        Assert.Contains("Loading file: e38.xml [OK]", LogOf(window));
+        // The end is in view, and the text fills the room there is.
+        string[] visible = VisibleLog(window);
+        Assert.Equal([" EEPROM_DATA ", ""], visible[^2..]);
+        Assert.True(visible.Length >= 8, string.Join("\n", visible));
         window.Close();
     }
 
@@ -509,7 +459,7 @@ public sealed class WindowTests(EngineFixture engine)
             File.WriteAllText(units, "<broken");
             var (window, status) = await StartIn(folder);
             Assert.Equal("Files can be opened, but some definitions could not be loaded. The log has the reason.", status);
-            Assert.Contains(LogOnScreen(window), l => l.Contains("Error") && l.Contains("XML document"));
+            Assert.Contains(LogOf(window), l => l.Contains("Error") && l.Contains("XML document"));
             Assert.True(window.ViewModel.CanOpen);
             window.Close();
             // The engine leaves a file it could not parse open until the garbage collector finds it, as the original does.
@@ -520,7 +470,7 @@ public sealed class WindowTests(EngineFixture engine)
             File.WriteAllText(Path.Combine(folder, "DB", "cvn.sqlite"), "not a database");
             (window, status) = await StartIn(folder);
             Assert.Equal("Files can be opened, but the list of stock files could not be loaded. The log has the reason.", status);
-            Assert.Contains(LogOnScreen(window), l => l.Contains("Cannot load the stock CVN database"));
+            Assert.Contains(LogOf(window), l => l.Contains("Cannot load the stock CVN database"));
             window.Close();
 
             File.WriteAllText(rules, "<broken");
@@ -595,9 +545,19 @@ public sealed class WindowTests(EngineFixture engine)
     }
 
     [AvaloniaTheory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task File_with_two_controllers_asks_which_one_to_open(bool choose)
+    [InlineData("button")]
+    [InlineData("double-click")]
+    [InlineData("keyboard")]
+    [InlineData("cancel")]
+    [InlineData("escape")]
+    [InlineData("close")]
+    [Trait("Parity", "form:frmSelectPhzController")]
+    [Trait("Parity", "method:frmSelectPhzController.Accept()")]
+    [Trait("Parity", "method:frmSelectPhzController.Select(PhzFile)")]
+    [Trait("Parity", "method:frmSelectPhzController.ctor(PhzFile)")]
+    [Trait("Parity", "action:frmSelectPhzController.ctor().btnOK.Click>lambda")]
+    [Trait("Parity", "action:frmSelectPhzController.ctor().listControllers.DoubleClick>lambda")]
+    public async Task File_with_two_controllers_asks_which_one_to_open(string how)
     {
         using var bin = engine.OpenSynthetic("e38-good");
         string phz = TwoControllers(bin.Path);
@@ -606,16 +566,31 @@ public sealed class WindowTests(EngineFixture engine)
         await Until(() => window.OwnedWindows.Count == 1, "the question appears");
         Window dialog = window.OwnedWindows[0];
         Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), t => (t.Text ?? "").StartsWith("two.phz holds more than one controller."));
-        var buttons = dialog.GetVisualDescendants().OfType<Button>().ToList();
-        Assert.Equal(["ID 1   OS 12596857   2,097,152 bytes", "ID 2   TCM   OS 12596857   2,097,152 bytes"], buttons.Select(b => (string)b.Content!));
-        if (choose)
-            Click(dialog, buttons[1]);
-        else
-            dialog.Close();
+        var grid = Find<DataGrid>(dialog, "ControllerGrid");
+        Assert.Equal(["1||12596857|2,097,152", "2|TCM||12596857|2,097,152"], grid.ItemsSource.Cast<object>().Select(row =>
+            string.Join("|", grid.Columns.Select(c => ((TextBlock)c.GetCellContent(row)!).Text))).Select(r => r.StartsWith("1||") ? r.Remove(2, 1) : r));
+        Screenshot(dialog, "controllers");
+        TextBlock second = (TextBlock)grid.Columns[3].GetCellContent(grid.ItemsSource.Cast<object>().Last())!;
+        switch (how)
+        {
+            case "button":
+                Click(dialog, second);
+                Click(dialog, Find<Button>(dialog, "OpenButton"));
+                break;
+            case "double-click": Click(dialog, second, 2); break;
+            case "keyboard":
+                dialog.KeyPressQwerty(PhysicalKey.ArrowDown, RawInputModifiers.None);
+                dialog.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+                break;
+            case "cancel": Click(dialog, Find<Button>(dialog, "CancelButton")); break;
+            case "escape": dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None); break;
+            default: dialog.Close(); break;
+        }
+        bool choose = how is "button" or "double-click" or "keyboard";
         await Until(() => opening.IsCompleted, "the file is opened or left alone");
         Assert.Equal(choose ? "two.phz" : "before.bin", Text(window, "FileNameText"));
         Assert.Equal(choose ? "8 segments" : "two.phz was not opened: no controller was chosen.", Text(window, "StatusText"));
-        Assert.Equal(choose, LogOnScreen(window).Contains("PHZ: two.phz, controller 2, main image 2,097,152 bytes"));
+        Assert.Equal(choose, LogOf(window).Contains("PHZ: two.phz, controller 2, main image 2,097,152 bytes"));
         Assert.True(window.ViewModel.CanOpen);
         window.Close();
     }

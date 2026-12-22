@@ -1,4 +1,4 @@
-using System.Windows.Forms;
+using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -9,81 +9,134 @@ namespace UniversalPatcher.App;
 
 public sealed partial class MainWindow : Window
 {
-    private static readonly string[] BinPatterns = ["*.bin", "*.phz", "*.cal", "*.tun", "*.ols"];
+    private bool askingToClose, mayClose;
     public MainViewModel ViewModel { get; }
+    /// <summary>The system's file windows. Replaced in tests, which have none.</summary>
+    internal IStorageProvider Storage { get; set; }
 
     public MainWindow()
     {
         ViewModel = new MainViewModel(action => Dispatcher.UIThread.Post(action));
         DataContext = ViewModel;
         InitializeComponent();
-        ViewModel.Log.CollectionChanged += (_, _) => Dispatcher.UIThread.Post(LogScroll.ScrollToEnd, DispatcherPriority.Background);
+        Storage = StorageProvider;
+        ViewModel.Logged += LogText.Append;
+        ViewModel.PropertyChanged += OnViewModelChanged;
+        AddHandler(DragDrop.DragEnterEvent, OnDrag);
+        AddHandler(DragDrop.DragOverEvent, OnDrag);
         AddHandler(DragDrop.DropEvent, OnDrop);
-        PickFiles = StorageProvider.OpenFilePickerAsync;
 
         // Engine code calls these from its worker thread and waits for the answer.
         HostServices.Ask = question => Dispatcher.UIThread.InvokeAsync(() => ChoiceDialog.AskAsync(this, question)).GetAwaiter().GetResult();
-        PhzFile.SelectControllerHandler = phz => Dispatcher.UIThread.InvokeAsync(() => ChoiceDialog.PickControllerAsync(this, phz)).GetAwaiter().GetResult();
+        HostServices.PickFiles = request => Dispatcher.UIThread.InvokeAsync(() => FilePicker.PickAsync(Storage, request)).GetAwaiter().GetResult();
+        PhzFile.SelectControllerHandler = phz => Dispatcher.UIThread.InvokeAsync(() => ControllerDialog.AskAsync(this, phz)).GetAwaiter().GetResult();
     }
 
-    /// <summary>Shows the system's file picker. Replaced in tests, which have no such window.</summary>
-    internal Func<FilePickerOpenOptions, Task<IReadOnlyList<IStorageFile>>> PickFiles { get; set; }
-
-    /// <summary>Loads the definitions, then opens the file given on the command line, if any.</summary>
+    /// <summary>Loads the definitions, then opens the files given on the command line, if any.</summary>
     public async void Start(Func<string> findDataFolder, IReadOnlyList<string> files)
     {
         await ViewModel.InitializeAsync(findDataFolder);
-        await OpenFirstAsync(files);
+        await OpenAllAsync(files);
     }
 
-    private async void OnOpenClick(object? sender, RoutedEventArgs e)
+    private async Task OpenAllAsync(IEnumerable<string> files)
     {
-        IReadOnlyList<IStorageFile> picked;
-        try
-        {
-            picked = await PickFiles(new FilePickerOpenOptions
-            {
-                Title = "Open bin file",
-                FileTypeFilter =
-                [
-                    new FilePickerFileType("Bin files") { Patterns = BinPatterns, AppleUniformTypeIdentifiers = ["public.data"], MimeTypes = ["application/octet-stream"] },
-                    FilePickerFileTypes.All
-                ]
-            });
-        }
-        catch (Exception ex)
-        {
-            // For example a Linux desktop without a file chooser service.
-            ViewModel.Tell("The file window could not be opened: " + ex.Message);
-            return;
-        }
-        await OpenFirstAsync(picked);
+        foreach (string file in files)
+            await ViewModel.OpenAsync(file);
     }
+
+    // The columns of a DataGrid are not part of the window's tree, so they cannot be bound.
+    private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        void SetVisible(string header, bool visible) => SegmentGrid.Columns.Single(c => (string)c.Header == header).IsVisible = visible;
+        switch (e.PropertyName)
+        {
+            case nameof(MainViewModel.ShowRange): SetVisible("Address", ViewModel.ShowRange); break;
+            case nameof(MainViewModel.ShowSize): SetVisible("Size (hex)", ViewModel.ShowSize); break;
+            case nameof(MainViewModel.ShowChecksum1): SetVisible("Checksum 1", ViewModel.ShowChecksum1); break;
+            case nameof(MainViewModel.ShowChecksum2): SetVisible("Checksum 2", ViewModel.ShowChecksum2); break;
+        }
+    }
+
+    // ---------------------------------------------------------------- menu and buttons
+
+    private async void OnOpenClick(object? sender, RoutedEventArgs e) => await ViewModel.PickAndOpenAsync();
+    private async void OnSaveClick(object? sender, RoutedEventArgs e) => await ViewModel.SaveAsync();
+    private async void OnSaveAsClick(object? sender, RoutedEventArgs e) => await ViewModel.SaveAsAsync();
+    private void OnExitClick(object? sender, RoutedEventArgs e) => Close();
+    private async void OnFixClick(object? sender, RoutedEventArgs e) => await ViewModel.FixAsync();
+    private async void OnLogInfoClick(object? sender, RoutedEventArgs e) => await ViewModel.InfoToLogAsync();
+
+    private async void OnFixFilesClick(object? sender, RoutedEventArgs e)
+    {
+        if (await FileSelectionWindow.AskAsync(this, "Fix checksums!") is { } files)
+            await ViewModel.FixFilesAsync(files);
+    }
+
+    private async void OnLogInfoOfFilesClick(object? sender, RoutedEventArgs e)
+    {
+        if (await FileSelectionWindow.AskAsync(this, "OK") is { } files)
+            await ViewModel.InfoOfFilesToLogAsync(files);
+    }
+
+    private async void OnAutodetectClick(object? sender, RoutedEventArgs e)
+    {
+        await ViewModel.SetAutodetectAsync(AutodetectBox.IsChecked == true);
+        // The choice of a config may have been cancelled.
+        AutodetectBox.IsChecked = ViewModel.AutodetectConfig;
+    }
+
+    // ---------------------------------------------------------------- dropped files
+
+    private void OnDrag(object? sender, DragEventArgs e) =>
+        e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? e.DragEffects & DragDropEffects.Copy : DragDropEffects.None;
 
     private async void OnDrop(object? sender, DragEventArgs e)
     {
-        var dropped = e.DataTransfer.TryGetFiles();
-        if (dropped is not { Length: > 0 })
-            ViewModel.Tell("Only files can be dropped here.");
-        else
-            await OpenFirstAsync(dropped);
-    }
-
-    private Task OpenFirstAsync(IReadOnlyList<IStorageItem> items)
-    {
-        if (items.Count > 0 && items[0].TryGetLocalPath() == null)
+        if (e.DataTransfer.TryGetFiles() is not { Length: > 0 } dropped)
         {
-            ViewModel.Tell(items[0].Name + " is not in a folder this program can read. Save it to a local folder and open it there.");
-            return Task.CompletedTask;
+            ViewModel.Tell("Only files can be dropped here.");
+            return;
         }
-        return OpenFirstAsync(items.Select(i => i.TryGetLocalPath() ?? i.Name).ToList());
+        List<string> paths;
+        try
+        {
+            paths = dropped.Select(FilePicker.LocalPath).ToList();
+        }
+        catch (IOException ex)
+        {
+            ViewModel.Tell(ex.Message);
+            return;
+        }
+        // Each is read and written to the log. The last one stays open, as in the original.
+        await OpenAllAsync(paths);
     }
 
-    private async Task OpenFirstAsync(IReadOnlyList<string> paths)
+    // ---------------------------------------------------------------- closing
+
+    protected override void OnClosing(WindowClosingEventArgs e)
     {
-        if (paths.Count > 1)
-            ViewModel.Tell($"Opening only the first of {paths.Count} files: {Path.GetFileName(paths[0])}");
-        if (paths.Count > 0)
-            await ViewModel.OpenAsync(paths[0]);
+        base.OnClosing(e);
+        if (e.Cancel || mayClose || !ViewModel.MustAskBeforeClosing)
+            return;
+        e.Cancel = true;
+        AskAndClose();
+    }
+
+    private async void AskAndClose()
+    {
+        if (askingToClose)
+            return;
+        askingToClose = true;
+        mayClose = await ViewModel.MayCloseAsync();
+        askingToClose = false;
+        if (mayClose)
+            Close();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        ViewModel.Dispose();
     }
 }

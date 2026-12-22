@@ -223,6 +223,7 @@ public static class SelfTest
         Accept("test that reaches the code through a helper", r => Test(r, "Check();", "private void Check() { Assert.Single(new MainViewModel().Files); }"));
         Accept("test that reaches the code indirectly, with an explanation", r => Test(r, "Assert.True(Click(\"Open\"));"),
             l => Item(l, x => x.Notes = "Test: clicks the menu entry in a real window"));
+        Accept("property made from a field", r => { Src(r, "[ObservableProperty] private bool showSize = true;"); Test(r, "Assert.True(new Extra().ShowSize);"); }, l => Item(l, x => x.Impl = "Extra.ShowSize"));
         Accept("shared file: what the original does itself, and a replacement", r => Shared(r, """
             if (args == null) { return 0; }
             try { Step(); } catch { }
@@ -249,6 +250,7 @@ public static class SelfTest
         Expect("M02", "catch-all milestone rule", r => r.Files[Repo.MilestoneFile] = Rules + "M8,*,Rest\n");
         Expect("S01", "done without impl", null, l => Item(l, x => x.Impl = ""));
         Expect("S02", "impl does not exist", null, l => Item(l, x => x.Impl = "MainViewModel.Missing"));
+        Expect("S02", "property that nothing makes from the field", r => Src(r, "private bool showSize = true;"), l => Item(l, x => x.Impl = "Extra.ShowSize"));
         Expect("S03", "impl returns a constant", r => { Src(r, "public void LogCount() { Logger(\"0\"); }"); Test(r, "Assert.Single(new Extra().Files);"); }, l => Item(l, x => x.Impl = "Extra.LogCount"));
         Expect("S04", "done without test", null, l => Item(l, x => x.Test = ""));
         Expect("S05", "test does not exist", null, l => Item(l, x => x.Test = "OpenTests.Missing"));

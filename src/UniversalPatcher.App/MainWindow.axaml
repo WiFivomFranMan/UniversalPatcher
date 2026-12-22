@@ -29,20 +29,54 @@
       <Setter Property="Foreground" Value="{DynamicResource FailBrush}" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-    <Style Selector="TextBlock.bold"><Setter Property="FontWeight" Value="Bold" /></Style>
   </Window.Styles>
 
   <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem x:Name="FileMenu" Header="_File">
+        <MenuItem x:Name="OpenItem" Header="_Open BIN…" Click="OnOpenClick" IsEnabled="{Binding CanOpen}" HotKey="{OnPlatform Ctrl+O, macOS=Cmd+O}" InputGesture="{OnPlatform Ctrl+O, macOS=Cmd+O}" />
+        <MenuItem x:Name="SaveItem" Header="_Save BIN" Click="OnSaveClick" IsEnabled="{Binding CanSave}" HotKey="{OnPlatform Ctrl+S, macOS=Cmd+S}" InputGesture="{OnPlatform Ctrl+S, macOS=Cmd+S}" />
+        <MenuItem x:Name="SaveAsItem" Header="Save BIN _as…" Click="OnSaveAsClick" IsEnabled="{Binding CanSave}" HotKey="{OnPlatform Ctrl+Shift+S, macOS=Cmd+Shift+S}" InputGesture="{OnPlatform Ctrl+Shift+S, macOS=Cmd+Shift+S}" />
+        <Separator />
+        <MenuItem x:Name="ExitItem" Header="E_xit" Click="OnExitClick" />
+      </MenuItem>
+      <MenuItem x:Name="ChecksumMenu" Header="_Checksums">
+        <MenuItem x:Name="FixItem" Header="_Fix checksums of current file" Click="OnFixClick" IsEnabled="{Binding CanFix}" />
+        <MenuItem x:Name="FixFilesItem" Header="Fix checksums of f_iles…" Click="OnFixFilesClick" IsEnabled="{Binding CanOpen}" />
+        <Separator />
+        <MenuItem x:Name="FixWhenSavingItem" Header="Fix checksums when _saving" ToggleType="CheckBox" IsChecked="{Binding FixWhenSaving, Mode=TwoWay}" IsEnabled="{Binding IsReady}" />
+      </MenuItem>
+      <MenuItem x:Name="InfoMenu" Header="File _info">
+        <MenuItem x:Name="RangeItem" Header="Segment _range" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowRange, Mode=TwoWay}" />
+        <MenuItem x:Name="SizeItem" Header="Segment _size" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowSize, Mode=TwoWay}" />
+        <MenuItem x:Name="Checksum1Item" Header="Checksum _1" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowChecksum1, Mode=TwoWay}" />
+        <MenuItem x:Name="Checksum2Item" Header="Checksum _2" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowChecksum2, Mode=TwoWay}" />
+        <MenuItem x:Name="ExtraItem" Header="_Extra info" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowExtraInfo, Mode=TwoWay}" />
+        <Separator />
+        <MenuItem x:Name="LogInfoItem" Header="Show info for _current file" Click="OnLogInfoClick" IsEnabled="{Binding CanFix}" />
+        <MenuItem x:Name="LogInfoOfFilesItem" Header="Show info for _files…" Click="OnLogInfoOfFilesClick" IsEnabled="{Binding CanOpen}" />
+      </MenuItem>
+    </Menu>
     <Border DockPanel.Dock="Top" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource LineBrush}">
       <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
         <StackPanel Spacing="4" VerticalAlignment="Center">
-          <TextBlock x:Name="FileNameText" Text="{Binding Report.FileName, FallbackValue='No file open'}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+          <DockPanel HorizontalSpacing="12">
+            <TextBlock x:Name="ModifiedText" DockPanel.Dock="Right" Text="Not saved yet" IsVisible="{Binding IsModified}" Classes="fail" VerticalAlignment="Center" />
+            <TextBlock x:Name="FileNameText" Text="{Binding Report.FileName, FallbackValue='No file open'}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" />
+          </DockPanel>
           <TextBlock x:Name="SummaryText" Text="{Binding Summary}" IsVisible="{Binding HasFile}" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
           <TextBlock x:Name="ChecksumText" Text="{Binding ChecksumSummary}" IsVisible="{Binding HasSegments}" TextWrapping="Wrap"
                      Classes.ok="{Binding ChecksumsOk}" Classes.fail="{Binding ChecksumsFailed}" />
         </StackPanel>
-        <Button x:Name="OpenButton" Grid.Column="1" Classes="accent" Content="Open bin file…" Click="OnOpenClick" IsEnabled="{Binding CanOpen}"
-                HotKey="{OnPlatform Ctrl+O, macOS=Cmd+O}" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="FixButton" Content="Fix checksums" Click="OnFixClick" IsEnabled="{Binding CanFix}" />
+            <Button x:Name="SaveButton" Content="Save" Click="OnSaveClick" IsEnabled="{Binding CanSave}" />
+            <Button x:Name="OpenButton" Classes="accent" Content="Open bin file…" Click="OnOpenClick" IsEnabled="{Binding CanOpen}" />
+          </StackPanel>
+          <CheckBox x:Name="AutodetectBox" Content="Autodetect config" IsChecked="True" Click="OnAutodetectClick" IsEnabled="{Binding CanOpen}" HorizontalAlignment="Right"
+                    ToolTip.Tip="Recognise the type of a file by its contents. Untick to choose the segment config yourself." />
+        </StackPanel>
       </Grid>
     </Border>
 
@@ -94,15 +128,7 @@
 
       <GridSplitter Grid.Row="1" Background="{DynamicResource LineBrush}" />
 
-      <ScrollViewer x:Name="LogScroll" Grid.Row="2" Background="{DynamicResource PanelBrush}">
-        <ItemsControl x:Name="LogList" ItemsSource="{Binding Log}" Margin="16,8">
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="local:LogLine">
-              <SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" Classes.bold="{Binding IsBold}" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </ScrollViewer>
+      <local:LogView x:Name="LogText" Grid.Row="2" Background="{DynamicResource PanelBrush}" Padding="16,8" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
     </Grid>
   </DockPanel>
 </Window>

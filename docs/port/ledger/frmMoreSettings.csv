@@ -11,7 +11,7 @@ action:frmMoreSettings.chkXySwapWideTables.CheckedChanged,todo,XY swap wide tabl
 action:frmMoreSettings.this.Load>frmTunerSettings_Load,todo,Settings,Settings,frmMoreSettings,this,Load,frmTunerSettings_Load,Source/frmMoreSettings.Designer.cs:565,38,0dcaa66e9a,,,,,
 control:frmMoreSettings.chkAutoOpenImportedFile,todo,Auto open imported file,Misc,frmMoreSettings,chkAutoOpenImportedFile,,,Source/frmMoreSettings.Designer.cs:47,,c6f2560472,,,,,
 control:frmMoreSettings.chkConfirmExit,todo,Confirm program exit,Misc,frmMoreSettings,chkConfirmExit,,,Source/frmMoreSettings.Designer.cs:67,,49675ad9ce,,,,,
-control:frmMoreSettings.chkDisableAutoCS,todo,Disable auto checksum fix,Misc,frmMoreSettings,chkDisableAutoCS,,,Source/frmMoreSettings.Designer.cs:44,,e52a229979,,,,,
+control:frmMoreSettings.chkDisableAutoCS,done,Disable auto checksum fix,Misc,frmMoreSettings,chkDisableAutoCS,,,Source/frmMoreSettings.Designer.cs:44,,e52a229979,MainViewModel.FixWhenSaving,EditingTests.Save_as_fixes_checksums_unless_that_is_switched_off,,e52a229979,"Test: clicks ""Fix checksums when saving"" in the Checksums menu, which is this switch the other way round."
 control:frmMoreSettings.chkDisplayImperial,todo,Imperial,Display units,frmMoreSettings,chkDisplayImperial,,,Source/frmMoreSettings.Designer.cs:50,,d6025d2535,,,,,
 control:frmMoreSettings.chkDisplayMetric,todo,Metric,Display units,frmMoreSettings,chkDisplayMetric,,,Source/frmMoreSettings.Designer.cs:49,,999a1cd7ef,,,,,
 control:frmMoreSettings.chkDisplayUndefined,todo,Undefined,Display units,frmMoreSettings,chkDisplayUndefined,,,Source/frmMoreSettings.Designer.cs:51,,106d275d38,,,,,

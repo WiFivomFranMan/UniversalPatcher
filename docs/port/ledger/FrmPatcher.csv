@@ -12,7 +12,7 @@ action:FrmPatcher.btnAddtoStock.Click>buttonAddtoStock_Click,todo,Add to stockcv
 action:FrmPatcher.btnApplypatch.Click,todo,Apply current patch,Modify bin > Patch,FrmPatcher,btnApplypatch,Click,btnApplypatch_Click,Source/frmPatcher.Designer.cs:1974,21,6a07491480,,,,,
 action:FrmPatcher.btnBinLoadPatch.Click,todo,Load patch,Modify bin > Patch,FrmPatcher,btnBinLoadPatch,Click,btnBinLoadPatch_Click,Source/frmPatcher.Designer.cs:1964,5,b8fcc39d79,,,,,
 action:FrmPatcher.btnByteSwap.Click,todo,Byteswap,Modify bin > Swap,FrmPatcher,btnByteSwap,Click,btnByteSwap_Click,Source/frmPatcher.Designer.cs:1912,45,cd8f6aedfe,,,,,
-action:FrmPatcher.btnCheckSums.Click,todo,Fix checksums of current file,Modify bin > Checksum,FrmPatcher,btnCheckSums,Click,btnCheckSums_Click,Source/frmPatcher.Designer.cs:1933,7,1941c4f6e6,,,,,
+action:FrmPatcher.btnCheckSums.Click,done,Fix checksums of current file,Modify bin > Checksum,FrmPatcher,btnCheckSums,Click,btnCheckSums_Click,Source/frmPatcher.Designer.cs:1933,7,1941c4f6e6,MainWindow.OnFixClick,EditingTests.Fixed_file_is_written_only_when_it_is_saved,,1941c4f6e6,Test: clicks the button and the menu item. SavingTests compares the fixed files with the original's byte for byte. Different on purpose: a checksum that cannot be calculated is left alone; the original writes FFFF over it.
 action:FrmPatcher.btnClear.Click,todo,Clear,File info,FrmPatcher,btnClear,Click,btnClear_Click,Source/frmPatcher.Designer.cs:1155,5,67e9b6c12d,,,,,
 action:FrmPatcher.btnClearBadCvn.Click,todo,Clear,Mismatch CVN,FrmPatcher,btnClearBadCvn,Click,btnClearBadCvn_Click,Source/frmPatcher.Designer.cs:1050,4,ef98a7c438,,,,,
 action:FrmPatcher.btnClearBadchkFile.Click,todo,Clear,bad chk file,FrmPatcher,btnClearBadchkFile,Click,btnClearBadchkFile_Click,Source/frmPatcher.Designer.cs:1313,5,8f1bd333e8,,,,,
@@ -31,7 +31,7 @@ action:FrmPatcher.btnCustomSearchNext.Click,todo,Find next,File info,FrmPatcher,
 action:FrmPatcher.btnDebugSearch.Click,todo,Search...,Debug,FrmPatcher,btnDebugSearch,Click,btnDebugSearch_Click,Source/frmPatcher.Designer.cs:682,6,d6dc855df8,,,,,
 action:FrmPatcher.btnDelPatch.Click,todo,Del,Patch editor,FrmPatcher,btnDelPatch,Click,btnDelPatch_Click,Source/frmPatcher.Designer.cs:772,19,d462aceae5,,,,,
 action:FrmPatcher.btnDelete.Click,todo,Del,Patch editor,FrmPatcher,btnDelete,Click,btnDelete_Click,Source/frmPatcher.Designer.cs:905,6,539133538e,,,,,
-action:FrmPatcher.btnDisplayFileInfo.Click,partial,Show info for current file,File info,FrmPatcher,btnDisplayFileInfo,Click,btnDisplayFileInfo_Click,Source/frmPatcher.Designer.cs:2006,4,1779003f49,BinReport.Create,,,,Info is shown when a file is opened. There is no button to show it again.
+action:FrmPatcher.btnDisplayFileInfo.Click,done,Show info for current file,File info,FrmPatcher,btnDisplayFileInfo,Click,btnDisplayFileInfo_Click,Source/frmPatcher.Designer.cs:2006,4,1779003f49,MainWindow.OnLogInfoClick,EditingTests.Info_switches_change_the_list_and_the_log_text,,1779003f49,Test: clicks File info > Show info for current file and compares the text with the original's. SegmentTests.Info_text_matches_the_original compares it for every recorded image.
 action:FrmPatcher.btnDown.Click,todo,Down,Patch editor,FrmPatcher,btnDown,Click,btnDown_Click,Source/frmPatcher.Designer.cs:883,13,6deba1d833,,,,,
 action:FrmPatcher.btnEdit.Click,todo,Edit,Patch editor,FrmPatcher,btnEdit,Click,btnEdit_Click,Source/frmPatcher.Designer.cs:872,4,1c5ab95ca7,,,,,
 action:FrmPatcher.btnEditTable.Click,todo,Edit table,Table Seek,FrmPatcher,btnEditTable,Click,btnEditTable_Click,Source/frmPatcher.Designer.cs:1710,4,821728748a,,,,,
@@ -41,9 +41,9 @@ action:FrmPatcher.btnExtractSegmentsFolder.Click,todo,Extract all segments from 
 action:FrmPatcher.btnExtrainfoApply.Click,todo,Apply,Edit Extrainfo,FrmPatcher,btnExtrainfoApply,Click,btnExtrainfoApply_Click,Source/frmPatcher.Designer.cs:2716,21,cfec4d4e85,,,,,
 action:FrmPatcher.btnFakeCVN.Click,todo,Go,CVN Research,FrmPatcher,btnFakeCVN,Click,btnFakeCVN_Click,Source/frmPatcher.Designer.cs:2681,51,79b2029a24,,,,,
 action:FrmPatcher.btnFakeCvnAddtoStock.Click,todo,Add to Stock,CVN Research,FrmPatcher,btnFakeCvnAddtoStock,Click,btnFakeCvnAddtoStock_Click,Source/frmPatcher.Designer.cs:2482,50,a4fd5c45dc,,,,,
-action:FrmPatcher.btnFixFilesChecksum.Click,todo,Fix checksum of files...,Modify bin > Checksum,FrmPatcher,btnFixFilesChecksum,Click,btnFixFilesChecksum_Click,Source/frmPatcher.Designer.cs:1943,20,0a50690c0f,,,,,
+action:FrmPatcher.btnFixFilesChecksum.Click,done,Fix checksum of files...,Modify bin > Checksum,FrmPatcher,btnFixFilesChecksum,Click,btnFixFilesChecksum_Click,Source/frmPatcher.Designer.cs:1943,20,0a50690c0f,MainWindow.OnFixFilesClick,EditingTests.Chosen_files_are_fixed_in_place,,0a50690c0f,Test: chooses files in the file selection and compares them afterwards. Different on purpose: it always detects the type of each file (the original does nothing when Autodetect is off) and only writes files that changed.
 action:FrmPatcher.btnHelp.Click,todo,Help,Patch editor,FrmPatcher,btnHelp,Click,btnHelp_Click,Source/frmPatcher.Designer.cs:861,15,998b608b40,,,,,
-action:FrmPatcher.btnLoadFolder.Click,todo,Show info for files...,File info,FrmPatcher,btnLoadFolder,Click,btnLoadFolder_Click,Source/frmPatcher.Designer.cs:1851,35,eafd0b39d0,,,,,
+action:FrmPatcher.btnLoadFolder.Click,done,Show info for files...,File info,FrmPatcher,btnLoadFolder,Click,btnLoadFolder_Click,Source/frmPatcher.Designer.cs:1851,35,eafd0b39d0,MainWindow.OnLogInfoOfFilesClick,EditingTests.Info_of_chosen_files_goes_to_the_log,,eafd0b39d0,Test: chooses two files in the file selection and reads their info in the log.
 action:FrmPatcher.btnLoadPatch.Click,todo,Load,Patch editor,FrmPatcher,btnLoadPatch,Click,btnLoadPatch_Click,Source/frmPatcher.Designer.cs:839,4,8492a1fd15,,,,,
 action:FrmPatcher.btnManualPatch.Click,todo,Add,Patch editor,FrmPatcher,btnManualPatch,Click,btnManualPatch_Click,Source/frmPatcher.Designer.cs:916,48,572230caba,,,,,
 action:FrmPatcher.btnModFile.Click,todo,Modified file,Create Patch,FrmPatcher,btnModFile,Click,btnModFile_Click,Source/frmPatcher.Designer.cs:402,11,0001678f0a,,,,,
@@ -80,7 +80,7 @@ action:FrmPatcher.cVNDatabaseToolStripMenuItem.Click,todo,CVN database,Settings 
 action:FrmPatcher.checkAutorefreshCVNlist.CheckedChanged,todo,Auto refresh,CVN,FrmPatcher,checkAutorefreshCVNlist,CheckedChanged,checkAutorefreshCVNlist_CheckedChanged,Source/frmPatcher.Designer.cs:952,5,7586c7b815,,,,,
 action:FrmPatcher.checkAutorefreshFileinfo.CheckedChanged,todo,Auto refresh,File info,FrmPatcher,checkAutorefreshFileinfo,CheckedChanged,checkAutorefreshFileinfo_CheckedChanged,Source/frmPatcher.Designer.cs:1124,5,44045d2aca,,,,,
 action:FrmPatcher.cheksumReasearchToolStripMenuItem.Click,todo,Cheksum reasearch,Tools > Cheksum reasearch,FrmPatcher,cheksumReasearchToolStripMenuItem,Click,cheksumReasearchToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3384,11,889db8e083,,,,,
-action:FrmPatcher.chkAutodetect.CheckedChanged,todo,Autodetect config,,FrmPatcher,chkAutodetect,CheckedChanged,chkAutodetect_CheckedChanged,Source/frmPatcher.Designer.cs:534,7,95a9d01f1b,,,,,
+action:FrmPatcher.chkAutodetect.CheckedChanged,done,Autodetect config,,FrmPatcher,chkAutodetect,CheckedChanged,chkAutodetect_CheckedChanged,Source/frmPatcher.Designer.cs:534,7,95a9d01f1b,MainWindow.OnAutodetectClick,EditingTests.Without_autodetect_files_are_read_with_the_chosen_config,,95a9d01f1b,Test: clicks the box and picks a config. Different on purpose: the open file is read again with that config; the original goes on with the addresses of the previous one until the file is opened again.
 action:FrmPatcher.chkCustomTableSearch.CheckedChanged,todo,Table search,File info,FrmPatcher,chkCustomTableSearch,CheckedChanged,chkCustomTableSearch_CheckedChanged,Source/frmPatcher.Designer.cs:2083,15,f5f7cbed35,,,,,
 action:FrmPatcher.chkDebug.CheckedChanged,todo,Debug to screen,Debug,FrmPatcher,chkDebug,CheckedChanged,chkDebug_CheckedChanged,Source/frmPatcher.Designer.cs:706,15,980321f38d,,,,,
 action:FrmPatcher.chkDebugToLogfile.CheckedChanged,todo,Debug to file...,Debug,FrmPatcher,chkDebugToLogfile,CheckedChanged,chkDebugToLogfile_CheckedChanged,Source/frmPatcher.Designer.cs:661,20,683051d044,,,,,
@@ -127,7 +127,7 @@ action:FrmPatcher.numFakeCvnBytes.KeyPress>numFakeCvnBytesFromEnd_ValueChanged,t
 action:FrmPatcher.numFakeCvnBytes.ValueChanged,todo,[NumericUpDown],CVN Research,FrmPatcher,numFakeCvnBytes,ValueChanged,numFakeCvnBytes_ValueChanged,Source/frmPatcher.Designer.cs:2663,4,8a9b9ef8af,,,,,
 action:FrmPatcher.numFakeCvnBytesFromEnd.ValueChanged,todo,[NumericUpDown],CVN Research,FrmPatcher,numFakeCvnBytesFromEnd,ValueChanged,numFakeCvnBytesFromEnd_ValueChanged,Source/frmPatcher.Designer.cs:2587,19,e7ffb66026,,,,,
 action:FrmPatcher.oBD2CodesToolStripMenuItem.Click,todo,Edit OBD2 codes,Settings > Edit OBD2 codes,FrmPatcher,oBD2CodesToolStripMenuItem,Click,oBD2CodesToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3176,6,8a5003b06e,,,,,
-action:FrmPatcher.openToolStripMenuItem.Click,partial,Open BIN... [Ctrl+O],File > Open BIN...,FrmPatcher,openToolStripMenuItem,Click,openToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3053,4,519450254b,MainWindow.OnOpenClick,,,,"Opens and shows a file. No menu, and no test drives the file picker."
+action:FrmPatcher.openToolStripMenuItem.Click,done,Open BIN... [Ctrl+O],File > Open BIN...,FrmPatcher,openToolStripMenuItem,Click,openToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3053,4,519450254b,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,519450254b,"Test: clicks File > Open BIN, the button and presses Ctrl+O, with the system's file dialog replaced."
 action:FrmPatcher.pIDDescriptionsToolStripMenuItem.Click,todo,PID Descriptions,Settings > PID Descriptions,FrmPatcher,pIDDescriptionsToolStripMenuItem,Click,pIDDescriptionsToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3272,18,ba42b2c04f,,,,,
 action:FrmPatcher.pIDSearchToolStripMenuItem.Click,todo,PID Search,Settings > PID Search,FrmPatcher,pIDSearchToolStripMenuItem,Click,pIDSearchToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3265,18,81313391c7,,,,,
 action:FrmPatcher.radioDtcPrimary.CheckedChanged,todo,Primary,DTC,FrmPatcher,radioDtcPrimary,CheckedChanged,radioDtcPrimary_CheckedChanged,Source/frmPatcher.Designer.cs:1556,4,12e2cf8935,,,,,
@@ -138,16 +138,16 @@ action:FrmPatcher.radioFakeCvnSingleSegment.CheckedChanged,todo,Segment:,CVN Res
 action:FrmPatcher.radioFakeCvnUseVer.CheckedChanged,todo,Modify Version,CVN Research,FrmPatcher,radioFakeCvnUseVer,CheckedChanged,radioFakeCvnUseVer_CheckedChanged,Source/frmPatcher.Designer.cs:2598,30,40b0ffbcca,,,,,
 action:FrmPatcher.realtimeControlCommandsToolStripMenuItem.Click,todo,Realtime Control Commands,Settings > Realtime Control Commands,FrmPatcher,realtimeControlCommandsToolStripMenuItem,Click,realtimeControlCommandsToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3279,6,1ac3884359,,,,,
 action:FrmPatcher.rememberWindowSizeToolStripMenuItem.Click,todo,Remember window size,Settings > Remember window size,FrmPatcher,rememberWindowSizeToolStripMenuItem,Click,rememberWindowSizeToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3286,15,d79ebda2d7,,,,,
-action:FrmPatcher.saveAsToolStripMenuItem.Click,todo,Save BIN As... [Ctrl+Shift+S],File > Save BIN As...,FrmPatcher,saveAsToolStripMenuItem,Click,saveAsToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3070,4,a1f39ae55c,,,,,
-action:FrmPatcher.saveToolStripMenuItem.Click>saveToolStripMenuItem_Click_1,todo,Save BIN [Ctrl+S],File > Save BIN,FrmPatcher,saveToolStripMenuItem,Click,saveToolStripMenuItem_Click_1,Source/frmPatcher.Designer.cs:3061,6,b27a7510e5,,,,,
+action:FrmPatcher.saveAsToolStripMenuItem.Click,done,Save BIN As... [Ctrl+Shift+S],File > Save BIN As...,FrmPatcher,saveAsToolStripMenuItem,Click,saveAsToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3070,4,a1f39ae55c,MainWindow.OnSaveAsClick,EditingTests.Save_as_fixes_checksums_unless_that_is_switched_off,,a1f39ae55c,"Test: saves under a new name through the menu, with the system's file dialog replaced. SavingTests compares every format with the original's byte for byte."
+action:FrmPatcher.saveToolStripMenuItem.Click>saveToolStripMenuItem_Click_1,done,Save BIN [Ctrl+S],File > Save BIN,FrmPatcher,saveToolStripMenuItem,Click,saveToolStripMenuItem_Click_1,Source/frmPatcher.Designer.cs:3061,6,b27a7510e5,MainWindow.OnSaveClick,EditingTests.Fixed_file_is_written_only_when_it_is_saved,,b27a7510e5,"Test: saves with the button, the menu item and Ctrl+S. SavingTests compares the saved files with the original's byte for byte."
 action:FrmPatcher.segmentSeekToolStripMenuItem.Click,todo,Edit SegmentSeek,Settings > Edit SegmentSeek,FrmPatcher,segmentSeekToolStripMenuItem,Click,segmentSeekToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3169,23,d923e452c7,,,,,
 action:FrmPatcher.setupSegmentsToolStripMenuItem.Click,todo,Edit segment config (XML),Settings > Edit segment config (XML),FrmPatcher,setupSegmentsToolStripMenuItem,Click,setupSegmentsToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3155,31,08699adad2,,,,,
 action:FrmPatcher.tabEditExtra.Enter,todo,Edit Extrainfo,,FrmPatcher,tabEditExtra,Enter,TabEditExtra_Enter,Source/frmPatcher.cs:151,4,e6dd82de46,,,,,
 action:FrmPatcher.tabFakeCvn.Enter,todo,CVN Research,,FrmPatcher,tabFakeCvn,Enter,TabFakeCvn_Enter,Source/frmPatcher.cs:145,22,b1b4dccb4f,,,,,
 action:FrmPatcher.tableSeekToolStripMenuItem.Click,todo,Edit TableSeek,Settings > Edit TableSeek,FrmPatcher,tableSeekToolStripMenuItem,Click,tableSeekToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3162,46,7554574865,,,,,
-action:FrmPatcher.this.DragDrop,partial,Universal patcher,Universal patcher,FrmPatcher,this,DragDrop,FrmPatcher_DragDrop,Source/frmPatcher.cs:182,6,c81c0b5f0c,MainWindow.OnDrop,,,,Opens the first dropped file only; the original opens every one. No test.
-action:FrmPatcher.this.DragEnter,todo,Universal patcher,Universal patcher,FrmPatcher,this,DragEnter,FrmPatcher_DragEnter,Source/frmPatcher.cs:181,4,7a4a4622f2,,,,,
-action:FrmPatcher.this.FormClosing,todo,Universal patcher,Universal patcher,FrmPatcher,this,FormClosing,FrmPatcher_FormClosing,Source/frmPatcher.Designer.cs:3458,47,fc5663d0ec,,,,,
+action:FrmPatcher.this.DragDrop,done,Universal patcher,Universal patcher,FrmPatcher,this,DragDrop,FrmPatcher_DragDrop,Source/frmPatcher.cs:182,6,c81c0b5f0c,MainWindow.OnDrop,WindowTests.Every_dropped_file_opens_and_the_last_one_stays,,c81c0b5f0c,"Test: drops two files on the window. Both open in turn, as in the original."
+action:FrmPatcher.this.DragEnter,done,Universal patcher,Universal patcher,FrmPatcher,this,DragEnter,FrmPatcher_DragEnter,Source/frmPatcher.cs:181,4,7a4a4622f2,MainWindow.OnDrag,WindowTests.Every_dropped_file_opens_and_the_last_one_stays,,7a4a4622f2,Test: drags text and files over the window and reads the effect which the window allows.
+action:FrmPatcher.this.FormClosing,partial,Universal patcher,Universal patcher,FrmPatcher,this,FormClosing,FrmPatcher_FormClosing,Source/frmPatcher.Designer.cs:3458,47,fc5663d0ec,MainWindow.OnClosing,,,,"Asks about unsaved changes. Missing: the question ""Close patcher?"" (setting ConfirmProgramExit), closing the log file, and remembering the size and place of the window."
 action:FrmPatcher.this.Load,todo,Universal patcher,Universal patcher,FrmPatcher,this,Load,FrmPatcher_Load,Source/frmPatcher.Designer.cs:3459,102,8c9c63bc73,,,,,
 action:FrmPatcher.timerDebug.Tick,todo,[Timer],,FrmPatcher,timerDebug,Tick,timerDebug_Tick,Source/frmPatcher.Designer.cs:3443,4,31298b7cac,,,,,
 action:FrmPatcher.touristToolStripMenuItem.Click,todo,Tourist,Settings > Mode > Tourist,FrmPatcher,touristToolStripMenuItem,Click,touristToolStripMenuItem_Click,Source/frmPatcher.Designer.cs:3122,6,e3902dce31,,,,,
@@ -159,15 +159,15 @@ action:FrmPatcher.xDFChecksumPluginsToolStripMenuItem.Click,todo,XDF Checksum Pl
 control:FrmPatcher.checkAppendPatch,todo,Append,Create Patch,FrmPatcher,checkAppendPatch,,,Source/frmPatcher.Designer.cs:202,,d878a8483c,,,,,
 control:FrmPatcher.checkExtractShowinfo,todo,Display fileinfo,Extract segments,FrmPatcher,checkExtractShowinfo,,,Source/frmPatcher.Designer.cs:215,,e07dda8bee,,,,,
 control:FrmPatcher.chkAutoRefreshBadChkFile,todo,Auto refresh,bad chk file,FrmPatcher,chkAutoRefreshBadChkFile,,,Source/frmPatcher.Designer.cs:130,,c334dba22c,,,,,
-control:FrmPatcher.chkCS1,partial,Checksum 1,File info,FrmPatcher,chkCS1,,,Source/frmPatcher.Designer.cs:167,,12dcc7d91b,SegmentRow,,,,Always shown. It cannot be switched off yet.
-control:FrmPatcher.chkCS2,partial,Checksum 2,File info,FrmPatcher,chkCS2,,,Source/frmPatcher.Designer.cs:166,,1944e176c7,SegmentRow,,,,Always shown. It cannot be switched off yet.
+control:FrmPatcher.chkCS1,done,Checksum 1,File info,FrmPatcher,chkCS1,,,Source/frmPatcher.Designer.cs:167,,12dcc7d91b,MainViewModel.ShowChecksum1,EditingTests.Info_switches_change_the_list_and_the_log_text,,12dcc7d91b,Test: clicks the switch in the File info menu and compares the text with the original's.
+control:FrmPatcher.chkCS2,done,Checksum 2,File info,FrmPatcher,chkCS2,,,Source/frmPatcher.Designer.cs:166,,1944e176c7,MainViewModel.ShowChecksum2,EditingTests.Info_switches_change_the_list_and_the_log_text,,1944e176c7,Test: clicks the switch in the File info menu and compares the text with the original's.
 control:FrmPatcher.chkCompareAll,todo,Compare all (ignore segments),Create Patch,FrmPatcher,chkCompareAll,,,Source/frmPatcher.Designer.cs:73,,d6f19c5c60,,,,,
-control:FrmPatcher.chkExtra,partial,Extra info,File info,FrmPatcher,chkExtra,,(not used by the form's code),Source/frmPatcher.Designer.cs:165,,cbd343f417,SegmentRow,,,,Always shown. It cannot be switched off yet.
-control:FrmPatcher.chkRange,partial,Segment range,File info,FrmPatcher,chkRange,,,Source/frmPatcher.Designer.cs:169,,50defde846,SegmentRow,,,,Always shown. It cannot be switched off yet.
+control:FrmPatcher.chkExtra,done,Extra info,File info,FrmPatcher,chkExtra,,(not used by the form's code),Source/frmPatcher.Designer.cs:165,,cbd343f417,MainViewModel.ShowExtraInfo,EditingTests.Extra_info_can_be_left_out,,cbd343f417,Test: clicks the switch in the File info menu. Different on purpose: it works; the original never looks at its switch.
+control:FrmPatcher.chkRange,done,Segment range,File info,FrmPatcher,chkRange,,,Source/frmPatcher.Designer.cs:169,,50defde846,MainViewModel.ShowRange,EditingTests.Info_switches_change_the_list_and_the_log_text,,50defde846,Test: clicks the switch in the File info menu and compares the text with the original's.
 control:FrmPatcher.chkSearchDTC,todo,Search DTC,File info,FrmPatcher,chkSearchDTC,,,Source/frmPatcher.Designer.cs:197,,e67283ed49,,,,,
 control:FrmPatcher.chkSearchPids,todo,Search PIDs,File info,FrmPatcher,chkSearchPids,,,Source/frmPatcher.Designer.cs:195,,edd22c9912,,,,,
 control:FrmPatcher.chkSearchTables,todo,Search Tables,File info,FrmPatcher,chkSearchTables,,,Source/frmPatcher.Designer.cs:198,,d80bc805dc,,,,,
-control:FrmPatcher.chkSize,partial,Segment Size,File info,FrmPatcher,chkSize,,,Source/frmPatcher.Designer.cs:168,,8818114934,SegmentRow,,,,Always shown. It cannot be switched off yet.
+control:FrmPatcher.chkSize,done,Segment Size,File info,FrmPatcher,chkSize,,,Source/frmPatcher.Designer.cs:168,,8818114934,MainViewModel.ShowSize,EditingTests.Info_switches_change_the_list_and_the_log_text,,8818114934,Test: clicks the switch in the File info menu and compares the text with the original's.
 control:FrmPatcher.chkSortSkipUnknownOS,todo,Skip if OS unknown,Sort files,FrmPatcher,chkSortSkipUnknownOS,,,Source/frmPatcher.Designer.cs:254,,3f72fe22aa,,,,,
 control:FrmPatcher.chkTableSeek,todo,Table Seek,File info,FrmPatcher,chkTableSeek,,,Source/frmPatcher.Designer.cs:196,,a08178e73c,,,,,
 control:FrmPatcher.comboRenParts,todo,[ComboBox],Sort files,FrmPatcher,comboRenParts,,,Source/frmPatcher.Designer.cs:259,,b3e4c4b598,,,,,
@@ -199,7 +199,7 @@ control:FrmPatcher.txtExtrainfoData,todo,[TextBox],Edit Extrainfo,FrmPatcher,txt
 control:FrmPatcher.txtModifierFile,todo,[TextBox],Create Patch,FrmPatcher,txtModifierFile,,,Source/frmPatcher.Designer.cs:63,,ff2e7abfcd,,,,,
 control:FrmPatcher.txtOS,todo,[TextBox],Create Patch,FrmPatcher,txtOS,,,Source/frmPatcher.Designer.cs:203,,ff2e7abfcd,,,,,
 control:FrmPatcher.txtPatchDescription,todo,[TextBox],Create Patch,FrmPatcher,txtPatchDescription,,,Source/frmPatcher.Designer.cs:65,,ff2e7abfcd,,,,,
-control:FrmPatcher.txtResult,partial,[RichTextBox],Log,FrmPatcher,txtResult,,,Source/frmPatcher.Designer.cs:80,,68c2b1c26a,MainViewModel.Log,,,,Shows the log. Clearing and the log switches are missing.
+control:FrmPatcher.txtResult,done,[RichTextBox],Log,FrmPatcher,txtResult,,,Source/frmPatcher.Designer.cs:80,,68c2b1c26a,LogView,EditingTests.Log_shows_bold_parts_and_can_be_copied_across_lines,,68c2b1c26a,The Clear button and the two log switches are items of their own.
 control:FrmPatcher.txtSegmentDescription,todo,[TextBox],Extract segments,FrmPatcher,txtSegmentDescription,,,Source/frmPatcher.Designer.cs:221,,ff2e7abfcd,,,,,
 control:FrmPatcher.txtSeparRenParts,todo,-,Sort files,FrmPatcher,txtSeparRenParts,,,Source/frmPatcher.Designer.cs:255,,cd81e0a0b4,,,,,
 method:FrmPatcher.AddCheckBoxes(),todo,,,FrmPatcher,,,AddCheckBoxes(),Source/frmPatcher.cs:610,42,866a5c09a7,,,,,
@@ -215,15 +215,15 @@ method:FrmPatcher.EditPatchRow(),todo,,,FrmPatcher,,,EditPatchRow(),Source/frmPa
 method:FrmPatcher.FakeCvn(int),todo,,,FrmPatcher,,,FakeCvn(int),Source/frmPatcher.cs:3498,123,9d7185d380,,,,,
 method:FrmPatcher.FilterCVN(),todo,,,FrmPatcher,,,FilterCVN(),Source/frmPatcher.cs:283,11,7550b685b4,,,,,
 method:FrmPatcher.FilterTableSeek(),todo,,,FrmPatcher,,,FilterTableSeek(),Source/frmPatcher.cs:3277,16,495392c0e7,,,,,
-method:FrmPatcher.FixFileChecksum(string),todo,,,FrmPatcher,,,FixFileChecksum(string),Source/frmPatcher.cs:2354,23,32b9376806,,,,,
-"method:FrmPatcher.GetFileInfo(string,PcmFile,bool,bool)",todo,,,FrmPatcher,,,"GetFileInfo(string,PcmFile,bool,bool)",Source/frmPatcher.cs:908,63,6d37bbd083,,,,,
+method:FrmPatcher.FixFileChecksum(string),done,,,FrmPatcher,,,FixFileChecksum(string),Source/frmPatcher.cs:2354,23,32b9376806,MainViewModel.FixFilesAsync,EditingTests.Chosen_files_are_fixed_in_place,,32b9376806,Test: fixes chosen files on disk and compares them afterwards.
+"method:FrmPatcher.GetFileInfo(string,PcmFile,bool,bool)",partial,,,FrmPatcher,,,"GetFileInfo(string,PcmFile,bool,bool)",Source/frmPatcher.cs:908,63,6d37bbd083,UniversalPatcher.FileInfoText,,,,"Same text. Missing: the searches for tables, DTC and PIDs, and refreshing the lists of the other pages, which are not there yet."
 method:FrmPatcher.GetPidList(PcmFile),todo,,,FrmPatcher,,,GetPidList(PcmFile),Source/frmPatcher.cs:687,41,c15a8f9e8a,,,,,
 method:FrmPatcher.GetSortOrder(int),todo,,,FrmPatcher,,,GetSortOrder(int),Source/frmPatcher.cs:295,27,81e1a5546b,,,,,
 method:FrmPatcher.GetTargetCvn(int),todo,,,FrmPatcher,,,GetTargetCvn(int),Source/frmPatcher.cs:3679,7,dcf54c6b47,,,,,
 method:FrmPatcher.LoadConfigXMLfile(string),todo,,,FrmPatcher,,,LoadConfigXMLfile(string),Source/frmPatcher.cs:1735,22,d558eb1a9a,,,,,
 method:FrmPatcher.LoadPatch(string),todo,,,FrmPatcher,,,LoadPatch(string),Source/frmPatcher.cs:1833,51,c48daae2ce,,,,,
 method:FrmPatcher.ModifyDtc(),todo,,,FrmPatcher,,,ModifyDtc(),Source/frmPatcher.cs:2956,57,7b4243c343,,,,,
-method:FrmPatcher.OpenBaseFile(string),todo,,,FrmPatcher,,,OpenBaseFile(string),Source/frmPatcher.cs:972,43,a130deb3c3,,,,,
+method:FrmPatcher.OpenBaseFile(string),partial,,,FrmPatcher,,,OpenBaseFile(string),Source/frmPatcher.cs:972,43,a130deb3c3,MainViewModel.OpenAsync,,,,"Opens a file and shows it. Missing: refreshing the CVN and extra info pages, which are not there yet."
 method:FrmPatcher.OpenPatchSelector(),todo,,,FrmPatcher,,,OpenPatchSelector(),Source/frmPatcher.cs:1583,21,57b0ce508c,,,,,
 method:FrmPatcher.OpenTableEditor(),todo,,,FrmPatcher,,,OpenTableEditor(),Source/frmPatcher.cs:3155,29,cf3a191778,,,,,
 method:FrmPatcher.RefreshBadCVNlist(),todo,,,FrmPatcher,,,RefreshBadCVNlist(),Source/frmPatcher.cs:1990,11,75e6bf5986,,,,,
@@ -237,14 +237,14 @@ method:FrmPatcher.RefreshPatchList(),todo,,,FrmPatcher,,,RefreshPatchList(),Sour
 method:FrmPatcher.RefreshPidList(),todo,,,FrmPatcher,,,RefreshPidList(),Source/frmPatcher.cs:506,12,3e60c91857,,,,,
 method:FrmPatcher.RefreshSearchedTables(),todo,,,FrmPatcher,,,RefreshSearchedTables(),Source/frmPatcher.cs:883,24,143ef6b365,,,,,
 method:FrmPatcher.RefreshTableSeek(),todo,,,FrmPatcher,,,RefreshTableSeek(),Source/frmPatcher.cs:544,18,3dc7fa1066,,,,,
-method:FrmPatcher.SaveBin(),todo,,,FrmPatcher,,,SaveBin(),Source/frmPatcher.cs:1267,29,ca459fc40b,,,,,
+method:FrmPatcher.SaveBin(),done,,,FrmPatcher,,,SaveBin(),Source/frmPatcher.cs:1267,29,ca459fc40b,MainViewModel.SaveAsAsync,EditingTests.Save_as_fixes_checksums_unless_that_is_switched_off,,ca459fc40b,Test: saves under a new name through the menu.
 "method:FrmPatcher.SavePatch(string,string)",todo,,,FrmPatcher,,,"SavePatch(string,string)",Source/frmPatcher.cs:1221,45,1c5cc4ee5d,,,,,
 method:FrmPatcher.SaveSegmentList(),todo,,,FrmPatcher,,,SaveSegmentList(),Source/frmPatcher.cs:2042,13,049383541b,,,,,
 "method:FrmPatcher.SegmentFileName(string,string)",todo,,,FrmPatcher,,,"SegmentFileName(string,string)",Source/frmPatcher.cs:2055,38,89b24876a0,,,,,
 method:FrmPatcher.SetWorkingMode(),todo,,,FrmPatcher,,,SetWorkingMode(),Source/frmPatcher.cs:323,182,7cbac1b34b,,,,,
 method:FrmPatcher.ShowCustomSearchResult(uint),todo,,,FrmPatcher,,,ShowCustomSearchResult(uint),Source/frmPatcher.cs:2685,36,445842fe2c,,,,,
 method:FrmPatcher.ShowFakeCvnSelectedBytes(),todo,,,FrmPatcher,,,ShowFakeCvnSelectedBytes(),Source/frmPatcher.cs:3687,49,f007d3a5d1,,,,,
-"method:FrmPatcher.ShowFileInfo(PcmFile,bool)",todo,,,FrmPatcher,,,"ShowFileInfo(PcmFile,bool)",Source/frmPatcher.cs:729,154,9d26ded25c,,,,,
+"method:FrmPatcher.ShowFileInfo(PcmFile,bool)",partial,,,FrmPatcher,,,"ShowFileInfo(PcmFile,bool)",Source/frmPatcher.cs:729,154,9d26ded25c,UniversalPatcher.FileInfoText.LogSegments,,,,"Same text. Missing: the lists of GM V6 addresses, CVNs and bad checksums on pages which are not there yet."
 "method:FrmPatcher.btnCsutilSelectSettings_Click(object,EventArgs)",todo,,,FrmPatcher,,(never called),"btnCsutilSelectSettings_Click(object,EventArgs)",Source/frmPatcher.cs:4613,10,057e0d4caa,,,,,
 "method:FrmPatcher.btnGetPidList_Click(object,EventArgs)",todo,,,FrmPatcher,,(never called),"btnGetPidList_Click(object,EventArgs)",Source/frmPatcher.cs:2654,4,d09b39782a,,,,,
 "method:FrmPatcher.btnHistogram_Click(object,EventArgs)",todo,,,FrmPatcher,,(never called),"btnHistogram_Click(object,EventArgs)",Source/frmPatcher.cs:4635,5,331daf945f,,,,,

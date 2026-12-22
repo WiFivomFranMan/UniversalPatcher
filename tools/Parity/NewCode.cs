@@ -105,7 +105,13 @@ public sealed class NewCode
                     case ConstructorDeclarationSyntax x: Symbols.Add(new(q, x.Identifier.Text, x, file, linked)); break;
                     case PropertyDeclarationSyntax x: Symbols.Add(new(q, x.Identifier.Text, x, file, linked)); break;
                     case FieldDeclarationSyntax x:
-                        foreach (var v in x.Declaration.Variables) Symbols.Add(new(q, v.Identifier.Text, x, file, linked));
+                        // [ObservableProperty] makes a property of the field: "isBusy" or "_isBusy" becomes "IsBusy".
+                        bool observable = x.AttributeLists.SelectMany(a => a.Attributes).Any(a => Names.Last(a.Name) is "ObservableProperty" or "ObservablePropertyAttribute");
+                        foreach (string name in x.Declaration.Variables.Select(v => v.Identifier.Text))
+                        {
+                            Symbols.Add(new(q, name, x, file, linked));
+                            if (observable && name.TrimStart('_') is { Length: > 0 } bare) Symbols.Add(new(q, char.ToUpperInvariant(bare[0]) + bare[1..], x, file, linked));
+                        }
                         break;
                 }
             }

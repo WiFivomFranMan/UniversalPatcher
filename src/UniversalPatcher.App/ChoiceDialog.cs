@@ -9,14 +9,14 @@ namespace UniversalPatcher.App;
 /// <summary>A question from the engine with one button per answer.</summary>
 public sealed class ChoiceDialog : Window
 {
-    private ChoiceDialog(string title, string text, MessageBoxIcon icon, IEnumerable<(string Label, object Value)> choices, Orientation direction)
+    private ChoiceDialog(string title, string text, MessageBoxIcon icon, IEnumerable<(string Label, object Value)> choices)
     {
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
         MaxWidth = 640;
         CanResize = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        var buttons = new StackPanel { Orientation = direction, Spacing = 8, HorizontalAlignment = direction == Orientation.Horizontal ? HorizontalAlignment.Right : HorizontalAlignment.Stretch };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right };
         foreach (var (label, value) in choices)
         {
             var button = new Button { Content = label, HorizontalAlignment = HorizontalAlignment.Stretch, IsDefault = buttons.Children.Count == 0 };
@@ -53,7 +53,7 @@ public sealed class ChoiceDialog : Window
             MessageBoxButtons.AbortRetryIgnore => [("Abort", DialogResult.Abort), ("Retry", DialogResult.Retry), ("Ignore", DialogResult.Ignore)],
             _ => throw new ArgumentOutOfRangeException(nameof(question), question.Buttons, null)
         };
-        var dialog = new ChoiceDialog(question.Title is { Length: > 0 } title ? title : "Universal Patcher", question.Text, question.Icon, choices, Orientation.Horizontal);
+        var dialog = new ChoiceDialog(question.Title is { Length: > 0 } title ? title : "Universal Patcher", question.Text, question.Icon, choices);
         // Closing the window without choosing gives the most careful answer. Windows Forms cannot close these two
         // kinds without an answer at all: Yes/No and Abort/Retry/Ignore.
         object? answer = await dialog.ShowDialog<object?>(owner);
@@ -64,14 +64,5 @@ public sealed class ChoiceDialog : Window
             MessageBoxButtons.AbortRetryIgnore => DialogResult.Abort,
             _ => DialogResult.Cancel
         };
-    }
-
-    /// <summary>Which controller of a multi-controller .phz to open; -1 when cancelled, as the engine expects.</summary>
-    public static async Task<int> PickControllerAsync(Window owner, PhzFile phz)
-    {
-        var choices = phz.MainControllers.Select(c => (
-            string.Join("   ", new[] { "ID " + c.Id, c.Type, c.ModuleType, "OS " + c.Osid, $"{c.Size:N0} bytes" }.Where(s => !string.IsNullOrWhiteSpace(s))), (object)c.Id));
-        var dialog = new ChoiceDialog("Select controller", Path.GetFileName(phz.FileName) + " holds more than one controller. Which one do you want to open?", MessageBoxIcon.None, choices, Orientation.Vertical);
-        return await dialog.ShowDialog<object?>(owner) is int id ? id : -1;
     }
 }

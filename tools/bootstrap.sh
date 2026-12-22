@@ -20,7 +20,7 @@ main() {
 
   local sdk
   for sdk in "${DOTNET:-}" "$(command -v dotnet || true)" "$HOME/.dotnet/dotnet" "$work/dotnet/dotnet"; do
-    if [ -n "$sdk" ] && [ -x "$sdk" ] && "$sdk" --list-sdks 2> /dev/null | grep -q '^10\.'; then
+    if [ -n "$sdk" ] && [ -x "$sdk" ] && "$sdk" --list-sdks 2> /dev/null | grep '^10\.' > /dev/null; then
       DOTNET=$sdk
       break
     fi
@@ -32,7 +32,8 @@ main() {
     bash dotnet-install.sh --channel 10.0 --install-dir "$work/dotnet" --no-path > dotnet-install.log 2>&1 || { tail -n 20 dotnet-install.log >&2; exit 1; }
     DOTNET=$work/dotnet/dotnet
   fi
-  DOTNET_ROOT=$(cd "$(dirname "$(readlink -f "$DOTNET" 2> /dev/null || echo "$DOTNET")")" && pwd)
+  # "10.0.100 [/usr/lib/dotnet/sdk]": the dotnet command itself can be a link or a script somewhere else.
+  DOTNET_ROOT=$("$DOTNET" --list-sdks | sed -n 's/^10\.[^[]*\[\(.*\)[\\/]sdk\]$/\1/p' | tail -n 1)
   export DOTNET DOTNET_ROOT
   echo "SDK $("$DOTNET" --version)"
 

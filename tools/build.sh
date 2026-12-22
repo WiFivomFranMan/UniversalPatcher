@@ -31,7 +31,19 @@ out=artifacts/publish/$rid/UniversalPatcher
 rm -rf "artifacts/publish/$rid"
 "$DOTNET" publish src/UniversalPatcher.App -c Release -r "$rid" --self-contained -o "$out" -v q
 
-echo "== Start the published program"
+echo "== Package"
+# Packed before the program runs: it creates its working folders next to itself.
+mkdir -p artifacts/packages
+package=artifacts/packages/UniversalPatcher-$rid.tar.gz
+tar -czf "$package" -C "artifacts/publish/$rid" UniversalPatcher
+ls -l "$package"
+# Whoever builds this should not find their name or folders in it.
+if grep -rlaF -e "$PWD/" -e "$HOME/" -e "$(cygpath -w "$HOME" 2> /dev/null || echo "$HOME/")" "$out" --include='UniversalPatcher*'; then
+  echo "The files above contain a folder name of this computer." >&2
+  exit 1
+fi
+
+echo "== Start the packaged program"
 runner=()
 no_display=
 case "$rid" in
@@ -47,26 +59,21 @@ if [ -n "$no_display" ]; then
   started="NOT TESTED ($no_display)"
 else
   log=artifacts/start-$rid.log
-  ${runner[@]+"${runner[@]}"} "$out/UniversalPatcher" > "$log" 2>&1 &
-  pid=$!
-  sleep 10
-  if ! kill -0 "$pid" 2> /dev/null; then
+  rm -rf "artifacts/run/$rid"
+  mkdir -p "artifacts/run/$rid"
+  tar -xzf "$package" -C "artifacts/run/$rid"
+  # All of this runs inside xvfb-run when there is no display, so the virtual screen ends when the program does.
+  watch='"$0" & pid=$!; sleep 10; kill -0 "$pid" 2> /dev/null || exit 1; kill "$pid"; wait "$pid" 2> /dev/null; exit 0'
+  if ! ${runner[@]+"${runner[@]}"} bash -c "$watch" "artifacts/run/$rid/UniversalPatcher/UniversalPatcher" > "$log" 2>&1; then
     cat "$log" >&2
-    echo "The program exited within 10 seconds of starting." >&2
+    echo "The program did not keep running for 10 seconds." >&2
     exit 1
   fi
-  kill "$pid" 2> /dev/null || true
-  wait "$pid" 2> /dev/null || true
-  started="still running after 10 seconds"
+  started="stayed open for 10 seconds (nobody looked at the window)"
 fi
 echo "$started"
 
-echo "== Package"
-mkdir -p artifacts/packages
-package=artifacts/packages/UniversalPatcher-$rid.tar.gz
-tar -czf "$package" -C "artifacts/publish/$rid" UniversalPatcher
-ls -l "$package"
-
 echo "== Finished on $rid"
 echo "Tests and roadmap check: passed"
+echo "Package:                 $package"
 echo "Starting the program:    $started"

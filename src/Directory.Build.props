@@ -1,0 +1,8 @@
+<Project>
+  <!-- Keeps the folder the program was built in, and with it the user's name, out of the released files. -->
+  <PropertyGroup>
+    <PathMap>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))=/_/</PathMap>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

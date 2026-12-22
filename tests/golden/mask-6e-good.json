@@ -27,9 +27,86 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "mask-6e-good.bin ($6E (v 1))",
+      "",
+      "Segments:",
+      " ENGINE data                    [0000 - 3FFF], Size: 4000",
+      " MASK: 6E",
+      "Checksums:",
+      " ENGINE data Checksum 1: BEE1 [OK] Checksum2: 13916A91 [n/a]"
+    ],
+    "chkRange": "167ab2597b715508061e5d5d0e6db844326c92241c28264b0755ea3291ee1c61",
+    "chkSize": "e8684f1f228ce37ba37e494da289e7fd918ba7fea039f19f36b5ccb03bc5b712",
+    "chkCS1": "79e2cba1cf24484d316b5e475589569d53071d70a445e4177c4bde04de4c517e",
+    "chkCS2": "3bc23a6af58eecb5d0232c577de740a0ea9752aa79dd22ae4ebb69b5c6e8cf55"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "40168e0fb2a13089eb9f0bce4e6f8daa7a33b97506a68ef6b888cb8401f3450a"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "40168e0fb2a13089eb9f0bce4e6f8daa7a33b97506a68ef6b888cb8401f3450a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "039b3915a0e8138bd652276c85bd499f8f233dc296836c6549a0e9d8e90397a5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 51c19519d6e17f71f0bff22c3095d51d04d7dc926d66773f3683b446ed12af83",
+        "readme.txt cfeafa3c874ca1d11aa1270a9428d2d07939885844e2721681c8feec506b3d7c",
+        "1/main.bin 40168e0fb2a13089eb9f0bce4e6f8daa7a33b97506a68ef6b888cb8401f3450a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "40168e0fb2a13089eb9f0bce4e6f8daa7a33b97506a68ef6b888cb8401f3450a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: $6E-platform.xml [OK]",

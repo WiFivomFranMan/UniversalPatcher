@@ -203,9 +203,106 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p12b-badsum.bin (p12b (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12543624, Ver:   JC, Nr: 99 [0000 - 3FFF, 5D600 - 5DA3F], Size: 4440",
+      " OS          PN:  12600994, Ver:   AS, Nr: 1  [8000 - 5D5FF, 5DA40 - 5E04F], Size: 55C10",
+      " System      PN:  12586527, Ver:   SE, Nr: 3  [5E050 - 5E55F], Size: 510",
+      " Speedo      PN:  12556152, Ver:   LP, Nr: 4  [5E560 - 5EADF], Size: 580",
+      " Engine      PN:  12517139, Ver:   WS, Nr: 5  [5EAE0 - 5EFFF], Size: 520",
+      " EngineDiag  PN:  12502336, Ver:   GT, Nr: 6  [5F000 - 5F40F], Size: 410",
+      " Trans       PN:  12615738, Ver:   JZ, Nr: 7  [5F410 - 5FB0F], Size: 700",
+      " TransDiag   PN:  12523967, Ver:   EV, Nr: 8  [5FB10 - 6003F], Size: 530",
+      " EEPROM_DATA PN:  12625555, Ver: KSTK         [6000 - 7FFF], Size: 2000",
+      " PCM: 12625555",
+      " PCMid2: 12630113",
+      " VIN: SYNTHETIC22476786",
+      " trace code: GBXMJ4TUJ9R0D3KU55",
+      "Checksums:",
+      " BootBlock   Checksum 1: FC88 [OK] Checksum 2: DACC [OK] [n/a]",
+      " OS          Checksum 1: F4AF, Calculated: 109F [Fail] Checksum 2:E90F, Calculated: E8E5 [Fail] [modded/R]",
+      " System      Checksum 1: F876 [OK] Checksum 2: E121 [OK] [n/a]",
+      " Speedo      Checksum 1: FBEC [OK] Checksum 2: B46D [OK] [n/a]",
+      " Engine      Checksum 1: 1D06 [OK] Checksum 2: A281 [OK] [n/a]",
+      " EngineDiag  Checksum 1: C7BC [OK] Checksum 2: C30D [OK] [n/a]",
+      " Trans       Checksum 1: 90A6 [OK] Checksum 2: 2825 [OK] [modded/R]",
+      " TransDiag   Checksum 1: 638D, Calculated: 63B9 [Fail] Checksum 2:A5C1, Calculated: A5ED [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "f082bd069625d855b6a663c94df34e17944e12b00ba6f1358a96c8cfc00480c4",
+    "chkSize": "db6610599ccdac6e51446efe68301c98411326d7f9bb92edf34ec90d5ec75316",
+    "chkCS1": "0615ee5d1260c20bc052d7e4ac83e1239571021aea03820de933df952c5b6c50",
+    "chkCS2": "50b119299270c40dd4751eff403f6dc8e137b034dc73d187cbe7090cdb24173d"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "21ea7553b0687acf9d2af24d18c65221356fcd1564785e99b1d3e58ab6b11d26"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "58e85350d49f72f6b17eae107c73923f21c0e96641ff858753df4fde851f4a16"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "cfd02ac72d30f41bc978a3e7d446b68b758b1052613c4110ec4caa091e6ed132"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12600994 12586527 12556152 12517139 12502336 12615738 12523967, image: complete flash",
+        "Warning: .cal image layout for config 'p12b' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 2d8c7cae956feb7b3e9b05b1fe420eb75f61c872b9dda0288f2e66f6caad62db",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 58e85350d49f72f6b17eae107c73923f21c0e96641ff858753df4fde851f4a16"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "21ea7553b0687acf9d2af24d18c65221356fcd1564785e99b1d3e58ab6b11d26"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: p12b-platform.xml [OK]",

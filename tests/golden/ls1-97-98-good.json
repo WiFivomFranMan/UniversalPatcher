@@ -27,9 +27,85 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "ls1-97-98-good.bin (ls1-97-98 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12528840                    [0000 - 7FFFF], Size: 80000",
+      "Checksums:",
+      " OS          Checksum 1: EFDA9456 [OK] Checksum2: 0000E9AD [n/a]"
+    ],
+    "chkRange": "fdb3ff18194b64bad276a6fc54a595e21b8940bd9a80820928da21855b85cae2",
+    "chkSize": "316d885bffc459bf8df61c18829387d89aad1ba1f38a1fb9a6b4f26e8526a6ad",
+    "chkCS1": "3aaa20168de811ec311caef9987d4df6c52b791df04d440b39e0d133f807cf8d",
+    "chkCS2": "a49f75846279e05f769165b0fe01b5dcbc5ff109fd5793abcd8c1db99c0a6ef2"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "2a080c6e80939aabe91c9318683224c204c9a070f7e1e7a35b1b9876553ef130"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "2a080c6e80939aabe91c9318683224c204c9a070f7e1e7a35b1b9876553ef130"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "c1931ab1fbfd67f876a7123bed60e7538cb5014777ddc7adb2887219077d5a33"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12528840, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json c498293417dbca5b14a5b0c744833a7adcd9cca94026e2188062bcd005cb6b83",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin 2a080c6e80939aabe91c9318683224c204c9a070f7e1e7a35b1b9876553ef130"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "2a080c6e80939aabe91c9318683224c204c9a070f7e1e7a35b1b9876553ef130"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: ls1-97-98-platform.xmlUsing compatible file: tableseek-p01-p59.xml",

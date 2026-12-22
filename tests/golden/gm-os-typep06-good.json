@@ -27,9 +27,85 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "gm-os-typep06-good.bin (gm-os-typeP06 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12608273, Ver:   UN, Nr: 1  [0000 - 3FFFF], Size: 40000",
+      "Checksums:",
+      " OS          Checksum 1: 48A0 [OK] Checksum 2: 1A15 [OK] [modded/R]"
+    ],
+    "chkRange": "3cfc11a0806d4b83cb70320eff8f71a16fbab1e71131828c6d53e22191d0d65e",
+    "chkSize": "14be49fb6448452868960ff03e2c344f1fb542ebffce337f4c45398ecb5ec49b",
+    "chkCS1": "0035486273f419706aeb78f97619fda59fbde447c0726386d61f6f00327f0f25",
+    "chkCS2": "9d8b86bfb6288c9e0c46e1e61b10175b6c42ee8f5e41ab851f52425459bca80e"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "7d717f02930223b76713ec2c942a6e57312db5d77d7e2504075e68050baea9fc"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "7d717f02930223b76713ec2c942a6e57312db5d77d7e2504075e68050baea9fc"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "164232380f35a9712bfa6d55535aeda6961560b90e05e9ba82da1e766aff4b16"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12608273, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json d8f8f142c2f95891089403255f1c7a0c7a93e65e7f0d5d4834fc0af8b60ccd37",
+        "readme.txt 1525a8cf6672da26aabb983027fae18f82b06b55b86983a86cceb6f8b5a61061",
+        "1/main.bin 7d717f02930223b76713ec2c942a6e57312db5d77d7e2504075e68050baea9fc"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "7d717f02930223b76713ec2c942a6e57312db5d77d7e2504075e68050baea9fc"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: gm-os-typeP06-platform.xml [OK]",

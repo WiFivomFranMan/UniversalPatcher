@@ -203,9 +203,83 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e83a-truncated.bin (e83a (v 4))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12534230, Ver:   GV, Nr: 99 [4000 - FFFF], Size: C000",
+      " OS          PN:  12523864, Ver:   UR, Nr: 1  [10000 - 655FF, 65600 - 65A1F], Size: 55A20",
+      " System     frmPatcher, line #: Source array was not long enough. Check srcIndex and length, and the array's lower bounds."
+    ],
+    "chkRange": "277adfec6f37f2745d37a449af48bf4f7df44f70df10fa07abc8bf9f4f068a58",
+    "chkSize": "6bc9a2edc8920a12aa75293a51b37a9e39d7fcd07074bc7893b7388a636909d3",
+    "chkCS1": "513637e75ad6531070cc69b7d830b401e0bab76915fbefa8fcf074c033cf61bc",
+    "chkCS2": "513637e75ad6531070cc69b7d830b401e0bab76915fbefa8fcf074c033cf61bc"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "ecd83db036c9716506b94e7071b5fc11dbc4676733e4c6d16aa15c96f0e7a456"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "504c9fc4290ea23ec2c13af5223be2b73f57b2e6be2090f7079e4165eaa5b54e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Source array was not long enough. Check srcIndex and length, and the array's lower bounds."
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 7d3c97aafa357876a18af97828118049b52958f9b62935232a0a2b6b2680b550",
+        "readme.txt b424fdf3bd1000ff60580f3bbc0c5398837dfa29fd8a93fdb79e3a1032474972",
+        "1/main.bin 504c9fc4290ea23ec2c13af5223be2b73f57b2e6be2090f7079e4165eaa5b54e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "ecd83db036c9716506b94e7071b5fc11dbc4676733e4c6d16aa15c96f0e7a456"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e83a-platform.xml [OK]",

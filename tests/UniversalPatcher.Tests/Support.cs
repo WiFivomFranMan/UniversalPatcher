@@ -115,10 +115,14 @@ public sealed class OpenedBin : IDisposable
     public PcmFile Pcm { get; }
     public string Log => log.ToString();
     public bool Recording { get; set; } = true;
+    public int Image { get; }
+    private readonly bool keepFile;
 
-    public OpenedBin(string path, int image = 0)
+    public OpenedBin(string path, int image = 0, bool keepFile = false)
     {
         Path = path;
+        Image = image;
+        this.keepFile = keepFile;
         Helpers.uPLogger.UpLogUpdated += Record;
         Pcm = new PcmFile(path, true, "", image);
         Recording = false;
@@ -133,7 +137,8 @@ public sealed class OpenedBin : IDisposable
     public void Dispose()
     {
         Helpers.uPLogger.UpLogUpdated -= Record;
-        File.Delete(Path);
+        if (!keepFile)
+            File.Delete(Path);
     }
 }
 

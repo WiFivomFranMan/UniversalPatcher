@@ -71,9 +71,94 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "tcm265-badsum.bin (tcm265 (v 1))",
+      "",
+      "Segments:",
+      " Boot Block                     [0000 - 13FFF], Size: 14000",
+      " Cal data                       [A0000 - BFFFF], Size: 20000",
+      " Cal1: T1LUTS1G5",
+      " Cal2: 2C6D7NHBY",
+      " OS          PN:  08584551, Ver:   ZX         [C0000 - 27FFFF], Size: 1C0000",
+      " pcm1: SJPTKRDS",
+      " pcm2: LB5Y1UZM",
+      "Checksums:",
+      " Boot Block  Checksum 1: 2A38CF28 [OK] ",
+      " Cal data    Checksum 1: F1D34A2E, Calculated: 39EF795C [Fail] ",
+      " OS          Checksum 1: 95A7B9B3, Calculated: 95A7B987 [Fail] "
+    ],
+    "chkRange": "7b1f9ce222eccb6b005445e0655d8e7882fbf3ab991fb4227e751538827eeb50",
+    "chkSize": "9588780cad1cb96488bdd90c162301ac8c966400c870184563767b343282e97a",
+    "chkCS1": "2bd920430918cb1ed5b0b04b2dc4f7a0432447ecc5a10c7800a40f1c53775141",
+    "chkCS2": "e123f00ba2a43c8043fb063efa69d26ce8fbb30daede553d4f24826ac01f684a"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "95ef0231285c8e1fb464509e536b0039eb4e4602c46a0a035f2e01bbbca49936"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e1ca9fa89ccc5c2bcc3164037a65de9a62c3b81e2cc74676316c2466daa23c46"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "d821a1b3bd6a314e9fdecd4e6c4ebb322af15de265647417c98923445f4167a7"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 8584551, image: complete flash",
+        "Warning: .cal image layout for config 'tcm265' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 1403cb21d5978ca604ddbda4a1cdd27d817aa5a7a01393a3ec8e9424306b0e60",
+        "readme.txt 9939b30aa8e3b4f38f6d94dceec61fa22716efc05a443afaaa9e996ae9c8434e",
+        "1/main.bin e1ca9fa89ccc5c2bcc3164037a65de9a62c3b81e2cc74676316c2466daa23c46"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "95ef0231285c8e1fb464509e536b0039eb4e4602c46a0a035f2e01bbbca49936"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: tcm265-platform.xml [OK]",

@@ -1205,10 +1205,18 @@ namespace UniversalPatcher
             }
         }
 
+#if CROSSPLATFORM
+        /// <summary>Why the last SaveBin did not work, null when it did. The original only writes it to the log.</summary>
+        public Exception SaveError { get; private set; }
+#endif
+
         public void SaveBin(string fName)
         {
             try
             {
+#if CROSSPLATFORM
+                SaveError = null;
+#endif
                 if (AppSettings.DisableAutoFixChecksum)
                     LoggerBold("Warning! Automatic checksum fix is disabled");
                 else
@@ -1326,6 +1334,9 @@ namespace UniversalPatcher
             }
             catch (Exception ex)
             {
+#if CROSSPLATFORM
+                SaveError = ex;
+#endif
                 LoggerBold(Environment.NewLine + ex.Message);
             }
         }
@@ -1385,6 +1396,15 @@ namespace UniversalPatcher
                     Logger(S.Name);
                     if (S.Eeprom)
                     {
+#if CROSSPLATFORM
+                        //Only with a self-made config: the shipped one has no checksum blocks here, so the key is never fixed.
+                        //Without the check word the key would go to addresses 3 and 4: the start of the flash, not the eeprom
+                        if (!GmEeprom.HasData(buf))
+                        {
+                            LoggerBold(" Eeprom data not found, nothing changed");
+                            continue;
+                        }
+#endif
                         if (GmEeprom.FixEepromKey(buf))
                             needFix = true;
                     }
@@ -1398,6 +1418,12 @@ namespace UniversalPatcher
                             {
                                 CS1 = (uint)ReadValue(segmentAddressDatas[seg].CS1Address);
                             }
+#if CROSSPLATFORM
+                            //MaxValue: the calculation failed. Writing that over the stored checksum would destroy it
+                            if (CS1Calc == UInt64.MaxValue && segmentAddressDatas[seg].CS1Address.Address != uint.MaxValue)
+                                LoggerBold(" Checksum 1: " + CS1.ToString("X") + " [Cannot be calculated, not changed]");
+                            else
+#endif
                             if (CS1 == CS1Calc)
                                 Logger(" Checksum 1: " + CS1.ToString("X4") + " [OK]");
                             else
@@ -1428,6 +1454,12 @@ namespace UniversalPatcher
                             {
                                 CS2 = (uint)ReadValue(segmentAddressDatas[seg].CS2Address);
                             }
+#if CROSSPLATFORM
+                            //MaxValue: the calculation failed. Writing that over the stored checksum would destroy it
+                            if (CS2Calc == UInt64.MaxValue && segmentAddressDatas[seg].CS2Address.Address != uint.MaxValue)
+                                LoggerBold(" Checksum 2: " + CS2.ToString("X") + " [Cannot be calculated, not changed]");
+                            else
+#endif
                             if (CS2 == CS2Calc)
                                 Logger(" Checksum 2: " + CS2.ToString("X4") + " [OK]");
                             else

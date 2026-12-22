@@ -4,9 +4,81 @@
   "configFile": "Unknown",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "e38-truncated.bin"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "077edc8b2de0e3ec69c16ccb0d6f479686d570416a12155e386aaf565e546744"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "077edc8b2de0e3ec69c16ccb0d6f479686d570416a12155e386aaf565e546744"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "bb9c178420cca25a377972a1ac2a59de90e00330f4a5b754fae7051355ff2faf"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash",
+        "Warning: .cal image layout for config 'Unknown' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 58af62dce1e287549758a983ee3bc15fda3c31a3e3d763a4e6a92f410924737a",
+        "readme.txt 6ed52580796439e520ce9ae119ded1186a4abc8c484aa23754cbc2b9e25dc6f4",
+        "1/main.bin 077edc8b2de0e3ec69c16ccb0d6f479686d570416a12155e386aaf565e546744"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "077edc8b2de0e3ec69c16ccb0d6f479686d570416a12155e386aaf565e546744"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Fixing Checksums:"

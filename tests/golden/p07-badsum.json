@@ -93,9 +93,99 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p07-badsum.bin (p07 (v 1))",
+      "",
+      "Segments:",
+      " Boot        PN:  12641854, Ver:   NB, Nr: 0  [0000 - 3FFF], Size: 4000",
+      " OS          PN:  12611403, Ver:   LZ, Nr: 1  [8000 - 32AFF, 32B00 - 32FEF, 32FF0 - 3332F], Size: 2B330",
+      " Calibration PN:  12598771, Ver:   RJ, Nr: 3  [33330 - 3366F], Size: 340",
+      " eeprom                         [4000 - 5FFF], Size: 2000",
+      " Vin: SYNTHETIC21939341",
+      " Bcc: 82WH",
+      " Serial: Y60YWY2XMK36U92C",
+      " Hardware1: 12607745",
+      " Hardware2: 12513496",
+      " Seed: E7A0",
+      " Key: BEFC",
+      "Checksums:",
+      " Boot        Checksum 1: 3CDC [OK] Checksum 2: 4956 [OK] [n/a]",
+      " OS          Checksum 1: 0EE3, Calculated: B3D0 [Fail] Checksum 2:E43A, Calculated: 9E3A [Fail] [modded/R]",
+      " Calibration Checksum 1: 1DF1, Calculated: 1DC5 [Fail] Checksum 2:B9D1, Calculated: B9A5 [Fail] [n/a]",
+      " eeprom      "
+    ],
+    "chkRange": "f7e457eae23766272bf3e3a948715f2fe2dde97b9b4d3882138d0573f7a11617",
+    "chkSize": "5433fff5edf38738bded474296886760a93504cb686f5cae93a88dde53399309",
+    "chkCS1": "db4e5144e6d4287bf282ce1d143725a7a3c4b6c01e692672f2d8d732cd4c56e1",
+    "chkCS2": "74bd07c3b82adc0fe66c8993f1cbc8adba2cc9f731d63a64b263ab5653eb61a2"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "c2aef09e8fb33ad06051071b6d8ff004365ae53f2b55e0baab61c82df55ac572"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "affa248dc7df07d13394c41c76afa175eb90e190698eca599493e6595beb0990"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "5d617a9dc6aa084b2ec9a8eec59da0ad5700bf526eb3bfb56f0d6f5007a26301"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12611403 12598771, image: complete flash",
+        "Warning: .cal image layout for config 'p07' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 8fd5dd8552f6eef9924cf06c83efbfa55d106c3831258710c29e620cec35384c",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin affa248dc7df07d13394c41c76afa175eb90e190698eca599493e6595beb0990"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "c2aef09e8fb33ad06051071b6d8ff004365ae53f2b55e0baab61c82df55ac572"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: p07-platform.xml [OK]",

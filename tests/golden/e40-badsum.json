@@ -181,9 +181,107 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e40-badsum.bin (e40 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12560935, Ver:   YG, Nr: 99 [0000 - 3FFF, 8000 - 827F], Size: 4280",
+      " OS          PN:  12621400, Ver:   SL, Nr: 1  [10000 - 3AAFF, 8280 - 86AF], Size: 2AF30",
+      " System      PN:  12518321, Ver:   RX, Nr: 3  [86B0 - 89CF], Size: 320",
+      " Fuel        PN:  12642289, Ver:   NH, Nr: 4  [89D0 - 8C7F], Size: 2B0",
+      " Speedo      PN:  12608093, Ver:   UB, Nr: 5  [8C80 - 91FF], Size: 580",
+      " EngineDiag  PN:  12538135, Ver:   SD, Nr: 6  [9200 - 948F], Size: 290",
+      " Engine      PN:  12608158, Ver:   BW, Nr: 7  [9490 - 993F], Size: 4B0",
+      " EEPROM_DATA PN:  12563126, Ver: LNWD         [6000 - 7FFF], Size: 2000",
+      " Eeprom: W37",
+      " PCM: 12563126",
+      " PCMid2: 12628664",
+      " VIN: SYNTHETIC47865589",
+      " trace code: PVYN33WPCRDV0TZX",
+      " BCC: LNWD",
+      " Programdate: 00C01AF3",
+      "Checksums:",
+      " BootBlock   Checksum 1: F089 [OK] Checksum 2: 169A [OK] [n/a]",
+      " OS          Checksum 1: CE09, Calculated: 777F [Fail] Checksum 2:F11C, Calculated: 2B1C [Fail] [n/a]",
+      " System      Checksum 1: 93F1 [OK] Checksum 2: 8D99 [OK] [n/a]",
+      " Fuel        Checksum 1: 71DA [OK] Checksum 2: FA9E [OK] [n/a]",
+      " Speedo      Checksum 1: 3A9C [OK] Checksum 2: 14C9 [OK] [n/a]",
+      " EngineDiag  Checksum 1: 9364 [OK] Checksum 2: C5F8 [OK] [n/a]",
+      " Engine      Checksum 1: 6553, Calculated: 6567 [Fail] Checksum 2:CB4C, Calculated: CB60 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "bc2ee231ed41ba68fa45849e4609987c1e2b8ab0fe11bb4a796dfd2158fd5e12",
+    "chkSize": "a05576199ed9d38ce27c20a989647baf2d4872669c80d15eda9ea908d38eb3bc",
+    "chkCS1": "ec695e55101c5b5bc06e5120f608bd18a6b6c75f79fab07614b9de0edbfb3b99",
+    "chkCS2": "684f381a5deab7111808906b7b6fdcae00b6ff20be10217ee90774f9a52ccea7"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "3214af97427822aaa6f4ced384653d69edc5827cf8f25aa99347ab777c06a9d7"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "39fe0a309da20e983128269605de5ef6f51332d8108861c9d14bb7c147b4d993"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "e9166134369f09285fdc952f1e4b462e872d9f31aa5595c6544383fcec9bac59"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12621400 12518321 12642289 12608093 12538135 12608158, image: complete flash",
+        "Warning: .cal image layout for config 'e40' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 81e5edffab2c5cc72d51ff48f9dcece9f6f972821110f90ac8708349e498399d",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 39fe0a309da20e983128269605de5ef6f51332d8108861c9d14bb7c147b4d993"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "3214af97427822aaa6f4ced384653d69edc5827cf8f25aa99347ab777c06a9d7"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e40-platform.xml [OK]",

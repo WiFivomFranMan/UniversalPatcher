@@ -225,9 +225,86 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e83b-truncated.bin (E83b (v 4))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12570954, Ver:   RB, Nr: 99 [4000 - FFFF], Size: C000",
+      " OS          PN:  12628840, Ver:   UG, Nr: 1  [10000 - 1BFFF, 0000 - 0EAF, 0EB0 - 1ECF], Size: DED0",
+      " System      PN:  12584288, Ver:   DM, Nr: 3  [1ED0 - 26FF], Size: 830",
+      " Fuel        PN:  12509332, Ver:   HG, Nr: 4  [2700 - 2EDF], Size: 7E0",
+      " Speedo      PN:  12539469, Ver:   CB, Nr: 5  [2EE0 - 39CF], Size: AF0",
+      " EngineDiag frmPatcher, line #: Source array was not long enough. Check srcIndex and length, and the array's lower bounds."
+    ],
+    "chkRange": "08adde25d09b8ef4bc0196f03db854a03d03d5d73a5e172cefe0ff7627b50474",
+    "chkSize": "34de6bc4663cea794c9621801dc3fc9e55079adf15383cc5688e5c4d3714851b",
+    "chkCS1": "d690ee44ac63aece8d36c6eae317d6e365ea4a1e6e59d8c4bf66d61026bf5f44",
+    "chkCS2": "d690ee44ac63aece8d36c6eae317d6e365ea4a1e6e59d8c4bf66d61026bf5f44"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "ade18411ff7d48468e176d946becba22ec1c5d1192c8a41a57ec46a21e02e2fb"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "83448dadcc49832d18023521198ca964e6c9090fbedb08edfbf3925d84ae68ba"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Source array was not long enough. Check srcIndex and length, and the array's lower bounds."
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json f5c0796b73e9f654f0870d460ae6e5088ce2eb2d700568a37bfc263a07b2844f",
+        "readme.txt b424fdf3bd1000ff60580f3bbc0c5398837dfa29fd8a93fdb79e3a1032474972",
+        "1/main.bin 83448dadcc49832d18023521198ca964e6c9090fbedb08edfbf3925d84ae68ba"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "ade18411ff7d48468e176d946becba22ec1c5d1192c8a41a57ec46a21e02e2fb"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e83b-platform.xml [OK]",

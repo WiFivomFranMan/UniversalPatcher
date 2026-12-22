@@ -204,9 +204,108 @@
       "eepromKey": " Seed: 5A05, Bin Key 3B20 * Calculated: 8DF3 [Fail]"
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "cal-p59.cal (P01-P59 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12551796, Ver:   XR, Nr: 1  [0000 - 04FF, 0500 - 3FFF, 20000 - FFFFD], Size: E3FFE",
+      " EngineCal   PN:  12638238, Ver:   MY, Nr: 2  [8000 - 81FF], Size: 200",
+      " EngineDiag  PN:  12532298, Ver:   UX, Nr: 3  [8200 - 861F], Size: 420",
+      " TransCal    PN:  12636515, Ver:   VD, Nr: 4  [8620 - 8BBF], Size: 5A0",
+      " TransDiag   PN:  12530724, Ver:   LW, Nr: 5  [8BC0 - 90DF], Size: 520",
+      " Fuel        PN:  12622441, Ver:   CE, Nr: 6  [90E0 - 95AF], Size: 4D0",
+      " System      PN:  12585379, Ver:   YT, Nr: 7  [95B0 - 987F], Size: 2D0",
+      " Speedometer PN:  12550193, Ver:   JS, Nr: 8  [9880 - 9B7F], Size: 300",
+      " Eeprom_data                    [4000 - 7FFF], Size: 4000",
+      " Hardware           4147285666",
+      " Serial             M??Y??od???F",
+      " Id                 667411260",
+      " Id2                1929267131",
+      " Broadcast          ????",
+      " VIN                ?",
+      "",
+      "Checksums:",
+      " OS          Checksum 1: 221C [OK] Checksum2: 6A3B [n/a]",
+      " EngineCal   Checksum 1: 9E0B [OK] Checksum2: 659D [n/a]",
+      " EngineDiag  Checksum 1: 851C [OK] Checksum2: 921B [n/a]",
+      " TransCal    Checksum 1: 6B35 [OK] Checksum2: 8F51 [n/a]",
+      " TransDiag   Checksum 1: 3AEC [OK] Checksum2: 8DCF [n/a]",
+      " Fuel        Checksum 1: 8186 [OK] Checksum2: E49B [n/a]",
+      " System      Checksum 1: 17EA [OK] Checksum2: B03A [n/a]",
+      " Speedometer Checksum 1: 1286 [OK] Checksum2: 20C5 [n/a]",
+      " Eeprom_data Seed: 5A05, Bin Key 3B20 * Calculated: 8DF3 [Fail] "
+    ],
+    "chkRange": "05e73c7492f1a9c9f46d26812f8581eca16cb12ea2762223713e960bff01a396",
+    "chkSize": "66a6828106f6dcead7fa40bb28cb964ac8b5ba75de1dd09b9ff452b37752618c",
+    "chkCS1": "7366993ae35aa5e4ff89bf0543480c70f31d7ba0ba6edc3c95164a3b09e6d7f0",
+    "chkCS2": "4ec330c0bdb1c27210dd5bc6df9dc007bf0414a53a4111f5054a65e9e1e35e48"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "852c9e36714876d76b939d3197afae7f32739e3b094d527daaf85942f245cceb"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "852c9e36714876d76b939d3197afae7f32739e3b094d527daaf85942f245cceb"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Note: cal-p59.cal does not contain the whole flash (P01/P59/P08 order, VIN block 4000-7FFF not included). That area is 0xFF in saved.bin: do not use it for a full flash write."
+      ]
+    },
+    "cal": {
+      "file": [
+        "c627d7c604634b965623bfb420e2459364097a596d9fd0ab123a2a2a506b6a09"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 30908780523eb13b3627013748360bcec02a1100f0d4da27bd7bd8324ca4b03e",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 852c9e36714876d76b939d3197afae7f32739e3b094d527daaf85942f245cceb"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "c627d7c604634b965623bfb420e2459364097a596d9fd0ab123a2a2a506b6a09"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     ".cal: cal-p59.cal, VIN 1GCHK23172F100001, PCM 12589463, P/N 12593358 12208322 9354896, \"Synthetic 12/22/26 vinblock\", image: P01/P59/P08 order, VIN block 4000-7FFF not included, image 1,048,576 bytes",

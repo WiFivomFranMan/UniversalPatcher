@@ -5,11 +5,80 @@
   "configFile": "",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "ols-noimage.ols"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "!ArgumentNullException"
   },
   "maps": [],
+  "saves": {
+    "bin": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Value cannot be null.",
+        "Parameter name: bytes"
+      ]
+    },
+    "cal": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Object reference not set to an instance of an object."
+      ]
+    },
+    "phz": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Object reference not set to an instance of an object."
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "bc2ef4bae99229d2d2c7ebaf865fea6abcfad0342cb35f7f12c5e80456148d4d"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    }
+  },
   "log": [
     "ols-noimage.ols: no binary data found",
     "Fixing Checksums:"

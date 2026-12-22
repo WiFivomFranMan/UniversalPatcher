@@ -159,9 +159,97 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "bcm-gmt-64kb-badsum.bin (bcm-gmt-64kb (v 1))",
+      "",
+      "Segments:",
+      " Boot-pn     PN:  12587241, Ver:   YK         [1FF4 - 1FFF], Size: C",
+      " OS          PN:  12541286, Ver:   WS, Nr: 1  [0000 - 17FF, 2000 - FFFF], Size: F800",
+      " System      PN:  12556579, Ver:   VE, Nr: 3  [1800 - 193F], Size: 140",
+      " Lights      PN:  12578431, Ver:   PG, Nr: 4  [1940 - 1A7F], Size: 140",
+      " Theft       PN:  12586825, Ver:   SG, Nr: 5  [1A80 - 1BBF], Size: 140",
+      " Locking     PN:  12605186, Ver:   AE, Nr: 6  [1BC0 - 1CFF], Size: 140",
+      " Accessory   PN:  12608904, Ver:   GA, Nr: 7  [1D00 - 1FBF], Size: 2C0",
+      "Checksums:",
+      " Boot-pn     Checksum 1: DBC3 [OK] Checksum2: 6EAB [n/a]",
+      " OS          Checksum 1: 5E00, Calculated: 3800 [Fail] Checksum2: 7FAE [n/a]",
+      " System      Checksum 1: 16FB [OK] Checksum2: A92A [n/a]",
+      " Lights      Checksum 1: 42C5 [OK] Checksum2: 33E4 [n/a]",
+      " Theft       Checksum 1: 6E12 [OK] Checksum2: 5C69 [n/a]",
+      " Locking     Checksum 1: 58F9 [OK] Checksum2: E2E0 [n/a]",
+      " Accessory   Checksum 1: 778E, Calculated: 77BA [Fail] Checksum2: 0733 [modded/R]"
+    ],
+    "chkRange": "6e0489e4fbcbc81ffa908fb72c989ac24fc2db54d23fd5118c2e66ad8564f7c3",
+    "chkSize": "3ea8e206ea6149c52c694d3d9d001defcb5e6d9379d002a6cf00d94d5baf4a64",
+    "chkCS1": "df0ab0ded69405260b159e1a9de6b69ef4578c9aece56ec90677014437b8a7fe",
+    "chkCS2": "2c79e234d2002847637706d858b55f43ad9c3b173fc0c982c2c11914d964329e"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "40908a40a3173b7bd0f9d0d159897bd46fdfa6ca1107f7c9177f7a762babddbb"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "a2e9918bc621ab0e5014a5bbbe5a21e3bbe3878b0f9ef57fb58c36ce2f280da5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "feb638e456150ac3c30391352f6a95aefe7f356754a2d1ca6af3aa72b2ba56c4"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12541286 12556579 12578431 12586825 12605186 12608904, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 1d6a5b46d02cecf716141bf41e5d2f81ec799c1ae9f14e890a9cd3a02ab5ab55",
+        "readme.txt 7e59b32f8e55685981fc0a7d7dcc51d461cbfd219b4bd470dacd42c9bd812dde",
+        "1/main.bin a2e9918bc621ab0e5014a5bbbe5a21e3bbe3878b0f9ef57fb58c36ce2f280da5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "40908a40a3173b7bd0f9d0d159897bd46fdfa6ca1107f7c9177f7a762babddbb"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: bcm-gmt-64kb-platform.xml [OK]",

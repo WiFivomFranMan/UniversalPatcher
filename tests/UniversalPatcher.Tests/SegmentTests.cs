@@ -18,11 +18,13 @@ public sealed class SegmentTests(EngineFixture engine) : IDisposable
     private readonly CultureInfo culture = CultureInfo.CurrentCulture;
     public void Dispose() => CultureInfo.CurrentCulture = culture;
 
-    public static TheoryData<string> CaseNames => new(SyntheticBin.Cases(Path.Combine(Repo.Root, "XML")).Select(c => c.Name));
+    /// <summary>The trait splits the cases in four, so four processes can share them ("-trait Part=1"). See tools/test.sh.</summary>
+    public static IEnumerable<TheoryDataRow<string>> CaseNames =>
+        SyntheticBin.Cases(Path.Combine(Repo.Root, "XML")).Select((c, i) => new TheoryDataRow<string>(c.Name).WithTrait("Part", (i % 4 + 1).ToString()));
 
     // An index above 2 GB, read from an empty file, fails with another error in a 32-bit program than in a 64-bit one.
-    private const string IndexError32Bit = "Autodetect, line #: Arithmetic operation resulted in an overflow.";
-    private const string IndexError64Bit = "Autodetect, line #: Index was outside the bounds of the array.";
+    internal const string IndexError32Bit = "Autodetect, line #: Arithmetic operation resulted in an overflow.";
+    internal const string IndexError64Bit = "Autodetect, line #: Index was outside the bounds of the array.";
 
     private static readonly string Golden = Path.Combine(Repo.Root, "tests", "golden");
     private static readonly Lazy<Dictionary<string, string>> InputHashes = new(() =>
@@ -109,22 +111,96 @@ public sealed class SegmentTests(EngineFixture engine) : IDisposable
 
         CompareReport(pcm, segments.EnumerateArray().ToList(), original.GetProperty("os").GetString()!);
 
+        bool reached = original.GetProperty("fixed").GetProperty("needFix").GetBoolean();
+        var want = NewMessages(Lines(original.GetProperty("log")));
         opened.Recording = true;
-        Compare("needFix", original.GetProperty("fixed").GetProperty("needFix"), () => pcm.FixCheckSums());
+        bool needFix = pcm.FixCheckSums();
         opened.Recording = false;
-        Compare("fixed bytes", original.GetProperty("fixed").GetProperty("sha256"), () => Sha256(pcm.buf));
-        var want = original.GetProperty("log").EnumerateArray().Select(l => l.GetString()!).ToList();
-        var got = NormaliseLog(opened.Log, engine.DataFolder);
+        Assert.Equal(reached && want.Any(l => l.EndsWith("[Fixed]")), needFix);
+        Compare("fixed bytes", original.GetProperty("fixed").GetProperty("sha256"), () => Sha256(WithWritesOfTheOriginal(pcm, original)));
+        CompareLines("log", want, NormaliseLog(opened.Log, engine.DataFolder), differences);
+        Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences.Take(12)));
+    }
+
+    /// <summary>The text about the file, first with everything in it and then with one switch at a time.</summary>
+    [Theory]
+    [MemberData(nameof(CaseNames))]
+    public void Info_text_matches_the_original(string name)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        JsonElement original = Recorded(name);
+        using var opened = engine.OpenSynthetic(name);
+        JsonElement info = original.GetProperty("info");
+        List<string> Text(Action write)
+        {
+            int start = opened.Log.Length;
+            opened.Recording = true;
+            write();
+            opened.Recording = false;
+            return NormaliseLog(opened.Log[start..], engine.DataFolder);
+        }
+
+        var differences = new List<string>();
+        // The original names the source file in front of an error.
+        var all = Lines(info.GetProperty("all")).Select(l => l.Replace("frmPatcher, line #: ", "")).ToList();
+        if (HasNoEepromData(original))  // Then the original shows two bytes from address 1 as the seed.
+            all = all.Select(l => Regex.Replace(l, @"^( \S+ +)Seed: .* \[Fail\] $", "$1Eeprom data not found ")).ToList();
+        CompareLines("info", all, Text(() => FileInfoText.LogFile(opened.Pcm, new FileInfoOptions())), differences);
+        Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences));
+        if (opened.Pcm.Segments.Count == 0 || HasNoEepromData(original) || Lines(info.GetProperty("all")).Any(l => l.Contains("frmPatcher, line #: ")))
+            return;
+        foreach (var (option, values) in new (string, FileInfoOptions)[]
+        {
+            ("chkRange", new() { Size = false, Checksum1 = false, Checksum2 = false }), ("chkSize", new() { Range = false, Checksum1 = false, Checksum2 = false }),
+            ("chkCS1", new() { Range = false, Size = false, Checksum2 = false }), ("chkCS2", new() { Range = false, Size = false, Checksum1 = false })
+        })
+        {
+            string text = string.Join("\n", Text(() => FileInfoText.LogSegments(opened.Pcm, values)));
+            Assert.True(info.GetProperty(option).GetString() == Sha256(Encoding.UTF8.GetBytes(text)), option + " alone gives another text than the original:\n" + text);
+        }
+    }
+
+    internal static JsonElement Recorded(string name) => JsonDocument.Parse(File.ReadAllText(Path.Combine(Golden, name + ".json"))).RootElement;
+    internal static List<string> Lines(JsonElement list) => list.EnumerateArray().Select(l => l.GetString()!).ToList();
+
+    internal static void CompareLines(string what, List<string> want, List<string> got, List<string> differences)
+    {
         for (int i = 0; i < Math.Max(want.Count, got.Count); i++)
         {
             string a = i < want.Count ? want[i] : "<nothing>", b = i < got.Count ? got[i] : "<nothing>";
             if (a != b && !(a == IndexError32Bit && b == IndexError64Bit))
             {
-                differences.Add($"log line {i + 1}: original \"{a}\", new \"{b}\"");
+                differences.Add($"{what}, line {i + 1}: original \"{a}\", new \"{b}\"");
                 break;
             }
         }
-        Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences.Take(12)));
+    }
+
+    // The original writes FFFF over a stored checksum when it cannot calculate the right one. The new program leaves it alone.
+
+    private static IEnumerable<JsonElement> Segments(JsonElement original) => original.GetProperty("segments").EnumerateArray();
+    internal static bool HasNoEepromData(JsonElement original) =>
+        Segments(original).Any(s => s.GetProperty("eepromKey").GetString() != "" && s.GetProperty("pn").GetString() == "?");
+
+    /// <summary>What the new program is expected to say where the original reports these writes as fixes.</summary>
+    internal static List<string> NewMessages(List<string> log) =>
+        log.Select(l => Regex.Replace(l, @"^ Checksum (\d): (\w+) => F{16} \[Fixed\]$", " Checksum $1: $2 [Cannot be calculated, not changed]")).ToList();
+
+    /// <summary>The image after the checksum fix with those writes added, so the rest can be compared byte for byte.</summary>
+    internal static byte[] WithWritesOfTheOriginal(PcmFile pcm, JsonElement original)
+    {
+        if (pcm.buf == null)
+            return null!;
+        byte[] image = (byte[])pcm.buf.Clone();
+        int i = 0;
+        foreach (JsonElement segment in Segments(original))
+        {
+            var addresses = pcm.segmentAddressDatas?[i++];
+            foreach (var (cs, address) in new[] { ("cs1", addresses?.CS1Address), ("cs2", addresses?.CS2Address) })
+                if (segment.GetProperty(cs + "Ok").ValueKind == JsonValueKind.False && segment.GetProperty(cs + "Calc").GetString() == "")
+                    image.AsSpan((int)address!.Value.Address, address.Value.Bytes).Fill(0xFF);
+        }
+        return image;
     }
 
     /// <summary>What the new window shows has to say the same as the original's engine values.</summary>
@@ -150,9 +226,10 @@ public sealed class SegmentTests(EngineFixture engine) : IDisposable
                 (Text("name"), segments[i].GetProperty("hidden").GetBoolean(), Text("pn").Trim(), Text("ver").Trim(), Text("segNr").Trim(), Text("address"), Text("size")),
                 (shown.Name, shown.Hidden, shown.PartNumber, shown.Version, shown.SegmentNumber, shown.Address, shown.Size));
             Assert.Equal(
-                (Text("cvn"), Text("stock"), Text("eepromKey").Trim(), Text("extraInfo")),
+                (Text("cvn"), Text("stock"), shown.EepromMissing ? "" : Text("eepromKey").Trim(), Text("extraInfo")),
                 (shown.Cvn, shown.Stock, shown.EepromKey, shown.ExtraInfo.ReplaceLineEndings("\n")));
-            Assert.Equal(Text("eepromKey").EndsWith("[Fail]"), shown.EepromKeyFailed);
+            Assert.Equal(Text("eepromKey") != "" && Text("pn") == "?", shown.EepromMissing);
+            Assert.Equal(Text("eepromKey").EndsWith("[Fail]") && !shown.EepromMissing, shown.EepromKeyFailed);
 
             Assert.Equal(Expected("cs1", config.Checksum1Method), (shown.Checksum1.State, shown.Checksum1.Stored, shown.Checksum1.Calculated));
             Assert.Equal(Expected("cs2", config.Checksum2Method), (shown.Checksum2.State, shown.Checksum2.Stored, shown.Checksum2.Calculated));
@@ -179,14 +256,29 @@ public sealed class SegmentTests(EngineFixture engine) : IDisposable
         }
     }
 
+    /// <summary>A P01 config made by the user can ask for the EEPROM key to be fixed. In a file without EEPROM data there is none.</summary>
+    [Fact]
+    public void Key_is_not_written_when_there_is_no_eeprom_data()
+    {
+        using var opened = engine.OpenSynthetic("cal-p01");
+        opened.Pcm.Segments.Single(s => s.Eeprom).CS1Blocks = "0-1";
+        byte[] before = (byte[])opened.Pcm.buf.Clone();
+        opened.Recording = true;
+        Assert.False(opened.Pcm.FixCheckSums());
+        Assert.Equal(before, opened.Pcm.buf);
+        Assert.Contains("Eeprom data not found, nothing changed", opened.Log);
+    }
+
     /// <summary>The same two replacements the recorder makes: the program folder and source line numbers.</summary>
-    private static List<string> NormaliseLog(string log, string folder) =>
+    internal static List<string> NormaliseLog(string log, string folder) => log == "" ? [] :
         // .NET Framework writes "Parameter name: x" on a line of its own, .NET 10 "(Parameter 'x')" after the message.
-        Regex.Replace(log.ReplaceLineEndings("\n"), @" \(Parameter '(\w+)'\)(?=\n|$)", "\nParameter name: $1").TrimEnd('\n').Split('\n')
+        Regex.Replace(log.ReplaceLineEndings("\n"), @" \(Parameter '(\w+)'\)(?=\n|$)", "\nParameter name: $1")
+            .Replace("Check the source index, length, and the array's lower bounds.\nParameter name: sourceArray", "Check srcIndex and length, and the array's lower bounds.")
+            .TrimEnd('\n').Split('\n')
             .Select(l => Regex.Replace(l, Regex.Escape(folder) + @"[\\/]?(.*)", m => "<app>/" + m.Groups[1].Value.Replace('\\', '/')))
             .Select(l => Regex.Replace(l, @"\bline \d+:", "line #:"))
             // The original's text for two matching platforms does not say what is wrong, so the new one is different on purpose.
             .Select(l => l.StartsWith("More than one platform matches this file: ") ? "Illegal characters in path." : l).ToList();
 
-    private static string Sha256(byte[] data) => Convert.ToHexStringLower(SHA256.HashData(data));
+    internal static string Sha256(byte[] data) => Convert.ToHexStringLower(SHA256.HashData(data));
 }

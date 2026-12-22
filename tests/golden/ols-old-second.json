@@ -204,6 +204,44 @@
       "eepromKey": " Seed: 3723, Bin Key 7106 * Calculated: 7016 [Fail]"
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "ols-old-second.ols (P01-P59 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12560546, Ver:   US, Nr: 1  [0000 - 04FF, 0500 - 3FFF, 20000 - 7FFFD], Size: 63FFE",
+      " EngineCal   PN:  12548140, Ver:   KC, Nr: 2  [8000 - 836F], Size: 370",
+      " EngineDiag  PN:  12639606, Ver:   EN, Nr: 3  [8370 - 86AF], Size: 340",
+      " TransCal    PN:  12536767, Ver:   WE, Nr: 4  [86B0 - 88BF], Size: 210",
+      " TransDiag   PN:  12535534, Ver:   EM, Nr: 5  [88C0 - 8C9F], Size: 3E0",
+      " Fuel        PN:  12642432, Ver:   ZY, Nr: 6  [8CA0 - 901F], Size: 380",
+      " System      PN:  12578567, Ver:   RB, Nr: 7  [9020 - 925F], Size: 240",
+      " Speedometer PN:  12532666, Ver:   VY, Nr: 8  [9260 - 94FF], Size: 2A0",
+      " Eeprom_data PN:   9386841, Ver: UTZP         [4000 - 7FFF], Size: 4000",
+      " Hardware           9386841",
+      " Serial             W2WF17HMAZ4Y",
+      " Id                 9387867",
+      " Id2                9387314",
+      " Broadcast          UTZP",
+      " VIN                SYNTHETIC29366270",
+      "",
+      "Checksums:",
+      " OS          Checksum 1: 2BC7 [OK] Checksum2: 1033 [n/a]",
+      " EngineCal   Checksum 1: 0018, Calculated: AA18 [Fail] Checksum2: 41AC [n/a]",
+      " EngineDiag  Checksum 1: 0485 [OK] Checksum2: A814 [n/a]",
+      " TransCal    Checksum 1: 95FF [OK] Checksum2: 5A69 [n/a]",
+      " TransDiag   Checksum 1: CB11 [OK] Checksum2: 6176 [n/a]",
+      " Fuel        Checksum 1: 636B [OK] Checksum2: 4108 [n/a]",
+      " System      Checksum 1: E2DE [OK] Checksum2: 34D6 [n/a]",
+      " Speedometer Checksum 1: F7EE, Calculated: F7DA [Fail] Checksum2: F6E8 [n/a]",
+      " Eeprom_data Seed: 3723, Bin Key 7106 * Calculated: 7016 [Fail] "
+    ],
+    "chkRange": "313ac3be8fc503b1d310da24629834988ae04b65c419cb65a4a2f0c498ceeedf",
+    "chkSize": "2991fda0e676d40aa82e6926df3f0be4422e599cd65f12bc110434f0c5ea724b",
+    "chkCS1": "4619d8efe75c1b04401642c09f2c25ab0e106d609c61bf22fb1dc230f0ee8206",
+    "chkCS2": "77439ff4de29d89e98d442ae815e22d077b7bd083dde57dc20b6eadafa8e5e26"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "64928ab3f77c7ad6cdc6c92c337a807880750a34d9a25f9b6a08ba852b9f2e5f"
@@ -212,6 +250,71 @@
     "'KFTEST' 'Torque limit' 'Torque' 'Nm' MAP 4x3 at 9000-9018 type 2/2 BE signed 0.5 -10 1 -1000 1000 1 x: 'Speed' 'rpm' 4 at 8FF8 type 3/2 LE 8 0 2 source 1 values:  y: 'Load' '%' 3 type 0/2 LE 0.25 1 2 source 4 values: 10, 20, 40.5 texts:  folders: ",
     "'' 'Gearbox type' 'Type' 'Type' VALUE 1x1 at 9100-9101 type 1/1 LE 1 0 1 0 255 0 x: '' '' 1 type 0/2 LE 1 0 2 source 0 values:  y: '' '' 1 type 0/2 LE 1 0 2 source 0 values:  texts: 0=Manual, 1=Automatic folders: GEARS"
   ],
+  "saves": {
+    "bin": {
+      "file": [
+        "4a525483946d41bb1e83c2dfefe2751fa6af4efca8af8d618240288aa2bb1892"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Saved image Version 1 only. Other versions of ols-old-second.ols are not included in saved.bin"
+      ]
+    },
+    "cal": {
+      "file": [
+        "b5b1779ceaa3a96c62c696004f549c2e718670ff925056cb61cd3ced49a42462"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12560546 12548140 12639606 12536767 12535534 12642432 12578567 12532666, image: P01/P59/P08 order, VIN block 4000-7FFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json baadbd73b364770aa620db07c1775a11254c39276f464e37ce8d0f3fa91d1cb2",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin 4a525483946d41bb1e83c2dfefe2751fa6af4efca8af8d618240288aa2bb1892"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "3b99616b69fece51b557f394dfafaf138f679a8214e04675813146538eef2ef8"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    }
+  },
   "log": [
     ".ols: opened Version 1 (image 2 of 2, 0x80000 bytes)",
     "Creating Platform config: P01-P59-platform.xml [OK]",

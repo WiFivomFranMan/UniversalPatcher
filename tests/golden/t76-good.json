@@ -137,9 +137,104 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "t76-good.bin (t76 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12552231, Ver:   YL, Nr: 99 [10000 - 1FFFF, 0000 - 08BF], Size: 108C0",
+      " OS          PN:  12629515, Ver:   KK, Nr: 1  [20000 - 755FF], Size: 55600",
+      " Trans       PN:  12629073, Ver:   RM, Nr: 3  [08C0 - 0B6F], Size: 2B0",
+      " Diag        PN:  12595158, Ver:   EN, Nr: 4  [0B70 - 11EF], Size: 680",
+      " System      PN:  12536300, Ver:   EE, Nr: 5  [11F0 - 17AF], Size: 5C0",
+      " EEPROM_DATA PN:       596                    [E000 - FFFF], Size: 2000",
+      " PCM: 12614819",
+      " VIN: SYNTHETIC10999515",
+      " trace code: HVPRNULKTF3BDMFX",
+      " BCC: LZSJ",
+      " Tool: 4NG2U4TUTC",
+      " Programdate: 00BF65D6",
+      " PCM1: FU78TXBHP649UCPUGF37",
+      " PCM2: CZ58KW4FKYS0J72GCNYTJ2A83CV",
+      "Checksums:",
+      " BootBlock   Checksum 1: CB29 [OK] Checksum 2: 5508 [OK] [n/a]",
+      " OS          Checksum 1: 6A38 [OK] Checksum 2: 79DB [OK] [n/a]",
+      " Trans       Checksum 1: 9260 [OK] Checksum 2: E56F [OK] [n/a]",
+      " Diag        Checksum 1: 31A6 [OK] Checksum 2: F090 [OK] [n/a]",
+      " System      Checksum 1: F245 [OK] Checksum 2: 7130 [OK] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "092b36b94f542a5d1e0d690d3b109808348a56e911723bc5248f56c2dbdb4c11",
+    "chkSize": "741746f53c625e3ed5258ad622886cb762ef7471b26fd584fff769ce14a5d9cf",
+    "chkCS1": "87b24cc8cfce2e00e749417a7cd07c29914aa99e13b9a8ebe3c957becf414c95",
+    "chkCS2": "7fb7908d946591df5245edc680030cd7869e5c7add76fa8df42dae91fc569d07"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "e125371b141728e81c7bf78b7a407acca97ae29cf74c427d2168410c45a23f3c"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e125371b141728e81c7bf78b7a407acca97ae29cf74c427d2168410c45a23f3c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "239fe8dc25e7aeaac62e4fe888777044d886fd52216843ff43c0ed73265e9cc9"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12629515 12629073 12595158 12536300, image: complete flash",
+        "Warning: .cal image layout for config 't76' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 322b6e84d2b9fc189826073f754bdceb29ab57774555ce91b83ac523db480f22",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin e125371b141728e81c7bf78b7a407acca97ae29cf74c427d2168410c45a23f3c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "e125371b141728e81c7bf78b7a407acca97ae29cf74c427d2168410c45a23f3c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: t76-platform.xml [OK]",

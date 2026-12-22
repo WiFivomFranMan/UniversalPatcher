@@ -225,9 +225,108 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e83b-badsum.bin (E83b (v 4))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12570954, Ver:   RB, Nr: 99 [4000 - FFFF], Size: C000",
+      " OS          PN:  12628840, Ver:   UG, Nr: 1  [10000 - 1BFFF, 0000 - 0EAF, 0EB0 - 1ECF], Size: DED0",
+      " System      PN:  12584288, Ver:   DM, Nr: 3  [1ED0 - 26FF], Size: 830",
+      " Fuel        PN:  12509332, Ver:   HG, Nr: 4  [2700 - 2EDF], Size: 7E0",
+      " Speedo      PN:  12539469, Ver:   CB, Nr: 5  [2EE0 - 39CF], Size: AF0",
+      " EngineDiag  PN:  12617762, Ver:   UC, Nr: 6  [20000 - 2068F], Size: 690",
+      " Engine      PN:  12611859, Ver:   BE, Nr: 9  [20690 - 2135F], Size: CD0",
+      " EEPROM_DATA PN:  12513374, Ver: NPEHUKBNTP         [1E000 - 1FFFF], Size: 2000",
+      " Eeprom: XP1",
+      " PCM: 12513374",
+      " PCM2: 12626699",
+      " VIN: SYNTHETIC52486941",
+      " trace code: YXBS32DPCXSWDTJN",
+      " ProgramDate: 00BF51DB",
+      "Checksums:",
+      " BootBlock   Checksum 1: 0E50 [OK] Checksum 2: F31F [OK] [modded/R]",
+      " OS          Checksum 1: AA1F, Calculated: E25D [Fail] Checksum 2:E2BB, Calculated: ACBB [Fail] [n/a]",
+      " System      Checksum 1: 8D94 [OK] Checksum 2: F362 [OK] [n/a]",
+      " Fuel        Checksum 1: C45B [OK] Checksum 2: 69AF [OK] [n/a]",
+      " Speedo      Checksum 1: 4DC8 [OK] Checksum 2: 746F [OK] [n/a]",
+      " EngineDiag  Checksum 1: 7FDA [OK] Checksum 2: 15D6 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FF785F9F [OK] Checksum 2: FF33A794 [OK] ",
+      " ENG extra2  Checksum 1: FED9E369 [OK] ",
+      " Engine      Checksum 1: 61F4, Calculated: 61C0 [Fail] Checksum 2:F6C9, Calculated: F695 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "8823be157557992e46cc7f0c7268a8866dfbf5df2a1012fd023258216d92b54d",
+    "chkSize": "bbb685c2cff3cd12c28015a29961707f3607f2883290ec43b2122624a945c6cf",
+    "chkCS1": "343aaf6ab27392edefcb72dcd2864f3c724854444fd60e90e015663d1eee7959",
+    "chkCS2": "32338057f86fbe55385fc9960c1a8e78d6f427cc79e712cac197e94a51e17212"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "16c398b0667b968847089f5af0dee8f1474cc012497c59f75ad8fdeed412ff96"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "53636b69a8cfda9ed1a29fbb42baf9fa3d055f7f87b1437e7f1d7eb6ca562013"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "23144c2a0d2980f68b21c597508d56cde411c923824ffc25d7e3df7cf9e5b593"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12628840 12584288 12509332 12539469 12617762 12611859, image: complete flash",
+        "Warning: .cal image layout for config 'E83b' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 85e7b7bd5b4b61327f296bf3db75f121ae4ce6e2e1cc6b1c34ea122c26ee3f71",
+        "readme.txt f23d84c244bf18bd199d623536191fccb849984eb37182630ef032a3a70b2678",
+        "1/main.bin 53636b69a8cfda9ed1a29fbb42baf9fa3d055f7f87b1437e7f1d7eb6ca562013"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "16c398b0667b968847089f5af0dee8f1474cc012497c59f75ad8fdeed412ff96"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e83b-platform.xml [OK]",

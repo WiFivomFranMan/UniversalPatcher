@@ -49,9 +49,93 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "v6-1mb-badsum.bin (V6-1MB (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:   9393370                    [0000 - FFFFD], Size: FFFFE",
+      " EEPROM_DATA PN:  12588712, Ver: RPRS         [6000 - 7FFF], Size: 2000",
+      " PCM: 12588712",
+      " PCM2: 12588990",
+      " Serial: B6BNK2FYX2",
+      " BCC: RPRS",
+      " Vin: SYNTHETIC35002598",
+      "Checksums:",
+      " OS          Checksum 1: CF1817CC, Calculated: CF17D1F8 [Fail] Checksum2: 0000EA8A [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "3b5804774397d90bc933ada0b55eada7108e17bf5f612f249cf19ac5d90228b8",
+    "chkSize": "852df59956c3a7bfa9440604902a0a0355480a8f110fcbb91608b715d06ae272",
+    "chkCS1": "e349f3dc694283b2803daf01ebfb7c654fb3414fe167fd2e7cad92b21cc7e977",
+    "chkCS2": "72257e63bae3b06030d019fd6334abef9a7835cd590138e41a432b7ef0cd0445"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "5bdf777a46e509123ab82f35dd9998d747b45cdc94fd8e770f46af56e33f0da2"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "0ba5e9b3d18db13edadbd532d2ff972c5ee5f90f390e9a21ad2516351ae9710d"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "e93304a1d4d94e7d30fe2894c7d5d27a88b9aa053c22ed51e072f681cf03f17e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 9393370, image: complete flash",
+        "Warning: .cal image layout for config 'V6-1MB' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json d9dacd1278a94ca58bdee65de6cce1a410882d4bf602a61dd9a09a57e248c011",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 0ba5e9b3d18db13edadbd532d2ff972c5ee5f90f390e9a21ad2516351ae9710d"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "5bdf777a46e509123ab82f35dd9998d747b45cdc94fd8e770f46af56e33f0da2"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: V6-1MB-platform.xml [OK]",

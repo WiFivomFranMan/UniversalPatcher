@@ -225,9 +225,111 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e40-wsl-badsum.bin (e40-wsl (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12609607, Ver:   PF, Nr: 99 [0000 - 3FFF, 8000 - 869F], Size: 46A0",
+      " OS          PN:  12506091, Ver:   ZD, Nr: 1  [10000 - 455FF, 86A0 - 8D8F], Size: 35CF0",
+      " System      PN:  12542500, Ver:   WL, Nr: 3  [8D90 - 927F], Size: 4F0",
+      " Fuel        PN:  12562632, Ver:   TG, Nr: 4  [9280 - 97DF], Size: 560",
+      " Speedo      PN:  12505833, Ver:   VY, Nr: 5  [97E0 - 9B1F], Size: 340",
+      " EngineDiag  PN:  12575943, Ver:   XT, Nr: 6  [9B20 - 9E8F], Size: 370",
+      " Engine      PN:  12601243, Ver:   NR, Nr: 7  [9E90 - A0DF], Size: 250",
+      " SlaveOS     PN:  12517228, Ver:   EY, Nr: 8  [100000 - 1355FF, A0E0 - A40F], Size: 35930",
+      " SlaveData   PN:  12571241, Ver:   BS, Nr: 9  [A410 - A6FF], Size: 2F0",
+      " EEPROM_DATA PN:  12564230, Ver: FNCK         [6000 - 7FFF], Size: 2000",
+      " Eeprom: TU8",
+      " PCM: 12564230",
+      " PCMid2: 12545328",
+      " VIN: SYNTHETIC91374423",
+      " trace code: 0S0HBD7U2DFT1PVN",
+      " BCC: FNCK",
+      " Programdate: 00BF6599",
+      "Checksums:",
+      " BootBlock   Checksum 1: 9BCA [OK] Checksum 2: 4790 [OK] [modded/R]",
+      " OS          Checksum 1: 1815, Calculated: 6247 [Fail] Checksum 2:16F4, Calculated: C0F4 [Fail] [n/a]",
+      " System      Checksum 1: C63E [OK] Checksum 2: 7CB8 [OK] [n/a]",
+      " Fuel        Checksum 1: C5F8 [OK] Checksum 2: 79F3 [OK] [n/a]",
+      " Speedo      Checksum 1: 3969 [OK] Checksum 2: 270D [OK] [n/a]",
+      " EngineDiag  Checksum 1: 6206 [OK] Checksum 2: 7456 [OK] [n/a]",
+      " Engine      Checksum 1: 86E3 [OK] Checksum 2: 73A0 [OK] [n/a]",
+      " SlaveOS     Checksum 1: 9986 [OK] Checksum 2: 4934 [OK] [n/a]",
+      " SlaveData   Checksum 1: 53B8, Calculated: 538C [Fail] Checksum 2:48BE, Calculated: 4892 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "60cf82e94c229ac27735d478eaad477ee80a3d2b4d38cd6deee09b30b3325f07",
+    "chkSize": "5af485868456ca7f0a587011d689fca857bbfcc1a51c3d61059a2e33d9b828d2",
+    "chkCS1": "e72533d28087a4a5e2ee8cfdb3734e010c77a55a647a656bacc9cea28de53aa5",
+    "chkCS2": "2064d83d190f9fc48421c51f76cbd6fd416a636573e3aa50ee39e83f3643eff5"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "956ed876c8144ecba3f2489eb60a22a358759cd2ceb525e0dee54369bcca7fa0"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "be6d82110a1c555f8618879fc4ea81e3231f3b53976a0e8516fd4363adbe7bb4"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "725bc7552ce7801c815c1a73bcaacde99d92fa2933cd628986b578fca3b8626f"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12506091 12542500 12562632 12505833 12575943 12601243 12517228 12571241, image: complete flash",
+        "Warning: .cal image layout for config 'e40-wsl' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 2ab3b43b3fdf8af6b66efdf30d87da6b89f581cb7b1bc54086a7b92319ec277b",
+        "readme.txt 6ed52580796439e520ce9ae119ded1186a4abc8c484aa23754cbc2b9e25dc6f4",
+        "1/main.bin be6d82110a1c555f8618879fc4ea81e3231f3b53976a0e8516fd4363adbe7bb4"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "956ed876c8144ecba3f2489eb60a22a358759cd2ceb525e0dee54369bcca7fa0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e40-wsl-platform.xml [OK]",

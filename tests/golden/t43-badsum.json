@@ -137,9 +137,104 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "t43-badsum.bin (t43 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12523886, Ver:   RP, Nr: 99 [20000 - 2FFFF], Size: 10000",
+      " OS          PN:  12565653, Ver:   KW, Nr: 1  [30000 - 855FF, 0000 - 037F], Size: 55980",
+      " Trans       PN:  12547796, Ver:   JA, Nr: 3  [0380 - 06AF], Size: 330",
+      " Diag        PN:  12516197, Ver:   CU, Nr: 4  [06B0 - 0F0F], Size: 860",
+      " System      PN:  12567305, Ver:   RG, Nr: 5  [0F10 - 133F], Size: 430",
+      " EEPROM_DATA PN:       481                    [8000 - 9FFF], Size: 2000",
+      " PCM: 12555921",
+      " VIN: SYNTHETIC51875762",
+      " trace code: TRUHKR9PZ9VYHRWB",
+      " BCC: 7LXN",
+      " Tool: 925YVDYV0A",
+      " Programdate: 00BFFD14",
+      " PCM1: BZ0E3A88ML8CKLA66S2U",
+      " PCM2: PRTHFPAZJ9S23N485FHT2Z4699Z",
+      "Checksums:",
+      " BootBlock   Checksum 1: 4B5C [OK] Checksum 2: 9860 [OK] [n/a]",
+      " OS          Checksum 1: F502, Calculated: CF8C [Fail] Checksum 2:B0D3, Calculated: 86D3 [Fail] [n/a]",
+      " Trans       Checksum 1: FF29 [OK] Checksum 2: 8D6C [OK] [n/a]",
+      " Diag        Checksum 1: D439 [OK] Checksum 2: EBF1 [OK] [n/a]",
+      " System      Checksum 1: 4A37, Calculated: 4A03 [Fail] Checksum 2:27AD, Calculated: 2779 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "dd17f54f68790f89dafda2470d07aa8126d048fe2e4afdddf6871c1500013dc2",
+    "chkSize": "6b16caecdc0338a0ee8efeea4f1cff8600ba7df01bd045795a654eb6343de30e",
+    "chkCS1": "e1870666701f91caacdfd8085bb962ae7e5c864dda554c560aeee408272e4ea5",
+    "chkCS2": "f24ffde61c72935d27954987e6f9a56b498cb7173fb0c43d635f28720b903477"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "c0897a3a5d9e5fab859f71bba605bf032910cf3cbe4454fddbdc487c9b6ef4a8"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "916699f2684a029e639fb063a221a1def502e9088af20ef1df534f6a0139ae7e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "4cfc9386c5a0ee39325f7abc6fc2221ef282e8ce90e1de0dd5a69def13e86987"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN RTHFPAZJ9S23N485F, PCM (unknown), P/N 12565653 12547796 12516197 12567305, image: complete flash",
+        "Warning: .cal image layout for config 't43' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 15cf1b597302403a98057ac55af6b9ca3481290e38da0b42f54b239adb3dc367",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 916699f2684a029e639fb063a221a1def502e9088af20ef1df534f6a0139ae7e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "c0897a3a5d9e5fab859f71bba605bf032910cf3cbe4454fddbdc487c9b6ef4a8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: t43-platform.xml [OK]",

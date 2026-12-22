@@ -71,9 +71,90 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "t93-good.bin (t93 (v 1))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12590691, Ver:   KW, Nr: 99 [18100 - 1181FF], Size: 100100",
+      " OS          PN:  12586634, Ver:   HF, Nr: 1  [240000 - 3400FF], Size: 100100",
+      " TransCal    PN:  12500837, Ver:   CE, Nr: 3  [0000 - 04FF], Size: 500",
+      "Checksums:",
+      " BootBlock   Checksum 1: 8879 [OK] Checksum 2: 7F68 [OK] [n/a]",
+      " OS          Checksum 1: 4641 [OK] Checksum 2: 4E1D [OK] [n/a]",
+      " TransCal    Checksum 1: E480 [OK] Checksum 2: 9412 [OK] [n/a]"
+    ],
+    "chkRange": "1e9c1ad5a7dc765ac54288bf40f19c20f912c49fb282c22dca6b162006467218",
+    "chkSize": "35cfc52d544c65063cdd1abee5bef46283435c088f1ad25dfdee198262a3fe69",
+    "chkCS1": "b8c66806c0c5b4c2200009b4340e3ea8aed1c6c375f775fc05302ab5b9e91136",
+    "chkCS2": "9c7f2b3e3bc3d2541e0aee09c0cfd9e4729f137d5c6d81b44ef88a7069985ae9"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "d19217d54aa42684f68edd1de61539640ff36666a207e320c1aacf14ae2c035c"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "d19217d54aa42684f68edd1de61539640ff36666a207e320c1aacf14ae2c035c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "9c19948e1003c0a620cecfbe434d4cbc63450ded877870ddb223d1124747e97a"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12586634 12500837, image: complete flash",
+        "Warning: .cal image layout for config 't93' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 796f7351dca9bce1f766cf6e248169aa655fb3501f4e2379e1f25e7bdd1fca9a",
+        "readme.txt 6892eeb58eaf5da1e524209a52c22da4c51342d52467a1e5c46235086e5dab24",
+        "1/main.bin d19217d54aa42684f68edd1de61539640ff36666a207e320c1aacf14ae2c035c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "d19217d54aa42684f68edd1de61539640ff36666a207e320c1aacf14ae2c035c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: t93-platform.xml [OK]",

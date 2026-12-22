@@ -115,9 +115,94 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e69-badsum.bin (e69 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 3037151233                    [0000 - 0000], Size: 1",
+      " OS-1        PN:  66324917           , Nr: 1  [20000 - 1BFFFF, 1F0000 - 1FFFFF], Size: 1B0000",
+      " EngineOper  PN:  08702730           , Nr: 3  [1C2000 - 1ECF27], Size: 2AF28",
+      " System      PN:  06778666           , Nr: 4  [1ECF28 - 1EEF17], Size: 1FF0",
+      " Speedo      PN:  47448686           , Nr: 5  [1EEF18 - 1EFFFF], Size: 10E8",
+      "Checksums:",
+      " OS          ",
+      " OS-1        Checksum 1: 34BB [OK] Checksum2: 2584C3F4 [n/a]",
+      " EngineOper  Checksum 1: 545A, Calculated: 7E5A [Fail] Checksum2: 632BF757 [n/a]",
+      " System      Checksum 1: 8BA6 [OK] Checksum2: 40C4E16D [n/a]",
+      " Speedo      Checksum 1: 6AC5, Calculated: 6AF1 [Fail] Checksum2: CB88F6DA [n/a]"
+    ],
+    "chkRange": "1cb98bbab27c5638ff00b34b99f7e03357c7caa3ad74964ce9a50cc81d2412a7",
+    "chkSize": "c7021c9115d6026d563d8e7e5e26e522162b21758cd3979521b2f3df02b6de4b",
+    "chkCS1": "28799fc3bebaa11123ef0598e78587bc88f830381244674cc18182a3bba2b379",
+    "chkCS2": "a7817bc19063d81afa74abd6630a62db1daae1b7e29d5352e52a616b7a2ab318"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "39c9808f9bea9639f7143568c1c5e65e0650536740a26b456444021d686a6705"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "5656380f1cbf72808a2ba22ca5dc9de896613df956f8f6579126ea82203508d3"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "933e4835a517c537dc7720122497493518d32f47c985328503aba49eb1b93ffb"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 3037151233 66324917 8702730 6778666 47448686, image: complete flash",
+        "Warning: .cal image layout for config 'e69' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 4642238b616bffb50451c3c179a51ebfc4e4adec2b27a588d6967f3a80d7815b",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 5656380f1cbf72808a2ba22ca5dc9de896613df956f8f6579126ea82203508d3"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "39c9808f9bea9639f7143568c1c5e65e0650536740a26b456444021d686a6705"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e69-platform.xml [OK]",

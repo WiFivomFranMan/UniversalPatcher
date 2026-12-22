@@ -27,9 +27,86 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "ngc3-badsum.bin (ngc3 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 2077483169, Ver: ACNU         [10000 - FFFFF], Size: F0000",
+      "Checksums:",
+      " OS          Checksum 1: F4F4, Calculated:  [Fail] Checksum 2: 0000C663 [OK] [n/a]"
+    ],
+    "chkRange": "061cb061b096e83353878cc97039186bdb55e0145983da285bdd7a1658e6f774",
+    "chkSize": "a674b7029ba50e231b53b1cf0085f3c76c7023a9564394abfc779d8578686f2e",
+    "chkCS1": "3b37f59cc213893c43b5499ee4cdfbb3a47b2e0485bfa003ec58c6c102f95465",
+    "chkCS2": "de4d8d5f88e7e05d73d584e35599212032b78d5cb3c3d9fb0605431a5b026eb0"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "762e1a209d7b59df654702349571a31f49c3320955b18456f651d56471ca96d0"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "3c2749e4b0b0448276b0b6d80c6ab949df45fc3f4c1a6b0bc75772445ac9f80a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "f667ab804a5419ae6e78b67db761c6f904aacd8f05ce6797f52e5aad052c3885"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 2077483169, image: complete flash",
+        "Warning: .cal image layout for config 'ngc3' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 5149387938908f6665e5c5be7cf5ada88ca42feaca23db4577db8167a7ed8d97",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 3c2749e4b0b0448276b0b6d80c6ab949df45fc3f4c1a6b0bc75772445ac9f80a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "762e1a209d7b59df654702349571a31f49c3320955b18456f651d56471ca96d0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: ngc3-platform.xml [OK]",

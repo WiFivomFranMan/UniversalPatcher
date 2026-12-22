@@ -225,9 +225,101 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e90-e99-badsum.bin (e90-e99 (v 1))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12509273, Ver:   AU, Nr: 99 [30000 - 13FFFF], Size: 110000",
+      " OS          PN:  12591780, Ver:   MJ, Nr: 1  [140000 - 2955FF, 0000 - 09BF], Size: 155FC0",
+      " System      PN:  12550802, Ver:   HK, Nr: 4  [09C0 - 13AF], Size: 9F0",
+      " Fuel        PN:  12623631, Ver:   MU, Nr: 5  [13B0 - 330F], Size: 1F60",
+      " Speedo      PN:  12647555, Ver:   XN, Nr: 6  [3310 - 369F], Size: 390",
+      " EngineDiag  PN:  12619629, Ver:   TK, Nr: 7  [36A0 - 4DCF], Size: 1730",
+      " Engine      PN:  12598423, Ver:   SC, Nr: 10 [4DD0 - 602F], Size: 1260",
+      "Checksums:",
+      " BootBlock   Checksum 1: 517A [OK] Checksum 2: 9F0F [OK] [n/a]",
+      " OS          Checksum 1: DD86, Calculated: 0994 [Fail] Checksum 2:8706, Calculated: D106 [Fail] [modded/R]",
+      " SYSSPD ext  Checksum 1: FEEE905A [OK] Checksum 2: FE6853C7 [OK] ",
+      " System      Checksum 1: 66B0 [OK] Checksum 2: 260C [OK] [n/a]",
+      " Fuel        Checksum 1: C1D8 [OK] Checksum 2: 09A9 [OK] [n/a]",
+      " Speedo      Checksum 1: 9F02 [OK] Checksum 2: 6C1A [OK] [n/a]",
+      " EngineDiag  Checksum 1: F89F [OK] Checksum 2: AE8B [OK] [modded/R]",
+      " ENG extra1  Checksum 1: FF4DE4BD [OK] Checksum 2: FEC043CB [OK] ",
+      " ENG extra2  Checksum 1: FDA71A65 [OK] ",
+      " Engine      Checksum 1: BEA1, Calculated: BE95 [Fail] Checksum 2:B3BA, Calculated: B3AE [Fail] [modded/R]"
+    ],
+    "chkRange": "e5933048743d06bb8624006abdd6c59f454f5cef30e960b44859c353e1260a6b",
+    "chkSize": "bb3517687ab24db654ca9880027d5815e2a0fb927579ada2bf67fb2fc2e2a4e0",
+    "chkCS1": "78c15a173733cc0df7c790e1e40893eaa7db94635f8912a09a5c2bf4dead568b",
+    "chkCS2": "4ccdc84d6a9e655b48d55dc1cf3dd694583ee862f38455a998aa503000b38bcf"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "f4b0a7e131a634f579ff175c5288d4267089325bdc3618ce0cb4df9e26a81a6b"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "d54cccc6827ff09dae0353fa73f1e87332db00e55562208c2b783b5e77f2df2e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "9c93deea022281d534d9f6c69de260bd51bd0bcdf25baab73da37afb7b472352"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12591780 12550802 12623631 12647555 12619629 12598423, image: complete flash",
+        "Warning: .cal image layout for config 'e90-e99' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 9f6a92a55df8d63c08b464762a54a1f897f01bc2af94131dc3a4afa497d749e4",
+        "readme.txt 3acb03a58cc1243213e9c834474095bcaeb5ddaf73da19c8520302edcd7023c3",
+        "1/main.bin d54cccc6827ff09dae0353fa73f1e87332db00e55562208c2b783b5e77f2df2e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "f4b0a7e131a634f579ff175c5288d4267089325bdc3618ce0cb4df9e26a81a6b"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e90-e99-platform.xmlUsing compatible file: TableSeek-e92.xml",

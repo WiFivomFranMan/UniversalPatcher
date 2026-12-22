@@ -203,9 +203,101 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e55-wsl-badsum.bin (e55-wsl (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 039527816                    [0000 - 0000], Size: 1",
+      " OS-1        PN:  81728201           , Nr: 1  [40000 - 1BFFFF], Size: 180000",
+      " System      PN:  87572173           , Nr: 5  [1DCF28 - 1DEF17], Size: 1FF0",
+      " EngineOper  PN:  84585969           , Nr: 6  [1C2000 - 1FFFFF], Size: 3E000",
+      " Seg-3       PN:  80507201           , Nr: 8  [204000 - 27FFFF], Size: 7C000",
+      " ECM extra info                    [0000 - 0000], Size: 1",
+      " info1: 9A421 8/00. 7EAFME9.6203952781623BAF99D561.8A7DE.CD4F0DA323339D 0D.1B88",
+      " info2: ?;?R?h??????8???ME(D)9.1/9.5 ?9??[?k^?[???1672701115?u?0?????T?*6.f?QJ?",
+      "Checksums:",
+      " OS          ",
+      " Boot block 1 Checksum 1: 7F54E3A680AB1C59, Calculated: 7F553DA680AAC259 [Fail] Checksum 2:7F57E36C80A81C93, Calculated: 7F583D6C80A7C293 [Fail] ",
+      " Boot block 2 Checksum 1: 7F51E3C080AE1C3F, Calculated: 7F523DC080ADC23F [Fail] Checksum 2:7F51E3C080AE1C3F, Calculated: 7F523DC080ADC23F [Fail] ",
+      " OS-1        Checksum 1: 89AF [OK] Checksum2: AD16D8F0 [n/a]",
+      " System      Checksum 1: D745 [OK] Checksum2: 2D19ADF5 ",
+      " EngineOper  Checksum 1: A52F [OK] Checksum2: 46764926 [n/a]",
+      " Seg3_OS     Checksum 1: 0FD1F72FF02E08D0 [OK] ",
+      " Seg-3       Checksum 1: AA38, Calculated: AA0C [Fail] Checksum2: EF0059F7 [n/a]",
+      " ECM extra info "
+    ],
+    "chkRange": "dea9087d4ee76a87a84110ceb84ac1c079f9d6603e01b558ef76aea315cf686d",
+    "chkSize": "eb844e3ff82c943d3b42f152420048e0a21bfe02c3af726dc4baad82e949cef2",
+    "chkCS1": "bacddc3c46ddd4a8cef13ac90fe82f86f16ff6f4cf69267ba1a5e820c6e0c746",
+    "chkCS2": "208801be9323e31e4c84f3367ce2bdf27845c0519a5ea690334dc366b189c22a"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "b495210665aab425944b9a47630bdc6838703d04050314678a97318940dec0a3"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "89271909061caae8fa898b6763e97089f36ec338b43ede4a548ba2e76defcf11"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "b135d9dd8a467bccb1746ebe5cff46005b024dc7d49152055cff973e452c70f2"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 39527816 81728201 87572173 84585969 80507201, image: complete flash",
+        "Warning: .cal image layout for config 'e55-wsl' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 771892033d420cab1f54d940567d632641cb8dabdff9632963e3cb407d06c627",
+        "readme.txt 9939b30aa8e3b4f38f6d94dceec61fa22716efc05a443afaaa9e996ae9c8434e",
+        "1/main.bin 89271909061caae8fa898b6763e97089f36ec338b43ede4a548ba2e76defcf11"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "b495210665aab425944b9a47630bdc6838703d04050314678a97318940dec0a3"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e55-wsl-platform.xml [OK]",

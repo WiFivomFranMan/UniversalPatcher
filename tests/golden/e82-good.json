@@ -247,9 +247,110 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e82-good.bin (e82 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12538193, Ver:   UX, Nr: 99 [20000 - FFFFF], Size: E0000",
+      " OS          PN:  12545533, Ver:   NY, Nr: 1  [100000 - 2000FF, 200100 - 20057F], Size: 100580",
+      " System      PN:  12609970, Ver:   CL, Nr: 4  [200580 - 200D8F], Size: 810",
+      " Fuel        PN:  12553713, Ver:   XH, Nr: 5  [200D90 - 201C6F], Size: EE0",
+      " Speedo      PN:  12634519, Ver:   ZM, Nr: 6  [201C70 - 20211F], Size: 4B0",
+      " EngineDiag  PN:  12608031, Ver:   SW, Nr: 7  [202120 - 20290F], Size: 7F0",
+      " Engine      PN:  12591921, Ver:   BF, Nr: 10 [202910 - 202CEF], Size: 3E0",
+      " EEPROM_DATA PN:  12643831, Ver:   XN         [0000 - FFFF], Size: 10000",
+      " Eeprom: 1H2",
+      " PCM: Y7LY",
+      " PCM2: 12548721",
+      " Tool: 5ALLF157S7",
+      " VIN: SYNTHETIC32655388",
+      " trace code: PUCZFXR30CEBJS8H",
+      " ProgramDate: 00C0CFB3",
+      "Checksums:",
+      " BootBlock   Checksum 1: 15C4 [OK] Checksum 2: 33CC [OK] [n/a]",
+      " OS          Checksum 1: A3AC [OK] Checksum 2: 0D61 [OK] [n/a]",
+      " SYSSPD ext  Checksum 1: FE20A879 [OK] Checksum 2: FF707A8B [OK] ",
+      " System      Checksum 1: 3549 [OK] Checksum 2: 3880 [OK] [modded/R]",
+      " Fuel        Checksum 1: 498E [OK] Checksum 2: C8B3 [OK] [n/a]",
+      " Speedo      Checksum 1: 018D [OK] Checksum 2: 3DA4 [OK] [n/a]",
+      " EngineDiag  Checksum 1: 2062 [OK] Checksum 2: CCDF [OK] [n/a]",
+      " ENG extra1  Checksum 1: FF7B05A2 [OK] Checksum 2: FF09A173 [OK] ",
+      " ENG extra2  Checksum 1: FE070864 [OK] ",
+      " Engine      Checksum 1: D75E [OK] Checksum 2: 4D8C [OK] [modded/R]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "633cce2886490cd4e6bec69a7c013efbd9d4a695cec4f936844372d63c5fc939",
+    "chkSize": "f37f83781a0ff7d54878e94441749ac446b8b093cf22ce089f5d1f5b124c192e",
+    "chkCS1": "977aa386db4cba0b93f2396aee87aba10f1c7e818fd7b868eb3e67159f74420b",
+    "chkCS2": "1caa1d3bd1e58708146d5f0330e8ef6783f06afed1a835504bf0268d7bb5394d"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "e7b07a7099cdfe872e8bb9921f0951453478d22632418cc61f643446e1122a21"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e7b07a7099cdfe872e8bb9921f0951453478d22632418cc61f643446e1122a21"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "ba583721ca27b44e06cc108e5bc6325509f6f0b058140d99335df13daade1f9a"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12545533 12609970 12553713 12634519 12608031 12591921, image: complete flash",
+        "Warning: .cal image layout for config 'e82' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 4835f9d475b3ce2050b35b21a749ca7bc8152027fdc4b3f9e694222d5f5dabe1",
+        "readme.txt 6892eeb58eaf5da1e524209a52c22da4c51342d52467a1e5c46235086e5dab24",
+        "1/main.bin e7b07a7099cdfe872e8bb9921f0951453478d22632418cc61f643446e1122a21"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "e7b07a7099cdfe872e8bb9921f0951453478d22632418cc61f643446e1122a21"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e82-platform.xmlUsing compatible file: TableSeek-e92.xml",

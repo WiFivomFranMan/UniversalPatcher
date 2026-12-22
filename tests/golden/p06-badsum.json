@@ -71,9 +71,95 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p06-badsum.bin (p06 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12572706, Ver:   TZ, Nr: 1  [0000 - 3FFF, 8000 - 839F, 83A0 - 86EF, 86F0 - 896F, 8970 - 8D5F, 8D60 - 905F, 9060 - 939F], Size: 53A0",
+      " Calibration PN:  12639718, Ver:   JD, Nr: 2  [93A0 - 974F], Size: 3B0",
+      " Eeprom                         [4000 - 5FFF], Size: 2000",
+      " Vin: SYNTHETIC54457335",
+      " Bcc: ZRY6",
+      " Serial: 45G1TEDM7T5MA8113UWPB1HMR8BJSN3Z8096D9XUXB2KFLKP3K28AY4R",
+      " Hardware: 12526918",
+      " Seed: 4E18",
+      " Key: DFDB",
+      "Checksums:",
+      " OS          Checksum 1: 2EA0 [OK] Checksum 2: A11D [OK] [n/a]",
+      " Calibration Checksum 1: 2AFF, Calculated: 2D8D [Fail] Checksum 2:20B3, Calculated: 667F [Fail] [n/a]",
+      " Eeprom      "
+    ],
+    "chkRange": "254ac7528de812d7c8c43dd3a2cc2646644f3c9c4f7af9bc43ae01ca560ae3df",
+    "chkSize": "f083f92257aad9596e1e706a00d8db05e3d4b8b8be484b82d1f9177a8acbce46",
+    "chkCS1": "fc71b0570b5d6af1c517af48e236d198f0f264e2775959caebfa40d2f0f2af7c",
+    "chkCS2": "20d053bcc93f9b37b22dca0933984228c0b56ff5429a4641ea4d8bbb9271dc11"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "2f1e83d265355cc088e885fe3f562e308afb05b311703328cdc2aaabdaaf3632"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "ed3c0f5a9465f58fe4a169c4ee8e888d879ac1e20fc6c16e9cf19873ac177067"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "5454852bea6381c4e1c43c1f652662ca3e383d2acf69167e56b4e4d2fb28c4c2"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12572706 12639718, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 0f6776751908d94ae6a4beafb43de83a244340dd6a407c26987ce001caf70650",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin ed3c0f5a9465f58fe4a169c4ee8e888d879ac1e20fc6c16e9cf19873ac177067"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "2f1e83d265355cc088e885fe3f562e308afb05b311703328cdc2aaabdaaf3632"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: p06-platform.xml [OK]",

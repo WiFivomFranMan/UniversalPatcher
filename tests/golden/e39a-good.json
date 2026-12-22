@@ -203,9 +203,105 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e39a-good.bin (e39a_nbb (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12600670, Ver:   CJ, Nr: 1  [C0000 - 1400FF], Size: 80100",
+      " System      PN:  12633526, Ver:   VF, Nr: 2  [4000 - 429F], Size: 2A0",
+      " Fuel        PN:  12546955, Ver:   NR, Nr: 3  [42A0 - 4C1F], Size: 980",
+      " Speedo      PN:  12592619, Ver:   HB, Nr: 4  [4C20 - 521F], Size: 600",
+      " EngineDiag  PN:  12544459, Ver:   CV, Nr: 5  [5220 - 5CFF], Size: AE0",
+      " Engine      PN:  12525915, Ver:   PJ, Nr: 8  [5D00 - 634F], Size: 650",
+      " EEPROM_DATA PN:  53235508, Ver: LSME         [1C000 - 1FFFF], Size: 4000",
+      " Vin: SYNTHETIC54424222",
+      " Serial: CSLSMEJYV3PG988N",
+      " trace code: USWBR4DD",
+      " PCM: EYTVXGVCDUDEJS6S2U4WDW2AXJTDFNAJSANSXGXRMAWKRUSK",
+      " PCMid2: 4WN4N9EL2M5UT2M",
+      "Checksums:",
+      " OS          Checksum 1: 2778 [OK] Checksum 2: ACF6 [OK] [n/a]",
+      " System      Checksum 1: 2A29 [OK] Checksum 2: 3519 [OK] [n/a]",
+      " Fuel        Checksum 1: 2CB8 [OK] Checksum 2: 8AB3 [OK] [n/a]",
+      " Speedo      Checksum 1: AB01 [OK] Checksum 2: AEEF [OK] [n/a]",
+      " EngineDiag  Checksum 1: 28BA [OK] Checksum 2: 5C96 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FF3F9980 [OK] Checksum 2: FDC982CB [OK] ",
+      " ENG extra2  Checksum 1: FF76A4EB [OK] ",
+      " Engine      Checksum 1: 1DB1 [OK] Checksum 2: CE52 [OK] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "ad4747d6ec28f09bb543f17585e9101cfbd65d4b78181e72578468c914cf5767",
+    "chkSize": "8696d60292d2dc073e6e0ff37b2de2cc2f2d4b8e5d960f27ac44e12c114bacf9",
+    "chkCS1": "31a53c141f0f9cf2b679a2d5cee57a8cea1debdf759f0d8306e87e61116afa70",
+    "chkCS2": "baa82fc7193d0945feab88fa276b581a1710159c4245ca5d9b12ad39948bf326"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "9b902f13d90eb22754665551b6b56a95031b09011d9af8ba0d6e7c58bf69bda6"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "9b902f13d90eb22754665551b6b56a95031b09011d9af8ba0d6e7c58bf69bda6"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "401e9f9adf312520d7fa1de6c0c2f39949146ebfd3900fa47879ee8fbcf555e7"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12600670 12633526 12546955 12592619 12544459 12525915, image: complete flash",
+        "Warning: .cal image layout for config 'e39a_nbb' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 5a687bc82c75cd1cd798408e0a56ad603147c4fab93129258dc78d707e06ad95",
+        "readme.txt 8c39a1769d8e11d530303e3e7f6efc36a9b8526534ef671995ce425498dc5cff",
+        "1/main.bin 9b902f13d90eb22754665551b6b56a95031b09011d9af8ba0d6e7c58bf69bda6"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "9b902f13d90eb22754665551b6b56a95031b09011d9af8ba0d6e7c58bf69bda6"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e39a-platform.xml [OK]",

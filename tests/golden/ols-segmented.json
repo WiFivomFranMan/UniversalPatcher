@@ -182,6 +182,40 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "ols-segmented.ols (e38 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12605900, Ver:   XD, Nr: 99 [0000 - BFFF], Size: C000",
+      " OS          PN:  12596857, Ver:   RA, Nr: 1  [10000 - 655FF], Size: 55600",
+      " System      PN:  12598084, Ver:   GS, Nr: 3  [65600 - 65DCF], Size: 7D0",
+      " Fuel        PN:  12625774, Ver:   XA, Nr: 4  [65DD0 - 6647F], Size: 6B0",
+      " Speedo      PN:  12615017, Ver:   GW, Nr: 5  [66480 - 66BAF], Size: 730",
+      " EngineDiag  PN:  12647335, Ver:   JW, Nr: 6  [66BB0 - 672CF], Size: 720",
+      " Engine      PN:  12506456, Ver:   YE, Nr: 7  [672D0 - 67C9F], Size: 9D0",
+      " EEPROM_DATA PN:  12546601, Ver: VZDV         [C000 - DFFF], Size: 2000",
+      " Eeprom: 3EA",
+      " PCM: 12546601",
+      " PCMid2: 12617737",
+      " VIN: SYNTHETIC50944208",
+      " trace code: THVZDVK744B93SGV",
+      "Checksums:",
+      " BootBlock   Checksum 1: 9235, Calculated: 9DE5 [Fail] Checksum 2:F2A7, Calculated: 90A0 [Fail] [n/a]",
+      " OS          Checksum 1: 8725, Calculated: 8840 [Fail] Checksum 2:43A0, Calculated: 696E [Fail] [n/a]",
+      " System      Checksum 1: 1D54 [OK] Checksum 2: A77D [OK] [n/a]",
+      " Fuel        Checksum 1: 73FD [OK] Checksum 2: C6D4 [OK] [n/a]",
+      " Speedo      Checksum 1: 94C4 [OK] Checksum 2: 13D8 [OK] [n/a]",
+      " EngineDiag  Checksum 1: 9E54 [OK] Checksum 2: 45F2 [OK] [n/a]",
+      " Engine      Checksum 1: 08B9 [OK] Checksum 2: EA72 [OK] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "cd8ed182b84e68230071f84a74b64b6f49229a70eb4bbb4ae604f17d98788988",
+    "chkSize": "60b0f161d27ef5dbe82f0a1f35835007ddcd3895aa9f626c5391f6cb0fffeac8",
+    "chkCS1": "f4c03e39a64fb150a9e94987c48e69639a5572c3c8ae9de06c91bab9a9bb06f1",
+    "chkCS2": "056a338332ebb5014504b1d067971bce0d6d93665a372920c39b4fbc6caf839b"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "816c6db8308e7c636a63dd6dd604b3dfe439b32d04bd6bdea9a4f967638c51f1"
@@ -190,6 +224,71 @@
     "'KFTEST' 'Torque limit' 'Torque' 'Nm' MAP 4x3 at 9000-9018 type 2/2 BE signed 0.5 -10 1 -1000 1000 1 x: 'Speed' 'rpm' 4 at 8FF8 type 3/2 LE 8 0 2 source 1 values:  y: 'Load' '%' 3 type 0/2 LE 0.25 1 2 source 4 values: 10, 20, 40.5 texts:  folders: ",
     "'' 'Gearbox type' 'Type' 'Type' VALUE 1x1 at 9100-9101 type 1/1 LE 1 0 1 0 255 0 x: '' '' 1 type 0/2 LE 1 0 2 source 0 values:  y: '' '' 1 type 0/2 LE 1 0 2 source 0 values:  texts: 0=Manual, 1=Automatic folders: GEARS"
   ],
+  "saves": {
+    "bin": {
+      "file": [
+        "eac9d13a7c8f4d638c417d32bb5ac6b3a2dfa14a6d0ebb97fc030122accad9c8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Saved image Version 0 only. Other versions of ols-segmented.ols are not included in saved.bin"
+      ]
+    },
+    "cal": {
+      "file": [
+        "7463b45c24e35d162f9f63de81d5b6ba634814fa8871d0cee407628861ee3ec8"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12596857 12598084 12625774 12615017 12647335 12506456, image: flash 10000-1FFFFF, 0-FFFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json d003c4ba5917e942a1762da3d64ca8f453fbcef261ee202c88a8a6ab7b62a27a",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin eac9d13a7c8f4d638c417d32bb5ac6b3a2dfa14a6d0ebb97fc030122accad9c8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "852290181f2162efde3509e04314949f0de2bf156a029a94fc03f5145750dd6f"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    }
+  },
   "log": [
     ".ols: ols-segmented.ols, format 464, VehicleProducer Chevrolet, VehicleSeries Silverado, EcuProducer Delphi, EcuBuild P01, EcuSW 12593358, 2 version(s), 2 maps",
     ".ols: opened Version 0 (image 1 of 2, 0x200000 bytes)",

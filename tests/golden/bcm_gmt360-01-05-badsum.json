@@ -159,9 +159,102 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "bcm_gmt360-01-05-badsum.bin (bcm_gmt360-01-05 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12555515, Ver:   XF, Nr: 1  [A000 - E0FF], Size: 4100",
+      " System      PN:  12621023, Ver:   SF, Nr: 2  [0000 - 024F], Size: 250",
+      " Lighting    PN:  12502059, Ver:   XP, Nr: 3  [0250 - 044F], Size: 200",
+      " Theft       PN:  12541860, Ver:   BL, Nr: 4  [0450 - 065F], Size: 210",
+      " Locking     PN:  12613344, Ver:   VC, Nr: 5  [0660 - 085F], Size: 200",
+      " Accessory   PN:  12539193, Ver:   HY, Nr: 6  [0860 - 0A9F], Size: 240",
+      " EEPROMdata                     [0000 - 0000], Size: 1",
+      " vin: SYNTHETIC18869843",
+      " bcc: 2262",
+      " serial: N78CG3VYTVAGNAK",
+      " pin????: PSNH",
+      " hardware: 12513467",
+      "Checksums:",
+      " OS          Checksum 1: 84E0 [OK] Checksum2: F266 [n/a]",
+      " System      Checksum 1: 2FFA, Calculated: 05FA [Fail] Checksum2: 8293 [n/a]",
+      " Lighting    Checksum 1: 2E4C [OK] Checksum2: 2A98 [n/a]",
+      " Theft       Checksum 1: 8A4D [OK] Checksum2: EC23 [n/a]",
+      " Locking     Checksum 1: 44CC [OK] Checksum2: E3A8 [n/a]",
+      " Accessory   Checksum 1: 7F1F, Calculated: 7F2B [Fail] Checksum2: 09D8 [n/a]",
+      " EEPROMdata  "
+    ],
+    "chkRange": "040d40dec664aa6d9c897ef08ac6b9598681c0986e1b6df107aa3f66fb77dfcb",
+    "chkSize": "047891b9093181607cce6649bda043baab53afb37f2624125074575a514b600e",
+    "chkCS1": "fdba8d253df68d1601a6ee90d4f18c2c714669af045ebeb69cbddbbff5e23dba",
+    "chkCS2": "1c2e5b084ba9935bb7981d31928f738716ae498dcc21abd6ae7966f6abe21c29"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "877a9b426644710134b36d0fbfff571ee7d23032a4863e310c9b1529e68223ac"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "43d573e22eaf5495df648c64d95f7ba1233f31967b0f4d742907f1e86de11827"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "720348f6d4d325186478cbbcca8a3d22192fa88e34341856aa52ec09bafdee56"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12555515 12621023 12502059 12541860 12613344 12539193, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json bd1b39b340be84b13e76c72b24dd345f8487498bbf9a7c0d167f39d81e94a017",
+        "readme.txt 6d38c3be7121a0387cf9d0e1a06130b6c061148bdf712c0d32f4d11fc07cd676",
+        "1/main.bin 43d573e22eaf5495df648c64d95f7ba1233f31967b0f4d742907f1e86de11827"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "877a9b426644710134b36d0fbfff571ee7d23032a4863e310c9b1529e68223ac"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: bcm_gmt360-01-05-platform.xml [OK]",

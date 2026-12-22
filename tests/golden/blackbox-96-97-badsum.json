@@ -159,9 +159,97 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "blackbox-96-97-badsum.bin (blackbox-96-97 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12604961, Ver:   YV, Nr: 1  [0000 - AAFF], Size: AB00",
+      " EngineCal   PN:  12586482, Ver:   FG, Nr: 2  [AB00 - AD9F], Size: 2A0",
+      " System/Hvac PN:  12559511, Ver:   LP, Nr: 3  [ADA0 - AFDF], Size: 240",
+      " Ebc/System  PN:  12552794, Ver:   PT, Nr: 4  [AFE0 - B23F], Size: 260",
+      " Speedo      PN:  12594246, Ver:   JV, Nr: 5  [B240 - B50F], Size: 2D0",
+      " vin         PN: SYNTHETIC49691950           , Nr: 6  [B510 - B70F], Size: 200",
+      " TransCal    PN:  12572515, Ver:   YN, Nr: 7  [B710 - B9CF], Size: 2C0",
+      "Checksums:",
+      " OS          Checksum 1: 2DCB [OK] Checksum2: 4FD1 [n/a]",
+      " EngineCal   Checksum 1: 8213, Calculated: 3C13 [Fail] Checksum2: 7F5A [n/a]",
+      " System/Hvac Checksum 1: 00C0 [OK] Checksum2: F889 [n/a]",
+      " Ebc/System  Checksum 1: 82C1 [OK] Checksum2: 1785 [n/a]",
+      " Speedo      Checksum 1: 5500 [OK] Checksum2: 87A7 [n/a]",
+      " vin         Checksum 1: 5C75 [OK] Checksum2: AF72 [n/a]",
+      " TransCal    Checksum 1: 17D8, Calculated: 17EC [Fail] Checksum2: 63F0 [n/a]"
+    ],
+    "chkRange": "af5186f7465ea7e5eefb5f9d41acd40f99a898276288ec43b90cff2a29eb5caf",
+    "chkSize": "1ec92424a874aa8bb60de7f508c0202e15240641562d7793b17beb81c60a0454",
+    "chkCS1": "32799454302fdb42b29d3610313b6df3869fc41305f58d80020ce03087c58110",
+    "chkCS2": "64fcd531e7fcb2f18f1b3e280d1160be59915e2265f3cacd9ad45fae6ceb4147"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "85f0fb3ef4bcc5fd8ff290e80a84c44fdbae600151d466906e21a1a88419f779"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "603ae87e5101d8f4dcd73dfe5c1022117944028b5911bb1e41b5ec30aa709956"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "d5fa37c6d1e1af075b8e670000f75b7a46b2906f2c84e4d84bce42d560231a36"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12604961 12586482 12559511 12552794 12594246 12572515, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json a10580a65451f65a826d628409246b006a35f68c5358e421c89d40a4ddbd8546",
+        "readme.txt 1525a8cf6672da26aabb983027fae18f82b06b55b86983a86cceb6f8b5a61061",
+        "1/main.bin 603ae87e5101d8f4dcd73dfe5c1022117944028b5911bb1e41b5ec30aa709956"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "85f0fb3ef4bcc5fd8ff290e80a84c44fdbae600151d466906e21a1a88419f779"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: blackbox-96-97-platform.xml [OK]",

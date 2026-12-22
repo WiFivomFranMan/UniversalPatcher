@@ -28,7 +28,7 @@ cp -r $W/export/Images $W/export/Icons $W/export/gmkeylib.dll $W/export/DotNetZi
 # 2. This tool
 "$MSBUILD" tools/LegacyOracle/LegacyOracle.csproj /v:m "/p:LegacyDir=$W/legacy" "/p:OutputPath=$W/tool/" "/p:IntermediateOutputPath=$W/obj/"
 
-# 3. The golden files (about half a minute)
+# 3. The golden files (about a minute)
 $W/tool/LegacyOracle.exe --data $W/export --out tests/golden
 ```
 
@@ -37,14 +37,22 @@ $W/tool/LegacyOracle.exe --data $W/export --out tests/golden
 
 ## What is recorded
 
-`file, size, openedSha256, configFile, os, segments[], fixed { needFix, sha256 }, maps[], log[]`
+`file, size, openedSha256, configFile, os, segments[], info { all[], chkRange, ... }, fixed { needFix, sha256 }, saves { bin, cal, phz, tun, ols, inPlace }, maps[], log[]`
 
 - Segment values are the texts of the `SegmentInfo` getters, untrimmed. `!Name` is the exception that the getter threw.
 - `openedSha256` is the image as it was loaded. Only for the other file formats: for a `.bin` it is the hash in `inputs.sha256`.
 - `maps` has the maps which the original found in an `.ols` file, one text each (`tests/Shared/OlsText.cs`).
 - `cs1Ok` / `cs2Ok` compare the numbers like `PcmFile.GetInfo` does. `null`: no checksum method, or no stored value.
 - `eepromKey` is only for the GM eeprom segment. There the original returns the same text as `cs1`.
-- `fixed` is the image after `FixCheckSums()`. Nothing is saved by the original here.
+- `info` is the text the original's Patcher window writes to its log about the file: `all` as after opening it, the others are
+  hashes of the text with only that switch on. The window is created for this but never shown.
+- `fixed` is the image after `FixCheckSums()`.
+- `saves` has one entry per file extension, written without the automatic checksum fix, and `inPlace`: a copy of the file saved
+  over itself with it. Each file is opened again before it is saved.
+  - `file` is the hash of what was written. Of a package (`.phz`): one line per entry, without the time it was made. Of a `.tun`:
+    the hash of the unpacked contents, because each .NET version packs a little differently. Missing when there is no file.
+  - `isTarget`: the original now regards the new file as the open one, which it only does when saving worked.
+  - `modified`: `BufModified()` afterwards, so whether the file differs from the image in memory.
 - `log` has the messages of opening the file and fixing the checksums. Two things are changed: the application folder is
   `<app>/` with `/` separators, and source line numbers in error messages are `line #:`.
 

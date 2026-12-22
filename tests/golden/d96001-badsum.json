@@ -27,9 +27,89 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "d96001-badsum.bin (d96001 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  16202299, Ver:   83, Nr: 01 [2000 - FFFF], Size: E000",
+      " BCC: 9JZU",
+      " Engine: 4ESTFTT771HP",
+      " VIN: SYNTHETIC60598922",
+      " serial: 64ZJPAKB4MGV4AZ",
+      "Checksums:",
+      " OS          Checksum 1: F331, Calculated: F34F [Fail] "
+    ],
+    "chkRange": "312d5e6cf456195b25ba2f829416db4b93b68394eddde59959364fdfeabe1073",
+    "chkSize": "1754ecf5b7c540c0fe8a17f7d1dc4f16f2c2ee50b52f06040c7092225e968662",
+    "chkCS1": "e67d77c4ef3a16c3bf44e098f31c13f1025590649e527ca2e4582e745b15e4a6",
+    "chkCS2": "e35a72399b982939dace0773b61ff9046c4ed8bb9c26ca1f25ac64b3a2e15680"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "b82ba5344c811495132aa96d0dc354c84f11cf4e7073775ffe0ced79a86ff648"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "7e080d02d8de8e2efa08985765705ce184d02d71fd02fa5451e52cc64139ebda"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "9ecc647404da522f7c1c393977de6f289caf37d8644d64e9e1ba0b9eb39cb94a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 16202299, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json e470f3b4e9da11447b1af77081fbb5f4d94d4c94d589fbd996e7001bfc124561",
+        "readme.txt 7e59b32f8e55685981fc0a7d7dcc51d461cbfd219b4bd470dacd42c9bd812dde",
+        "1/main.bin 7e080d02d8de8e2efa08985765705ce184d02d71fd02fa5451e52cc64139ebda"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "b82ba5344c811495132aa96d0dc354c84f11cf4e7073775ffe0ced79a86ff648"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: d96001-platform.xml [OK]",

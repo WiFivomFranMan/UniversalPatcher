@@ -20,7 +20,7 @@ case "$(uname -s)" in
 esac
 
 echo "== Tests ($rid)"
-"$DOTNET" run --project tests/UniversalPatcher.Tests -c Release
+DOTNET="$DOTNET" bash tools/test.sh
 
 echo "== Roadmap check"
 "$DOTNET" run --project tools/Parity -c Release -- selftest | tail -n 1

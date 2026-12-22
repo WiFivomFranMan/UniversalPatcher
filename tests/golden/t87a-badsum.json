@@ -115,9 +115,95 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "t87a-badsum.bin (t87a (v 1))",
+      "",
+      "Segments:",
+      " Boot Block  PN:  12545493, Ver:   HV, Nr: 99 [20000 - CAAFF], Size: AAB00",
+      " OS          PN:  12588652, Ver:   TC, Nr: 1  [180000 - 22AAFF], Size: AAB00",
+      " Trans       PN:  12579952, Ver:   GK, Nr: 3  [0000 - 0E9F], Size: EA0",
+      " EPK: L0W6E52T855NTDJRHZC37S4W2Z8RZ1M6",
+      " TransDiag   PN:  12508765, Ver:   YL, Nr: 4  [0EA0 - 120F], Size: 370",
+      " System      PN:  12600078, Ver:   JK, Nr: 5  [1210 - 1CCF], Size: AC0",
+      "Checksums:",
+      " Boot Block  Checksum 1: 8001 [OK] Checksum 2: 37FB [OK] ",
+      " OS          Checksum 1: 64C1, Calculated: C995 [Fail] Checksum 2:FC25, Calculated: C625 [Fail] [n/a]",
+      " Trans       Checksum 1: 97FF [OK] Checksum 2: 7EBC [OK] [n/a]",
+      " TransDiag   Checksum 1: 0562 [OK] Checksum 2: 4BF6 [OK] [n/a]",
+      " System      Checksum 1: 4A5E, Calculated: 4A6A [Fail] Checksum 2:6986, Calculated: 6992 [Fail] [n/a]"
+    ],
+    "chkRange": "951e945cb5570d9e3d5a13bbe21ebad0e66008de72a00687363f8ff85251a364",
+    "chkSize": "e8d08e3afdacdeffeb56448b049c81ce63d97c2e37f44dc582b9ad67c01b6fff",
+    "chkCS1": "3e6cd8598a309de0f7ac991e5396e6abddfd9a7c240ef8b14e434380250c83a4",
+    "chkCS2": "3f77cab83612b573a8a071d61f7d2a1ed35c50423474ada1a7bd468215c3d019"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "ce4a2e6e7494466127aa7d8aa6f084733952f71924ed0aa4007b98cfe944ffac"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "c4483b025a30a6940ace6867accdf4d8b1ca36e563adcccf3cb224837cf3cf94"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "4f1ad51933a723cf5eb05fce80334b0d6c57f3443879f979bdd4dfe8a1e90301"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12588652 12579952 12508765 12600078, image: complete flash",
+        "Warning: .cal image layout for config 't87a' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 9176c9aef0bc068855d249898d8eff272fbc848a9f01496af84668870349407f",
+        "readme.txt f23d84c244bf18bd199d623536191fccb849984eb37182630ef032a3a70b2678",
+        "1/main.bin c4483b025a30a6940ace6867accdf4d8b1ca36e563adcccf3cb224837cf3cf94"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "ce4a2e6e7494466127aa7d8aa6f084733952f71924ed0aa4007b98cfe944ffac"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: t87a-platform.xml [OK]",

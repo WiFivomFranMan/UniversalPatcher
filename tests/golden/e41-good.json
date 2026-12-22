@@ -225,9 +225,109 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e41-good.bin (e41 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12606511, Ver:   RD, Nr: 99 [20100 - 1201FF], Size: 100100",
+      " OS          PN:  12610299, Ver:   JR, Nr: 1  [200000 - 3000FF, 120200 - 12159F], Size: 1014A0",
+      " System      PN:  12550952, Ver:   XV, Nr: 4  [1215A0 - 122B3F], Size: 15A0",
+      " Fuel        PN:  12540185, Ver:   AN, Nr: 5  [122B40 - 12325F], Size: 720",
+      " Speedo      PN:  12597580, Ver:   KV, Nr: 6  [123260 - 1248BF], Size: 1660",
+      " EngineDiag  PN:  12504261, Ver:   AC, Nr: 7  [1248C0 - 125EEF], Size: 1630",
+      " Engine      PN:  12635547, Ver:   DK, Nr: 9  [125EF0 - 1274CF], Size: 15E0",
+      " EEPROM_DATA PN:  12584259, Ver:   RS         [0000 - FFFF], Size: 10000",
+      " Eeprom: 0MX",
+      " PCM: J1CF",
+      " PCM2: 12568569",
+      " Tool: 8UBRSLT1F2",
+      " VIN: SYNTHETIC22434625",
+      " trace code: FYSTYGE27SA3UCCS",
+      " ProgramDate: 00C0FA8E",
+      "Checksums:",
+      " BootBlock   Checksum 1: 4136 [OK] Checksum 2: 41BE [OK] [n/a]",
+      " OS          Checksum 1: B43C [OK] Checksum 2: 3CF7 [OK] [modded/R]",
+      " SYSSPD ext  Checksum 1: FF50106A [OK] Checksum 2: FEB9D7A7 [OK] ",
+      " System      Checksum 1: 2024 [OK] Checksum 2: 9D24 [OK] [n/a]",
+      " Fuel        Checksum 1: D5A8 [OK] Checksum 2: 45D7 [OK] [n/a]",
+      " Speedo      Checksum 1: FD22 [OK] Checksum 2: 7B3A [OK] [n/a]",
+      " EngineDiag  Checksum 1: C7C5 [OK] Checksum 2: 11E6 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FEDC07BB [OK] ",
+      " Engine      Checksum 1: 95AE [OK] Checksum 2: 7FE7 [OK] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "7d77600a2034b40e834eecf9e953f376d7536fa13f2d6d7472e633f8b999ffcd",
+    "chkSize": "2afa842195a1d40a3160805264d647ec721311d07982499a5a5b659fc49da5be",
+    "chkCS1": "25e0a5730e35d75206e71e21b4edfd92fb53ed8ea9a1ab7f776f4a21b5da2f1c",
+    "chkCS2": "8175e30828062e691648ede38934a26a69def9314bd3b3931c08aebe1dc1e55e"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "e57f870e8a52f8f28e5425bf8b857cba711c1909c5b2ac0af2e9d9fd5dcfd88c"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e57f870e8a52f8f28e5425bf8b857cba711c1909c5b2ac0af2e9d9fd5dcfd88c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "4a21b48217c3df0f238bea1741d5158eb1e74cba679ad5e03883ba6202b61d84"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12610299 12550952 12540185 12597580 12504261 12635547, image: complete flash",
+        "Warning: .cal image layout for config 'e41' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json aab549b21578b39d0f92cc1334448e1418a008f5f3bf4d76ab14cc3f10d9dac3",
+        "readme.txt 6892eeb58eaf5da1e524209a52c22da4c51342d52467a1e5c46235086e5dab24",
+        "1/main.bin e57f870e8a52f8f28e5425bf8b857cba711c1909c5b2ac0af2e9d9fd5dcfd88c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "e57f870e8a52f8f28e5425bf8b857cba711c1909c5b2ac0af2e9d9fd5dcfd88c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e41-platform.xml [OK]",

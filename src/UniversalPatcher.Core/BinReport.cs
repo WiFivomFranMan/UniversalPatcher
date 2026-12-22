@@ -40,6 +40,8 @@ namespace UniversalPatcher
         /// <summary>"[stock]", "[modded]", "[n/a]"... or empty when the segment has no CVN.</summary>
         public string Stock { get; init; } = "";
         public string EepromKey { get; init; } = "";
+        /// <summary>This is the EEPROM segment, but the file has no EEPROM data, so there is no key either.</summary>
+        public bool EepromMissing { get; init; }
         public bool EepromKeyFailed { get { return EepromKey.EndsWith("[Fail]", StringComparison.Ordinal); } }
         public ChecksumReport Checksum1 { get; init; } = new ChecksumReport();
         public ChecksumReport Checksum2 { get; init; } = new ChecksumReport();
@@ -114,6 +116,7 @@ namespace UniversalPatcher
             T Read<T>(Func<T> get, T fallback) { return BinReport.Read(get, fallback, ref error); }
 
             ChecksumReport unreadable = new ChecksumReport { State = ChecksumState.Unreadable };
+            bool noEeprom = config.Eeprom && Read(() => !GmEeprom.HasData(pcm.buf), false);
             return new SegmentReport
             {
                 Name = config.Name,
@@ -126,7 +129,8 @@ namespace UniversalPatcher
                 ExtraInfo = Read(() => info.ExtraInfo, ""),
                 Cvn = Read(() => info.cvn, ""),
                 Stock = Read(() => info.Stock, ""),
-                EepromKey = config.Eeprom ? Read(() => GmEeprom.GetKeyStatus(pcm.buf), "").Trim() : "",
+                EepromMissing = noEeprom,
+                EepromKey = config.Eeprom && !noEeprom ? Read(() => GmEeprom.GetKeyStatus(pcm.buf), "").Trim() : "",
                 Checksum1 = Read(() => Checksum(config.Checksum1Method, pcm.segmentAddressDatas[i].CS1Address,
                     info.GetCS1, info.GetCS1Calc, () => info.CS1, () => info.CS1Calc), unreadable),
                 Checksum2 = Read(() => Checksum(config.Checksum2Method, pcm.segmentAddressDatas[i].CS2Address,

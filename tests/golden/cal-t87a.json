@@ -138,9 +138,95 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "cal-t87a.cal (t43 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN: 4294967295, Ver:   ??, Nr: 255[FFFFFFFF - FFFFFFFF], Size: 1",
+      " OS          PN:  12565653, Ver:   KW, Nr: 1  [30000 - 855FF, 0000 - 037F], Size: 55980",
+      " Trans       PN: 4294967295, Ver:   ??, Nr: 255[0380 - 06AF], Size: 330",
+      " Diag        PN: 4294967295, Ver:   ??, Nr: 255[06B0 - 0F0F], Size: 860",
+      " System      PN: 4294967295, Ver:   ??, Nr: 255[0F10 - 133F], Size: 430",
+      " EEPROM_DATA PN: 4294967295, Ver: 4294967295, Nr: 4294967295[], Size: 0",
+      "Checksums:",
+      " BootBlock   Checksum 1: FFFF, Calculated:  [Fail] Checksum 2:FFFF, Calculated:  [Fail] [n/a]",
+      " OS          Checksum 1: F502, Calculated: E06A [Fail] Checksum 2:B0D3, Calculated: 3838 [Fail] [n/a]",
+      " Trans       Checksum 1: FFFF, Calculated: A0A6 [Fail] Checksum 2:FFFF, Calculated: 0197 [Fail] [n/a]",
+      " Diag        Checksum 1: FFFF, Calculated: 8F67 [Fail] Checksum 2:FFFF, Calculated: 042F [Fail] [n/a]",
+      " System      Checksum 1: FFFF, Calculated: 240F [Fail] Checksum 2:FFFF, Calculated: 0217 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "054cd62fcf3f879e0e9252bb5b3105884c69588dac8098381f795613e4d692b2",
+    "chkSize": "5c36ca69b0bc3a9f7789b847b47fb688054ec96a1609db639334a4e11809d5f5",
+    "chkCS1": "9c147579d39d8b0228600706f5c200b0ec8a9d43ad45496d1c1577ab6e6c6d2b",
+    "chkCS2": "cb9669e5b490fd6b552e8ea450e94baaa90f504455272668c2144630bcdfd668"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "a40043a1d5db988044db6cc2dba6eda62eba12bd46326f05cc8da9f55bfc5532"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "9cdcbfd81a247a9cbebc88e04168ee92b4419e59028e8cf9074b630e5b1555a0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Note: cal-t87a.cal does not contain the whole flash (flash 30000-1FFFFF, 0-2FFFF not included). That area is 0xFF in saved.bin: do not use it for a full flash write."
+      ]
+    },
+    "cal": {
+      "file": [
+        "e06ff8f7403e4941194b2965305ef6ce5d1b9733bb0fef4631551c44c7690b26"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 3c01af3951b3147df6cd2c61a9e15fd00ea183c58d6294b9399aba40e7caf668",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 9cdcbfd81a247a9cbebc88e04168ee92b4419e59028e8cf9074b630e5b1555a0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "6ecf8b7a9a5e2d6770cc9b25b7bd766a459b23734a9b68fd80ae7bd449b665f5"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": []
+    }
   },
   "log": [
     ".cal: cal-t87a.cal, VIN 1GCHK23172F100001, PCM 12589463, P/N 12593358 12208322 9354896, \"Synthetic 12/22/26 30000\", image: flash 30000-1FFFFF, 0-2FFFF not included, image 2,097,152 bytes",

@@ -4,9 +4,80 @@
   "configFile": "gm-os-ls1",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "p01-p59-truncated.bin"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "0f7fcfb23404b0ae6b262442323236007c1909b5dd0b8b17ab7fb4d05a2538f8"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "0f7fcfb23404b0ae6b262442323236007c1909b5dd0b8b17ab7fb4d05a2538f8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "a902c7d24314e8dc45417f27444dfba9110536a72647564133d50b23072ffcf7"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 4c32870b38a7a117c0c7b9398e7a411659654cea399f630b2da2b8c1903c18ff",
+        "readme.txt bfbd9ed0ee0a6dab2bbfa1244fde36ff7c4d828d6d6ac4730cabeea25f06d9c4",
+        "1/main.bin 0f7fcfb23404b0ae6b262442323236007c1909b5dd0b8b17ab7fb4d05a2538f8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "0f7fcfb23404b0ae6b262442323236007c1909b5dd0b8b17ab7fb4d05a2538f8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: gm-os-ls1-platform.xml [OK]",

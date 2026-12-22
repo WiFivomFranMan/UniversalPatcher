@@ -49,9 +49,89 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "me7_5-good.bin (me7_5 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 16766954443           , Nr: 2846[0000 - FFFF, 20000 - 7FFFF], Size: 70000",
+      " engine: 4941077868054809338702846",
+      " ecm: 43///ME7.0/0A7BCBD32E/ DBC.E50 180F ..E46",
+      " Cal data                       [10000 - 1FFFF], Size: 10000",
+      "Checksums:",
+      " OS          ",
+      " Cal data    "
+    ],
+    "chkRange": "dcafd2865922e75d93d38a536150606f79589f64099e1b4a26f184cd9424c82c",
+    "chkSize": "7b02c9ba5f9c7572bc1288d36d76b7e6aadf7e4c736ea3b8709481d820827f40",
+    "chkCS1": "fbed9c55d611f3882bf060559d43ef702aeeb38d322106bbeff579695a52e4c8",
+    "chkCS2": "fbed9c55d611f3882bf060559d43ef702aeeb38d322106bbeff579695a52e4c8"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "bee88df002021280bd9ead5c16439510426356a5878ef9876b10d3acd9b0bb27"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "bee88df002021280bd9ead5c16439510426356a5878ef9876b10d3acd9b0bb27"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "77eed5c8e3523d65f620f1bdc33ba8cd55518a772300259e2a91e514cfc54833"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN 54443494107786805, PCM (unknown), P/N 6766954443, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 006d1d81f85ea5ea2fee79f1d4bded7777911b54ba8ee9df1bc2e2b0d2c2672e",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin bee88df002021280bd9ead5c16439510426356a5878ef9876b10d3acd9b0bb27"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "bee88df002021280bd9ead5c16439510426356a5878ef9876b10d3acd9b0bb27"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: me7_5-platform.xml [OK]",

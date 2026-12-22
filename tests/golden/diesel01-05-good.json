@@ -159,9 +159,103 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "diesel01-05-good.bin (diesel01-05 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12621551, Ver:   HY, Nr: 1  [20000 - 355FF], Size: 15600",
+      " Engine      PN:  12546759, Ver:   NN, Nr: 2  [0000 - 023F], Size: 240",
+      " EngineDiag  PN:  12548431, Ver:   FU, Nr: 3  [0240 - 047F], Size: 240",
+      " Fuel        PN:  12589974, Ver:   XL, Nr: 4  [0480 - 06EF], Size: 270",
+      " System      PN:  12508978, Ver:   JY, Nr: 5  [06F0 - 09EF], Size: 300",
+      " Speedo      PN:  12572268, Ver:   KP, Nr: 6  [09F0 - 0C0F], Size: 220",
+      " Eeprom_data PN:  12572690, Ver: UEJH         [4000 - 5FFF], Size: 2000",
+      " VIN: SYNTHETIC49568858",
+      " PCM: 12572690",
+      " Serial: 2HUEJHSWVFDG",
+      " trace: YJ5YY6DLT",
+      " Seed: E9D5",
+      " Key: 4508",
+      "Checksums:",
+      " OS          Checksum 1: 36F0 [OK] Checksum2: 64D4 [n/a]",
+      " Engine      Checksum 1: A652 [OK] Checksum2: 8C48 [n/a]",
+      " EngineDiag  Checksum 1: 8DEF [OK] Checksum2: 0BD8 [n/a]",
+      " Fuel        Checksum 1: 0CA3 [OK] Checksum2: 9199 [n/a]",
+      " System      Checksum 1: 1211 [OK] Checksum2: 40D0 [n/a]",
+      " Speedo      Checksum 1: 28FB [OK] Checksum2: F1D5 [n/a]",
+      " Eeprom_data "
+    ],
+    "chkRange": "73887bf61203e29a20e223c97c373b0b172a2e8f877629882355366255240d65",
+    "chkSize": "5256e9d79fb16d9d4d5be8825f006e18b40271950892004dc1c1aff01832b52b",
+    "chkCS1": "9f4c5dfceded98229ddf0b65420ce2a7e59499aca27667bc6446202310882d69",
+    "chkCS2": "665f90a89fcfbf32d6785111b0cef6cbe7917d6e463625df48dd26947a13aae7"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "1d6d385f23649eb0c8b5f2f4d028bb7607ae26a11640bc284f29958fb847782f"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "1d6d385f23649eb0c8b5f2f4d028bb7607ae26a11640bc284f29958fb847782f"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "31c8eff84b9ab2068e08759a7d438db92a18e6af19e5d0a99a8c265d62ae5cb1"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12621551 12546759 12548431 12589974 12508978 12572268, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 5e93a9c3edc76ff14964ab79f61480dad37006d507dbe305e7e455a51c088018",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin 1d6d385f23649eb0c8b5f2f4d028bb7607ae26a11640bc284f29958fb847782f"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "1d6d385f23649eb0c8b5f2f4d028bb7607ae26a11640bc284f29958fb847782f"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: diesel01-05-platform.xml [OK]",

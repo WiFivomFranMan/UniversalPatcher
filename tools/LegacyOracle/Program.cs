@@ -273,10 +273,11 @@ namespace LegacyOracle
             for (int i = 0; i < pcm.Segments.Count; i++)
                 WriteSegment(j, pcm, i);
             j.Close("]");
+            string openLog = TakeLog();
+            WriteInfo(j, pcm, bin, dir);
             j.Open("fixed", "{");
-            capture = true;
-            j.Value("needFix", Get(() => pcm.FixCheckSums()));
-            capture = false;
+            j.Value("needFix", Capture(() => pcm.FixCheckSums()));
+            string fixLog = TakeLog();
             j.Value("sha256", Get(() => Sha256(pcm.buf)));
             j.Close("}");
             if (pcm.Ols != null)
@@ -286,13 +287,116 @@ namespace LegacyOracle
                     j.Item(map);
                 j.Close("]");
             }
-            j.Open("log", "[");
-            foreach (string line in LogLines(dir))
-                j.Item(line);
-            j.Close("]");
+            WriteSaves(j, c, bin, dir, fixLog);
+            j.Lines("log", LogLines(dir, openLog + fixLog));
             j.Close("}");
             File.WriteAllText(Path.Combine(dir, resultFile), j.ToString(), new UTF8Encoding(false));
             return 0;
+        }
+
+        /// <summary>
+        /// The text of "Show info for current file", written by the original window (never shown). First with everything
+        /// switched on, as it is when a file is opened, then with one switch at a time.
+        /// </summary>
+        private static void WriteInfo(Json j, PcmFile pcm, string bin, string dir)
+        {
+            FrmPatcher frm = new FrmPatcher();
+            Member(frm, "basefile").SetValue(frm, pcm);
+            string[] options = { "chkRange", "chkSize", "chkCS1", "chkCS2" };
+            //Searches and lists of other tabs
+            foreach (string other in new string[] { "chkSearchTables", "chkSearchDTC", "chkTableSeek", "chkSearchPids",
+                "checkAutorefreshCVNlist", "checkAutorefreshFileinfo", "chkAutoRefreshBadChkFile" })
+                Check(frm, other, false);
+            j.Open("info", "{");
+            Capture(() => Call(frm, "GetFileInfo", bin, pcm, true, true));
+            j.Lines("all", LogLines(dir, TakeLog()));
+            foreach (string option in options)
+            {
+                foreach (string o in options)
+                    Check(frm, o, o == option);
+                Capture(() => Call(frm, "btnDisplayFileInfo_Click", null, null));
+                j.Value(option, Sha256(Encoding.UTF8.GetBytes(string.Join("\n", LogLines(dir, TakeLog()).ToArray()))));
+            }
+            j.Close("}");
+        }
+
+        private static FieldInfo Member(FrmPatcher frm, string name)
+        {
+            return typeof(FrmPatcher).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+        }
+
+        private static void Check(FrmPatcher frm, string checkBox, bool value)
+        {
+            ((System.Windows.Forms.CheckBox)Member(frm, checkBox).GetValue(frm)).Checked = value;
+        }
+
+        private static object Call(FrmPatcher frm, string method, params object[] args)
+        {
+            return typeof(FrmPatcher).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).Invoke(frm, args);
+        }
+
+        /// <summary>
+        /// Opens the file again for each way of saving it: in place with the automatic checksum fix, then under a new name
+        /// in every format without it.
+        /// </summary>
+        private static void WriteSaves(Json j, SyntheticBin.Case c, string bin, string dir, string fixLog)
+        {
+            j.Open("saves", "{");
+            foreach (string ext in new string[] { ".bin", ".cal", ".phz", ".tun", ".ols", "" })
+            {
+                string source = bin, target = Path.Combine(Path.GetDirectoryName(bin), "saved" + ext);
+                if (ext == "")      //A copy, because the hash of the case's own file is taken later
+                {
+                    source = target = Path.Combine(Path.GetDirectoryName(bin), "copy", c.FileName);
+                    Directory.CreateDirectory(Path.GetDirectoryName(source));
+                    File.Copy(bin, source);
+                }
+                PcmFile pcm = new PcmFile(source, true, "", c.Image);
+                Upatcher.AppSettings.DisableAutoFixChecksum = ext != "";
+                Capture(() => { pcm.SaveBin(target); return null; });
+                string text = TakeLog();
+                if (ext == "" && text.StartsWith(fixLog, StringComparison.Ordinal))
+                    text = text.Substring(fixLog.Length);       //"log" already has it
+                j.Open(ext == "" ? "inPlace" : ext.Substring(1), "{");
+                if (File.Exists(target))
+                    j.Lines("file", Contents(target));
+                j.Value("isTarget", pcm.FileName == target);
+                j.Value("modified", Get(() => pcm.BufModified()));
+                j.Lines("log", LogLines(dir, text));
+                j.Close("}");
+            }
+            j.Close("}");
+        }
+
+        /// <summary>
+        /// The hash of the file. Of a package: name and hash of every entry, without the time it was made. Of a .tun: the hash of
+        /// the unpacked contents, because every .NET version packs the same data a little differently.
+        /// </summary>
+        private static List<string> Contents(string file)
+        {
+            byte[] data = File.ReadAllBytes(file);
+            if (file.EndsWith(".tun") && data.Length > 2 && data[0] == 0x78)
+                using (MemoryStream packed = new MemoryStream(data, 2, data.Length - 2))
+                using (System.IO.Compression.DeflateStream inflate = new System.IO.Compression.DeflateStream(packed, System.IO.Compression.CompressionMode.Decompress))
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    inflate.CopyTo(ms);
+                    return new List<string> { "unpacked " + Sha256(ms.ToArray()) };
+                }
+            if (data.Length < 2 || data[0] != 'P' || data[1] != 'K')
+                return new List<string> { Sha256(data) };
+            List<string> l = new List<string>();
+            using (Ionic.Zip.ZipFile zip = Ionic.Zip.ZipFile.Read(file))
+                foreach (Ionic.Zip.ZipEntry e in zip)
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        e.Extract(ms);
+                        byte[] entry = ms.ToArray();
+                        if (e.FileName.EndsWith(".json"))
+                            entry = Encoding.UTF8.GetBytes(Regex.Replace(Encoding.UTF8.GetString(entry), "(\"created\": )\"[^\"]*\"", "$1\"\""));
+                        l.Add(e.FileName + " " + Sha256(entry));
+                    }
+            return l;
         }
 
         private static void WriteSegment(Json j, PcmFile pcm, int i)
@@ -376,10 +480,34 @@ namespace LegacyOracle
             }
         }
 
-        private static List<string> LogLines(string dir)
+        /// <summary>Runs one action of the original and keeps what it logs</summary>
+        private static object Capture(Func<object> action)
+        {
+            capture = true;
+            try
+            {
+                return Get(action);
+            }
+            finally
+            {
+                capture = false;
+            }
+        }
+
+        /// <summary>The text captured since the last call</summary>
+        private static string TakeLog()
+        {
+            string text = log.ToString();
+            log.Length = 0;
+            return text;
+        }
+
+        private static List<string> LogLines(string dir, string text)
         {
             string path = Regex.Escape(dir) + @"\\?(.*)";
-            List<string> lines = log.ToString().Replace("\r\n", "\n").TrimEnd('\n').Split('\n').ToList();
+            if (text.Length == 0)
+                return new List<string>();
+            List<string> lines = text.Replace("\r\n", "\n").TrimEnd('\n').Split('\n').ToList();
             for (int i = 0; i < lines.Count; i++)
             {
                 lines[i] = Regex.Replace(lines[i], path, m => "<app>/" + m.Groups[1].Value.Replace('\\', '/'), RegexOptions.IgnoreCase);
@@ -433,6 +561,14 @@ namespace LegacyOracle
                 sb.Append('\n').Append(' ', 2 * depth);
             sb.Append(bracket);
             first = false;
+        }
+
+        public void Lines(string name, IEnumerable<string> lines)
+        {
+            Open(name, "[");
+            foreach (string line in lines)
+                Item(line);
+            Close("]");
         }
 
         public void Value(string name, object value)

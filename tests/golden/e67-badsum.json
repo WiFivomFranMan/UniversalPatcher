@@ -181,9 +181,105 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e67-badsum.bin (e67 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12605811, Ver:   BR, Nr: 99 [0000 - BFFF], Size: C000",
+      " OS          PN:  12584176, Ver:   XP, Nr: 1  [10000 - 655FF], Size: 55600",
+      " System      PN:  12582176, Ver:   DJ, Nr: 3  [65600 - 65DAF], Size: 7B0",
+      " Fuel        PN:  12501562, Ver:   WY, Nr: 4  [65DB0 - 6662F], Size: 880",
+      " Speedo      PN:  12501394, Ver:   ZR, Nr: 5  [66630 - 66CFF], Size: 6D0",
+      " EngineDiag  PN:  12569466, Ver:   DF, Nr: 6  [66D00 - 6749F], Size: 7A0",
+      " Engine      PN:  12591990, Ver:   EB, Nr: 7  [674A0 - 67B0F], Size: 670",
+      " EEPROM_DATA PN:  12551555, Ver: DDUP         [C000 - DFFF], Size: 2000",
+      " Eeprom: S49",
+      " PCM: 12551555",
+      " PCMid2: 12510332",
+      " VIN: SYNTHETIC01625309",
+      " trace code: UMDDUP6DLMERMKNX",
+      "Checksums:",
+      " BootBlock   Checksum 1: A7C6 [OK] Checksum 2: 0084 [OK] [modded/R]",
+      " OS          Checksum 1: EF59, Calculated: 54F9 [Fail] Checksum 2:E9D1, Calculated: EA0B [Fail] [modded/R]",
+      " System      Checksum 1: ED5C [OK] Checksum 2: CE8F [OK] [n/a]",
+      " Fuel        Checksum 1: 6AEB [OK] Checksum 2: 7EBB [OK] [n/a]",
+      " Speedo      Checksum 1: 41E3 [OK] Checksum 2: E340 [OK] [n/a]",
+      " EngineDiag  Checksum 1: B89D [OK] Checksum 2: 645C [OK] [n/a]",
+      " Engine      Checksum 1: 52F7, Calculated: 52C3 [Fail] Checksum 2:9CAB, Calculated: 9C77 [Fail] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "4dbd69b9f9b39df1a10c95955e9d72c75e08590afb731c740620a1bf5cb985bb",
+    "chkSize": "41619726f6d2c57b4005bb8e41a2a4b3eb67e2f9db30b0cd0c7a1039947d5d23",
+    "chkCS1": "6ec0a52a4c3354cb3fba47a17c71c8f093a4b10cc078569bb84e09e137b2aaa4",
+    "chkCS2": "3bfc563b6c58a53845e7c38043a243606555f58387ef6188d52b2fda0acce9f6"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "51caa647eb899ebbd197a1c49e349b133780dde402236fffbd1115fd0959e4c8"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e2e53bc69566e03fa743af4b1f3108b9e2f10206add173a74e53bf8cf0cf288c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "61337f0dc1256cf1f06ee210c9ed68b5fc86c47f0cf77e326798e18fbdbc0159"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12584176 12582176 12501562 12501394 12569466 12591990, image: complete flash",
+        "Warning: .cal image layout for config 'e67' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json b08fe4bce08a191427694fe4985ac9c7ffa92ba8e5d1ca9d622d36656ae6e9d5",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin e2e53bc69566e03fa743af4b1f3108b9e2f10206add173a74e53bf8cf0cf288c"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "51caa647eb899ebbd197a1c49e349b133780dde402236fffbd1115fd0959e4c8"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e67-platform.xml [OK]",

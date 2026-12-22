@@ -4,9 +4,80 @@
   "configFile": "Unknown",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "v6-98-05-truncated.bin"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "a23572e55d54bbf215f7573cc7f007cd8ea93474db9ed6d4c07b220be6e27bf1"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "a23572e55d54bbf215f7573cc7f007cd8ea93474db9ed6d4c07b220be6e27bf1"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "a95a586691410f32ff9a1951b876e86433b4705b24f166cb4015364d262366a7"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json ee660e7dbd3e2d90f5751fe6365bbdb3fc31e0c8d91dd1dbc7554517566059c5",
+        "readme.txt bfbd9ed0ee0a6dab2bbfa1244fde36ff7c4d828d6d6ac4730cabeea25f06d9c4",
+        "1/main.bin a23572e55d54bbf215f7573cc7f007cd8ea93474db9ed6d4c07b220be6e27bf1"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "a23572e55d54bbf215f7573cc7f007cd8ea93474db9ed6d4c07b220be6e27bf1"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Fixing Checksums:"

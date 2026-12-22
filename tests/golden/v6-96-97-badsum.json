@@ -27,9 +27,85 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "v6-96-97-badsum.bin (V6-96-97 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:   9392822                    [0000 - 3FFFD], Size: 3FFFE",
+      "Checksums:",
+      " OS          Checksum 1: 00427ED5, Calculated: 0042A4E1 [Fail] Checksum2: 00000462 [n/a]"
+    ],
+    "chkRange": "4402371a87a0b36921580d7cec54fb1805819bf7e8608f02ed9c5ca9ac8ea55a",
+    "chkSize": "0de74d56dfac6c8cc024eb21ed7efd1838745f671c143c5c2bff0cb133494874",
+    "chkCS1": "997e993f985ce27564632a0aa1ed84fc5ef9b6bac69bff031a94c19e2fee6022",
+    "chkCS2": "e14abb852ad370e65eff87bae9c0b137a7b42fb3bc503a65641bd3be0fe79f62"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "10350886bf63b5861b01412d5a391f03349f15a30346d0a882481ea3c526e744"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "a345a0b8c95af6614556dd101c5691732dff05c0d884ba18ba633d3bf12c4e96"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "8922dab61a938605bc206efc418353beafeb25e573f69c4775735a377bb17785"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 9392822, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 31b49f1766d542057a30ada58f7494e9a023165f77b5a521c5d4e52624308765",
+        "readme.txt 1525a8cf6672da26aabb983027fae18f82b06b55b86983a86cceb6f8b5a61061",
+        "1/main.bin a345a0b8c95af6614556dd101c5691732dff05c0d884ba18ba633d3bf12c4e96"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "10350886bf63b5861b01412d5a391f03349f15a30346d0a882481ea3c526e744"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: V6-96-97-platform.xml [OK]",

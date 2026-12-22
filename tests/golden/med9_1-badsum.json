@@ -71,9 +71,92 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "med9_1-badsum.bin (med9_1 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 03365584770                    [0000 - 0000], Size: 1",
+      " sum1                           [0000 - 0000], Size: 1",
+      " sum1: 69BA4D9D242E8E2B",
+      " RSA string                     [0000 - 0000], Size: 1",
+      " RSA: 22B9821E5E33393751D37517587436D79186C2193B409468F84665432475EA378ED158382558206C873579E475B19FFF447AC292B7216BD253235E9905B4D50F0BF5E63822916654DCA92214C900B1EA",
+      "Checksums:",
+      " OS          ",
+      " sum1        ",
+      " RSA string  "
+    ],
+    "chkRange": "235a90b4b60f0c7f3ee786bce0d705c355267ac0a72b88d9711a8faf70526d23",
+    "chkSize": "42e9e189dc7099b13a48213bcb48e1691c89d600871b3287a80e50874c7701ed",
+    "chkCS1": "dc1fee576bf5287a894298a95f21fa22090b69d001b7ca0ee3fa0ca9209bda80",
+    "chkCS2": "dc1fee576bf5287a894298a95f21fa22090b69d001b7ca0ee3fa0ca9209bda80"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "0dfbe98f5daf5ecc17da3878906b2dc131817b8832af1e7236df67f61cbd3f2b"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "0dfbe98f5daf5ecc17da3878906b2dc131817b8832af1e7236df67f61cbd3f2b"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "bde1733600a66aa9e834447d21a4a2a4ab94727061dcda9bf5a6c783bdb62593"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 3365584770, image: complete flash",
+        "Warning: .cal image layout for config 'med9_1' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json fc18bcdf4890ff066c8e8deeafb5d87311691c3281f9632999984dfea2181ee1",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 0dfbe98f5daf5ecc17da3878906b2dc131817b8832af1e7236df67f61cbd3f2b"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "0dfbe98f5daf5ecc17da3878906b2dc131817b8832af1e7236df67f61cbd3f2b"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: med9_1-platform.xml [OK]",

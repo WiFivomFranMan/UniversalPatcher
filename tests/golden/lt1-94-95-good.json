@@ -137,9 +137,95 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "lt1-94-95-good.bin (LT1-94-95 (v 1))",
+      "",
+      "Segments:",
+      " RAM tside                      [0000 - 1FFF], Size: 2000",
+      " RAM Eside                      [10000 - 11FFF], Size: 2000",
+      " Tside Data                     [2000 - 3B03, EED1 - FF83], Size: 2BB7",
+      " Tside Code                     [3B04 - EED0, FF84 - FFFF], Size: B449",
+      " Eside Data                     [12000 - 12E06, 17FEE - 18214], Size: 102E",
+      " Eside Code                     [12E07 - 17FED, 18215 - 1FFFF], Size: CFD2",
+      "Checksums:",
+      " RAM tside   ",
+      " RAM Eside   ",
+      " Tside Data  ",
+      " Tside Code  Checksum 1: 7EAA [OK] ",
+      " Eside Data  ",
+      " Eside Code  Checksum 1: CA6E [OK] "
+    ],
+    "chkRange": "c89a505c54cd018365a1857488deec13a6445d31d37b82b90ff20f8fcf1d38b5",
+    "chkSize": "1318f977f15773f53050f118cd4e139e1d135c01c782fc9775a9a3f3654b5525",
+    "chkCS1": "8f705427c5ac2a298dda87d6928212881cec1043a54b17621921db496a882fa4",
+    "chkCS2": "90052cc46d6f711a45bd0b9f2fe84450d246f8c2abfda81ddaef485acc4de0fa"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "e55224c55f59729ee042c757c5a8ffd4e48214905a7a0fcbf7cfab9aaff0f6d0"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e55224c55f59729ee042c757c5a8ffd4e48214905a7a0fcbf7cfab9aaff0f6d0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "75bdbfa2860e468c68e73e760a363ec5318f76cbf886573329df42df6c43894a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 162611d19ae7f68c829bcc921236316f473b9b99af3de9649d7178d9918d81cd",
+        "readme.txt 22f9b1ac0a55f71f3c051a8b7a911dd7f471bc381fb9dfc5b5dc0b82fa8e528d",
+        "1/main.bin e55224c55f59729ee042c757c5a8ffd4e48214905a7a0fcbf7cfab9aaff0f6d0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "e55224c55f59729ee042c757c5a8ffd4e48214905a7a0fcbf7cfab9aaff0f6d0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: LT1-94-95-platform.xml [OK]",

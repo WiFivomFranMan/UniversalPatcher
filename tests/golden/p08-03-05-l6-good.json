@@ -137,9 +137,98 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p08-03-05-l6-good.bin (P08-03-05-L6 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12599562, Ver:   DD, Nr: 1  [0000 - 3FFF, 20000 - 7FFFF], Size: 64000",
+      " Engine      PN:  12550233, Ver:   GC, Nr: 2  [8000 - 839F], Size: 3A0",
+      " Trans       PN:  12527895, Ver:   FY, Nr: 3  [83A0 - 86DF], Size: 340",
+      " Speedo      PN:  12574472, Ver:   HV, Nr: 4  [86E0 - 89CF], Size: 2F0",
+      " System      PN:  12591735, Ver:   FD, Nr: 5  [89D0 - 8D8F], Size: 3C0",
+      " Eeprom_data                    [4000 - 5FFF], Size: 2000",
+      " VIN: SYNTHETIC46818126",
+      " BCC: 9ND4",
+      " Hardware: 12546307",
+      "Checksums:",
+      " OS          Checksum 1: DA02 [OK] Checksum2: 02CC ",
+      " Engine      Checksum 1: 7BD2 [OK] Checksum2: 09F3 ",
+      " Trans       Checksum 1: E7AE [OK] Checksum2: 0B5C ",
+      " Speedo      Checksum 1: 0B8B [OK] Checksum2: B600 ",
+      " System      Checksum 1: EC91 [OK] Checksum2: 616D ",
+      " Eeprom_data "
+    ],
+    "chkRange": "cd200510ced6571604b6995efcbf12ab48a809784f1e2fa2f822e5ba606676c8",
+    "chkSize": "effbcc0932e1393a841d4ed610f0d7b2dbc409270d6625bc12f83ed2fec8b2f0",
+    "chkCS1": "35d92bd089cd00adbbf05228a96261b7064ddf1939fe86c99fae5e22b532f713",
+    "chkCS2": "08409ac45cd8d10ee9f27c9971020bf5dd1dd34ea38bae6cd1d79380852f89c8"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "a948ad7e514ffe9c106c6954fb00248a2ddd5259ece9e4adc1aa819e4d2f8c5e"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "a948ad7e514ffe9c106c6954fb00248a2ddd5259ece9e4adc1aa819e4d2f8c5e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "16d8bb889a07ebbe763a73e21e9547fb53ea96cc3e0121b24a755aa3b56ebab7"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12599562 12550233 12527895 12574472 12591735, image: P01/P59/P08 order, VIN block 4000-7FFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 1788d3ad209bfba41da27d7931aa671042cfed673cac6e9a9f250e85a291bb04",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin a948ad7e514ffe9c106c6954fb00248a2ddd5259ece9e4adc1aa819e4d2f8c5e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "a948ad7e514ffe9c106c6954fb00248a2ddd5259ece9e4adc1aa819e4d2f8c5e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: P08-03-05-L6-platform.xml [OK]",

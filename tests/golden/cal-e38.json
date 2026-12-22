@@ -5,9 +5,80 @@
   "configFile": "Unknown",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "cal-e38.cal"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "74169dbe2f1b145d1dd272e0859dc587f5a7e4e508579687ed58227b74159230"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "74169dbe2f1b145d1dd272e0859dc587f5a7e4e508579687ed58227b74159230"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Note: cal-e38.cal does not contain the whole flash (flash 10000-1FFFFF, 0-FFFF not included). That area is 0xFF in saved.bin: do not use it for a full flash write."
+      ]
+    },
+    "cal": {
+      "file": [
+        "3b615ce52041c5da62efbc4a06885cce25f241ce7fdb5953934c0285ad867da2"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json a4c96d49ec194629614e654492c12e81d59d36d439b01f7c620a52a719edaca2",
+        "readme.txt 9b6a270c2fdfb937886e465d044fb12fcbaac0e19d2df4c44dde26bf854f3612",
+        "1/main.bin 74169dbe2f1b145d1dd272e0859dc587f5a7e4e508579687ed58227b74159230"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "3b615ce52041c5da62efbc4a06885cce25f241ce7fdb5953934c0285ad867da2"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     ".cal: cal-e38.cal, VIN 1GCHK23172F100001, PCM 12589463, P/N 12593358 12208322 9354896, \"Synthetic 12/22/26 10000\", image: flash 10000-1FFFFF, 0-FFFF not included, image 2,097,152 bytes",

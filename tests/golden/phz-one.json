@@ -204,9 +204,113 @@
       "eepromKey": " Seed: 3723, Bin Key 7016 [OK]"
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "phz-one.phz (P01-P59 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12560546, Ver:   US, Nr: 1  [0000 - 04FF, 0500 - 3FFF, 20000 - 7FFFD], Size: 63FFE",
+      " EngineCal   PN:  12548140, Ver:   KC, Nr: 2  [8000 - 836F], Size: 370",
+      " EngineDiag  PN:  12639606, Ver:   EN, Nr: 3  [8370 - 86AF], Size: 340",
+      " TransCal    PN:  12536767, Ver:   WE, Nr: 4  [86B0 - 88BF], Size: 210",
+      " TransDiag   PN:  12535534, Ver:   EM, Nr: 5  [88C0 - 8C9F], Size: 3E0",
+      " Fuel        PN:  12642432, Ver:   ZY, Nr: 6  [8CA0 - 901F], Size: 380",
+      " System      PN:  12578567, Ver:   RB, Nr: 7  [9020 - 925F], Size: 240",
+      " Speedometer PN:  12532666, Ver:   VY, Nr: 8  [9260 - 94FF], Size: 2A0",
+      " Eeprom_data PN:   9386841, Ver: UTZP         [4000 - 7FFF], Size: 4000",
+      " Hardware           9386841",
+      " Serial             W2WF17HMAZ4Y",
+      " Id                 9387867",
+      " Id2                9387314",
+      " Broadcast          UTZP",
+      " VIN                SYNTHETIC29366270",
+      "",
+      "Checksums:",
+      " OS          Checksum 1: 2BC7 [OK] Checksum2: 1033 [n/a]",
+      " EngineCal   Checksum 1: 0018 [OK] Checksum2: E26C [n/a]",
+      " EngineDiag  Checksum 1: 0485 [OK] Checksum2: A814 [n/a]",
+      " TransCal    Checksum 1: 95FF [OK] Checksum2: 5A69 [n/a]",
+      " TransDiag   Checksum 1: CB11 [OK] Checksum2: 6176 [n/a]",
+      " Fuel        Checksum 1: 636B [OK] Checksum2: 4108 [n/a]",
+      " System      Checksum 1: E2DE [OK] Checksum2: 34D6 [n/a]",
+      " Speedometer Checksum 1: F7DA [OK] Checksum2: 2134 [n/a]",
+      " Eeprom_data Seed: 3723, Bin Key 7016 [OK] "
+    ],
+    "chkRange": "313ac3be8fc503b1d310da24629834988ae04b65c419cb65a4a2f0c498ceeedf",
+    "chkSize": "2991fda0e676d40aa82e6926df3f0be4422e599cd65f12bc110434f0c5ea724b",
+    "chkCS1": "c2bcd48921cab9d6da9de7281781ef52051c3128937070242d6d5657b59eb435",
+    "chkCS2": "9c03a00b5e1e75a2007450009b498e15938b3ab6e1e9f72bed09ea2c2a894740"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "6c10feec088205512e5f3572cdb018c41007cd1fcf172df833fa183751875bdf"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "6c10feec088205512e5f3572cdb018c41007cd1fcf172df833fa183751875bdf"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "Saved the image of controller 2 only. Other controllers/images of phz-one.phz are not included in saved.bin"
+      ]
+    },
+    "cal": {
+      "file": [
+        "86c956f299909ed65f7b65b6d0f80d89a85cde2e1ddf865a0f2c203b1990651e"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12560546 12548140 12639606 12536767 12535534 12642432 12578567 12532666, image: P01/P59/P08 order, VIN block 4000-7FFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json cdec114751f720edc5620d35ec02def7b54f9ea28b23718de07b17eb99f776df",
+        "readme.txt fa3adccdd7d73e0d36ba4b14be422210155ccc7e5115a305f3bd5a9c3a2464a6",
+        "2/slave.bin 039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+        "2/flash.bin 6c10feec088205512e5f3572cdb018c41007cd1fcf172df833fa183751875bdf"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "manifest.json cdec114751f720edc5620d35ec02def7b54f9ea28b23718de07b17eb99f776df",
+        "readme.txt fa3adccdd7d73e0d36ba4b14be422210155ccc7e5115a305f3bd5a9c3a2464a6",
+        "2/slave.bin 039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+        "2/flash.bin 6c10feec088205512e5f3572cdb018c41007cd1fcf172df833fa183751875bdf"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "PHZ: phz-one.phz, controller 2, main image 524,288 bytes",

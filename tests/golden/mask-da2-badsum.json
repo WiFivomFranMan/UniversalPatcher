@@ -27,9 +27,86 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "mask-da2-badsum.bin ($DA2 (v 1))",
+      "",
+      "Segments:",
+      " ENGINE data                    [0000 - 7FFF], Size: 8000",
+      " MASK: DA",
+      "Checksums:",
+      " ENGINE data Checksum 1: F6F1, Calculated: F66F [Fail] Checksum2: 7484E50B [n/a]"
+    ],
+    "chkRange": "fbfc7fe248427af3f39d6ccd239deb66a880fbd81ea416b7fbceb288a53db644",
+    "chkSize": "a0ab759b9e5e918ba70ddbb6fe145e1a6edad0c6493ddd4b24407d67ba92760f",
+    "chkCS1": "c13a0925841ea4796a687784b042339837c39fd7e87b4d867894ac36bde6d557",
+    "chkCS2": "c82aa1bce7a1a4e2097d9cb14105f79df5cdf273f15a082e635b84ca10ba9e90"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "1cca70b9075a6f93a5ff59b2c0b02ea137e4e88175d493a20c1accd02622122d"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "078ddcab16d462ddda818a9fa9a3b4ad55b4eda06bff0978a0fd601860609e4f"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "8e06640f1ccf6677a6c49f80d08cf5150abe06d8f449bab31972f54eccafd014"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 6a3d1b198c5e08dd47ee7f60ba35df040c3d856e0d48a731b604c32867ed03bb",
+        "readme.txt 47fa36fef556f3001c86789c5291ab975de4b2e58adc965de9992acaacddba6e",
+        "1/main.bin 078ddcab16d462ddda818a9fa9a3b4ad55b4eda06bff0978a0fd601860609e4f"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "1cca70b9075a6f93a5ff59b2c0b02ea137e4e88175d493a20c1accd02622122d"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: $DA2-platform.xml [OK]",

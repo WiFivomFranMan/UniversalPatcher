@@ -49,9 +49,93 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "v6-98-05-txt.bin (V6-98-05 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:   9352613                    [0000 - 7FFFD], Size: 7FFFE",
+      " EEPROM_data PN:  12577659                    [6000 - 7FFF], Size: 2000",
+      " vin: SYNTHETIC02896202",
+      " trace: JES5FRWGWV",
+      " PCM1: 12577659",
+      " PCM2: 12573785",
+      " seed: B94E",
+      " key: FFFD",
+      "Checksums:",
+      " OS          Checksum 1: EF570C28 [OK] Checksum2: 00002170 [n/a]",
+      " EEPROM_data "
+    ],
+    "chkRange": "0d71e8aa765facc63b99da5c1bdaf9a0a35f4854317f43f9cff802a7d3b04bba",
+    "chkSize": "1943757f135ba0a1efafde6fd585f60c387dc87460cc522da78d7d48ff37c4b8",
+    "chkCS1": "71796f9ca255a86744febf2cae269293fc16b8c4d4d0c50ac29ab2d6b7e02d7a",
+    "chkCS2": "0a664c736239f1cb3b08343c33f23bbcbd18bb84f2431cba2d74bdf61f6cdca1"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "b4c18533a353d647f839340a910cf53953bfde2701e7b55800277a66046db1df"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "b4c18533a353d647f839340a910cf53953bfde2701e7b55800277a66046db1df"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "7b5fc8c87f0743886fb110051e4c5239131b5d9a2f43dff660ebfba5b51e9c16"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 9352613, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 7de06568bde4321a19f67d31becebd6deba5c8fbb02237e749032b6ad3804b0d",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin b4c18533a353d647f839340a910cf53953bfde2701e7b55800277a66046db1df"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "b4c18533a353d647f839340a910cf53953bfde2701e7b55800277a66046db1df"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: V6-98-05-platform.xml [OK]",

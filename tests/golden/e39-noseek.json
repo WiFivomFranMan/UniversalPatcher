@@ -225,9 +225,107 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e39-noseek.bin (e39 (v 3))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12605609, Ver:   DG, Nr: 99 [10000 - 1BFFF], Size: C000",
+      " OS          PN:  12640741, Ver:   YX, Nr: 1  [C0000 - 1400FF], Size: 80100",
+      " System      PN:  12557038, Ver:   TN, Nr: 3  [4000 - 421F], Size: 220",
+      " Fuel        PN:  12521916, Ver:   TT, Nr: 4  [4220 - 44BF], Size: 2A0",
+      " Speedo      PN:  12573830, Ver:   CB, Nr: 5  [44C0 - 51AF], Size: CF0",
+      " EngineDiag  PN:  12585621, Ver:   DW, Nr: 6  [51B0 - 568F], Size: 4E0",
+      " Engine      PN:  12565287, Ver:   VL, Nr: 9  [5690 - 595F], Size: 2D0",
+      " EEPROM_DATA PN:  51896650, Ver: JZEU         [0000 - 3FFF], Size: 4000",
+      " Vin: SYNTHETIC54452209",
+      " Serial: 4JJZEUF8GUMSAKNY",
+      " trace code: CGE5C8AG",
+      " PCM: 27DMDEHRTJV6R3Y6568UU2S4AX9BVXVM85TYBP08XSJGWHMG",
+      " PCMid2: XFHAPUA76S3WUAD",
+      "Checksums:",
+      " BootBlock   Checksum 1: AE57 [OK] Checksum 2: 54F9 [OK] [n/a]",
+      " OS          Checksum 1: F03A [OK] Checksum 2: D31C [OK] [n/a]",
+      " System      Checksum 1: 91BC [OK] Checksum 2: 6E34 [OK] [n/a]",
+      " Fuel        Checksum 1: E5CA [OK] Checksum 2: 534F [OK] [n/a]",
+      " Speedo      Checksum 1: 2C3D [OK] Checksum 2: 1D30 [OK] [n/a]",
+      " EngineDiag  Checksum 1: FD67 [OK] Checksum 2: CEB8 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FF5FBA77, Calculated:  [Fail] Checksum 2:FF4EF422, Calculated:  [Fail] ",
+      " ENG extra2  Checksum 1: FE9A903B, Calculated:  [Fail] ",
+      " Engine      Checksum 1: 255A [OK] Checksum 2: 4E4D [OK] [n/a]",
+      " EEPROM_DATA "
+    ],
+    "chkRange": "11669edc73f2012901ef7e6582a8342ef035defcf5604bb20bcfa57fdf5d684c",
+    "chkSize": "25f6ca0ccd9961e02172ae3ecb84516fd02d5882ed679a64713600776915c920",
+    "chkCS1": "5e3f62aaf9abe49292496ce2fe983c43895f1c6145795585d668d274c0cc2193",
+    "chkCS2": "664468e9420dc5a2bae6701bb2f56871b45900b8977cb8b550f744d3a2dcc83b"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "a205e6f7e38066323b6ee239a9c42e4d779ac709fb4a9605f8a6f5d46d008589"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "f554110f715c931042fa93e66f602aa4f6c182995bb0c7a22be52b57cb148108"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "9dec844033be56f0b7b8d90b16535afb511eadf293e37e1628bf5feb40e575df"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12640741 12557038 12521916 12573830 12585621 12565287, image: complete flash",
+        "Warning: .cal image layout for config 'e39' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 3e9f191f9ae2c787344b5a5de5f7518bd93257db0973ac7c1da6d4d06f474217",
+        "readme.txt 8c39a1769d8e11d530303e3e7f6efc36a9b8526534ef671995ce425498dc5cff",
+        "1/main.bin f554110f715c931042fa93e66f602aa4f6c182995bb0c7a22be52b57cb148108"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "a205e6f7e38066323b6ee239a9c42e4d779ac709fb4a9605f8a6f5d46d008589"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e39-platform.xml [OK]",

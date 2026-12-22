@@ -5,9 +5,81 @@
   "configFile": "",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "phz-badhash.phz"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "!ArgumentNullException"
+  },
+  "saves": {
+    "bin": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Value cannot be null.",
+        "Parameter name: bytes"
+      ]
+    },
+    "cal": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Object reference not set to an instance of an object."
+      ]
+    },
+    "phz": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Object reference not set to an instance of an object."
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "manifest.json b13ea7abda08a89e262db988cec5514ac0cf2c0f362c6a3fdc7dd7d0cc51a898",
+        "readme.txt fa3adccdd7d73e0d36ba4b14be422210155ccc7e5115a305f3bd5a9c3a2464a6",
+        "2/slave.bin 039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+        "2/flash.bin 6c10feec088205512e5f3572cdb018c41007cd1fcf172df833fa183751875bdf"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "",
+        "Object reference not set to an instance of an object."
+      ]
+    }
   },
   "log": [
     "phz-badhash.phz: 2/flash.bin failed its SHA-256 check - the file is corrupt or altered.",

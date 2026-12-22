@@ -49,9 +49,90 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "l4-98-good.bin (L4-98 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12605823, Ver: FTBZPTHT         [0000 - 7FFFF], Size: 80000",
+      " Eeprom_data PN:  12519166                    [4000 - 5FFF], Size: 2000",
+      " Vin: SYNTHETIC38096705",
+      " Serial: UJFKCZCYCN",
+      " Pcm: 12519166",
+      "Checksums:",
+      " OS          Checksum 1: 9EEA [OK] Checksum2: B44B [n/a]",
+      " Eeprom_data "
+    ],
+    "chkRange": "e64a9cc3fd556d20e2cfdaad254b94b2ea4e5e6a84b439eb20505cb28194c032",
+    "chkSize": "da62800f8926f51c1855b841caeb27b686b68c978fe6bd56431621713b19a3a2",
+    "chkCS1": "7c059cdaed3e61cbac6e7927657046b653912edb0a6bcd7e328a33ec405d87b5",
+    "chkCS2": "8d8d7eaf6b6648a826049e151afc679f97917e4fc6207fd8ca3e631da9f23047"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "5b8d39883af897f43c952b73e7c4ee50b9e98423eb59d6efb8acc58f4334b5f5"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "5b8d39883af897f43c952b73e7c4ee50b9e98423eb59d6efb8acc58f4334b5f5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "eb45c9c601480768138c3f101d9b25f5a58531c4bcce3f3f7471d2c3d755e2b9"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12605823, image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json ef35e05548ef6d43f00b5da03bbf4c970ce86ee63e62354639b47154c8d915ce",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin 5b8d39883af897f43c952b73e7c4ee50b9e98423eb59d6efb8acc58f4334b5f5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "5b8d39883af897f43c952b73e7c4ee50b9e98423eb59d6efb8acc58f4334b5f5"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: L4-98-platform.xml [OK]",

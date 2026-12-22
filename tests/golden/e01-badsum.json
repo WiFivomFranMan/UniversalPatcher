@@ -247,9 +247,103 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e01-badsum.bin (e01 (v 1))",
+      "",
+      "Segments:",
+      " BootBlock   PN:  12646065, Ver:   NY, Nr: 99 [30000 - 1855FF], Size: 155600",
+      " OS          PN:  12635034, Ver:   WE, Nr: 1  [200000 - 3555FF, 0000 - 12BF], Size: 1568C0",
+      " System      PN:  12583445, Ver:   TW, Nr: 4  [12C0 - 312F], Size: 1E70",
+      " Fuel        PN:  12508117, Ver:   UV, Nr: 5  [3130 - 4A1F], Size: 18F0",
+      " Speedo      PN:  12603290, Ver:   JZ, Nr: 6  [4A20 - 649F], Size: 1A80",
+      " Engine      PN:  12537313, Ver:   UR, Nr: 7  [64A0 - 840F], Size: 1F70",
+      " EngineDiag  PN:  12556108, Ver:   JH, Nr: 8  [8410 - 9CCF], Size: 18C0",
+      " EngineOper  PN:  12604479, Ver:   EH, Nr: 11 [9CD0 - AAAF], Size: DE0",
+      "Checksums:",
+      " BootBlock   Checksum 1: DC32 [OK] Checksum 2: 36F7 [OK] [n/a]",
+      " OS          Checksum 1: 6404, Calculated: CA96 [Fail] Checksum 2:08EC, Calculated: D2EC [Fail] [n/a]",
+      " SYSSPD ext  Checksum 1: FF18966D [OK] Checksum 2: FE763492 [OK] ",
+      " System      Checksum 1: C9BA [OK] Checksum 2: 4C52 [OK] [n/a]",
+      " Fuel        Checksum 1: 9210 [OK] Checksum 2: 1BEA [OK] [n/a]",
+      " Speedo      Checksum 1: 5047 [OK] Checksum 2: 5C38 [OK] [n/a]",
+      " Engine      Checksum 1: 3618 [OK] Checksum 2: 6579 [OK] [n/a]",
+      " EngineDiag  Checksum 1: A40C [OK] Checksum 2: 53D1 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FEBC10F5 [OK] Checksum 2: FE966D16 [OK] ",
+      " ENG extra2  Checksum 1: FF1FDA50 [OK] ",
+      " EngineOper  Checksum 1: 9E8C, Calculated: 9EB8 [Fail] Checksum 2:71C6, Calculated: 71F2 [Fail] [n/a]"
+    ],
+    "chkRange": "4458a7c439485362bee0a3a3540463dc611990bc947b3d5a598195eb976850b4",
+    "chkSize": "977f9b7b69c2b5706cfe6642f2d6368d95b55a5ec77c48e57bd628e7bdbb7562",
+    "chkCS1": "3026e465236cca152232b1215794e14bd5634b01371e88e65eb1caca2e060007",
+    "chkCS2": "9cc391aaf5d4a08877d7191a276f6ec350ec8b3fd39a09abe2ef9fb97df5f42f"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "fb53007999fec2ba77246b1394df831f36d5e483620465aaf79c44e3ad1b081e"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "e56a89d72911df369a1a8c4fe22b17fa0cc41d7c49fa053a6dceb3ecebd42945"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "521101672544a655a510fbfb45703336d86f3c9a475f17b9cb20118ac0babcb0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12635034 12583445 12508117 12603290 12537313 12556108 12604479, image: complete flash",
+        "Warning: .cal image layout for config 'e01' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json dc14f0420fc1b27274237a411a6393d62058370929581e3e58f1c6fabd438354",
+        "readme.txt 3acb03a58cc1243213e9c834474095bcaeb5ddaf73da19c8520302edcd7023c3",
+        "1/main.bin e56a89d72911df369a1a8c4fe22b17fa0cc41d7c49fa053a6dceb3ecebd42945"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "fb53007999fec2ba77246b1394df831f36d5e483620465aaf79c44e3ad1b081e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e01-platform.xml [OK]",

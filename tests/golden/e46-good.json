@@ -203,9 +203,99 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e46-good.bin (e46 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12513297, Ver:   SU, Nr: 1  [40000 - 1955FF], Size: 155600",
+      " System      PN:  12546470, Ver:   XR, Nr: 3  [0000 - 1D7F], Size: 1D80",
+      " Fuel        PN:  12509677, Ver:   TR, Nr: 4  [1D80 - 33FF], Size: 1680",
+      " Speedo      PN:  12528744, Ver:   TU, Nr: 6  [3400 - 45DF], Size: 11E0",
+      " EngineDiag  PN:  12589140, Ver:   UY, Nr: 7  [45E0 - 558F], Size: FB0",
+      " Engine      PN:  12553138, Ver:   KT, Nr: 9  [5590 - 65FF], Size: 1070",
+      "Checksums:",
+      " OS          Checksum 1: 5B28 [OK] Checksum 2: C6B5 [OK] [n/a]",
+      " SYS extra   Checksum 1: FF2F1DC8 [OK] ",
+      " System      Checksum 1: 5AA8 [OK] Checksum 2: 3CEF [OK] [n/a]",
+      " Fuel        Checksum 1: 0302 [OK] Checksum 2: 4957 [OK] [n/a]",
+      " SPEEDO extra Checksum 1: FF523392 [OK] ",
+      " Speedo      Checksum 1: 1536 [OK] Checksum 2: 90BF [OK] [n/a]",
+      " EngineDiag  Checksum 1: AC98 [OK] Checksum 2: 00C2 [OK] [n/a]",
+      " ENG extra   Checksum 1: FE6A6012 [OK] ",
+      " Engine      Checksum 1: 389D [OK] Checksum 2: 1794 [OK] [n/a]"
+    ],
+    "chkRange": "11b5b0c8c44872f51f7034f505d153570183372c9b9974520bcc2e0b6b91c270",
+    "chkSize": "9d3586252f4e922089a6cc3762676131039581d37e3fb5fc27a4c970c730ea24",
+    "chkCS1": "cc468b53a5f63c69b61211d51a837039c8f3d2591e6d09179f8985fde4c0f3d5",
+    "chkCS2": "fb7318ff914e50a24d12e462a1ba6b9ab45d66ad8c6e4545bf79c45cc584a574"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "fe66814cfb46d5a120f8ee92805fa3beb9fd5e09a26b025a8347d6450d8c692a"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "fe66814cfb46d5a120f8ee92805fa3beb9fd5e09a26b025a8347d6450d8c692a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "cc1061bdcb68f041ed71367867a23492a7a2f1f7471e9432dabc458a733054ee"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12513297 12546470 12509677 12528744 12589140 12553138, image: complete flash",
+        "Warning: .cal image layout for config 'e46' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json aeacf0c4c201e20b83dff2591d210dfe28eb6c81f6694e73f37c42c109fc203e",
+        "readme.txt 3acb03a58cc1243213e9c834474095bcaeb5ddaf73da19c8520302edcd7023c3",
+        "1/main.bin fe66814cfb46d5a120f8ee92805fa3beb9fd5e09a26b025a8347d6450d8c692a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "fe66814cfb46d5a120f8ee92805fa3beb9fd5e09a26b025a8347d6450d8c692a"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e46-platform.xml [OK]",

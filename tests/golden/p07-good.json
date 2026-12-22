@@ -93,9 +93,99 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p07-good.bin (p07 (v 1))",
+      "",
+      "Segments:",
+      " Boot        PN:  12641854, Ver:   NB, Nr: 0  [0000 - 3FFF], Size: 4000",
+      " OS          PN:  12611403, Ver:   LZ, Nr: 1  [8000 - 32AFF, 32B00 - 32FEF, 32FF0 - 3332F], Size: 2B330",
+      " Calibration PN:  12598771, Ver:   RJ, Nr: 3  [33330 - 3366F], Size: 340",
+      " eeprom                         [4000 - 5FFF], Size: 2000",
+      " Vin: SYNTHETIC21939341",
+      " Bcc: 82WH",
+      " Serial: Y60YWY2XMK36U92C",
+      " Hardware1: 12607745",
+      " Hardware2: 12513496",
+      " Seed: E7A0",
+      " Key: BEFC",
+      "Checksums:",
+      " Boot        Checksum 1: 3CDC [OK] Checksum 2: 4956 [OK] [n/a]",
+      " OS          Checksum 1: 0EE3 [OK] Checksum 2: E43A [OK] [modded/R]",
+      " Calibration Checksum 1: 1DC5 [OK] Checksum 2: B9D1 [OK] [n/a]",
+      " eeprom      "
+    ],
+    "chkRange": "f7e457eae23766272bf3e3a948715f2fe2dde97b9b4d3882138d0573f7a11617",
+    "chkSize": "5433fff5edf38738bded474296886760a93504cb686f5cae93a88dde53399309",
+    "chkCS1": "2e99bc91a4f702fdcae03246265a7b63e81341db4e660c03084e8a2c91b56b20",
+    "chkCS2": "1ae4f9ab3f00e253e3530ae7c42b23ebbb7518d489ec34b3c20a65041772a44b"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "98266c1190f0e85fa3d92a00f7273c2a4b1430c44f5a770684e5b03d32b3c4bd"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "98266c1190f0e85fa3d92a00f7273c2a4b1430c44f5a770684e5b03d32b3c4bd"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "53219179aa95e165c64230f79ecac2864d43418552d5cb832fc71fb8b7da8c8b"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12611403 12598771, image: complete flash",
+        "Warning: .cal image layout for config 'p07' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 268b91924fb18ce028549681b68a8cd92f7858fb2733fcc81ba639795a4dffdc",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 98266c1190f0e85fa3d92a00f7273c2a4b1430c44f5a770684e5b03d32b3c4bd"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "98266c1190f0e85fa3d92a00f7273c2a4b1430c44f5a770684e5b03d32b3c4bd"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: p07-platform.xml [OK]",

@@ -203,9 +203,110 @@
       "eepromKey": " Seed: 3723, Bin Key 7016 [OK]"
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p01-p59-stock.bin (P01-P59 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN:  12560546, Ver:   US, Nr: 1  [0000 - 04FF, 0500 - 3FFF, 20000 - 7FFFD], Size: 63FFE",
+      " EngineCal   PN:   9351549, Ver:   BE, Nr: 2  [8000 - 836F], Size: 370",
+      " EngineDiag  PN:  15064134, Ver:   FM, Nr: 3  [8370 - 86AF], Size: 340",
+      " TransCal    PN:  12606270, Ver:   AA, Nr: 4  [86B0 - 88BF], Size: 210",
+      " TransDiag   PN:  12606286, Ver:   AA, Nr: 5  [88C0 - 8C9F], Size: 3E0",
+      " Fuel       No valid version",
+      " PN:  10393812, Ver:   ?A, Nr: 6  [8CA0 - 901F], Size: 380",
+      " System      PN:  10393813, Ver:   AA, Nr: 7  [9020 - 925F], Size: 240",
+      " Speedometer PN:  12532666, Ver:   VY, Nr: 8  [9260 - 94FF], Size: 2A0",
+      " Eeprom_data PN:   9386841, Ver: UTZP         [4000 - 7FFF], Size: 4000",
+      " Hardware           9386841",
+      " Serial             W2WF17HMAZ4Y",
+      " Id                 9387867",
+      " Id2                9387314",
+      " Broadcast          UTZP",
+      " VIN                SYNTHETIC29366270",
+      "",
+      "Checksums:",
+      " OS          Checksum 1: 2BC7 [OK] Checksum2: 1033 [n/a]",
+      " EngineCal   Checksum 1: CFF6 [OK] Checksum2: 506E [stock]",
+      " EngineDiag  Checksum 1: 0491 [OK] Checksum2: 2318 [modded]",
+      " TransCal    Checksum 1: 9C83 [OK] Checksum2: 0A0D [stock]",
+      " TransDiag   Checksum 1: BABC [OK] Checksum2: 482F [modded/R]",
+      " Fuel        Checksum 1: 0C51 [OK] Checksum2: B1FENo valid version",
+      " [modded/R]",
+      " System      Checksum 1: 4A32 [OK] Checksum2: 5891 [modded/R]",
+      " Speedometer Checksum 1: F7DA [OK] Checksum2: 2134 [n/a]",
+      " Eeprom_data Seed: 3723, Bin Key 7016 [OK] "
+    ],
+    "chkRange": "a8f415980671a7a120e73883397579430fb8a176b055beb87fd84651b9ab5b2e",
+    "chkSize": "98d5a58be6f78d54819d4d78fd119b407b0dcd274650ebb947410cada02944ad",
+    "chkCS1": "ec3ca8e9bd4ac84974bbdece00c096e3f6d2560dcd56e4eedc5889d6e8fae14c",
+    "chkCS2": "f55b73b2f395ded036f216d2b005ee657247b4cd74f2680123855fef7301aa33"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "7117043d69a542e71ab00f32d716123795f6f10b00e680f5334a81c6c389a5a0"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "7117043d69a542e71ab00f32d716123795f6f10b00e680f5334a81c6c389a5a0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "3c53ceb3652e885322ce4ccf63cf748a45b84250963c05f68d7bd7c97489a240"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12560546 9351549 15064134 12606270 12606286 10393812 10393813 12532666, image: P01/P59/P08 order, VIN block 4000-7FFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 8043ca9c1bebd15159297868811b3b0ca5e938d38017cc29a412462a30437ab2",
+        "readme.txt 0be8182992a8c15a637ba378b88c3623c7ffb19ab4636d3cdaca608f77135b50",
+        "1/main.bin 7117043d69a542e71ab00f32d716123795f6f10b00e680f5334a81c6c389a5a0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "7117043d69a542e71ab00f32d716123795f6f10b00e680f5334a81c6c389a5a0"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: P01-P59-platform.xml [OK]",

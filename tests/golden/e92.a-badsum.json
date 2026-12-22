@@ -225,9 +225,100 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e92.a-badsum.bin (E92.A (v 1))",
+      "",
+      "Segments:",
+      " Boot Block  PN:  12562628, Ver:   KY, Nr: 99 [0000 - AAAFF], Size: AAB00",
+      " OS          PN:  12504466, Ver:   YK, Nr: 1  [C0000 - 16AAFF, AAB00 - AB4DF], Size: AB4E0",
+      " System      PN:  12635882, Ver:   VM, Nr: 4  [AB4E0 - AC5AF], Size: 10D0",
+      " Fuel        PN:  12508861, Ver:   AD, Nr: 5  [AC5B0 - AD52F], Size: F80",
+      " Speedo      PN:  12579740, Ver:   FC, Nr: 6  [AD530 - ADADF], Size: 5B0",
+      " EngineDiag  PN:  12574344, Ver:   EW, Nr: 7  [ADAE0 - ADCEF], Size: 210",
+      " Engine      PN:  12580778, Ver:   BP, Nr: 10 [ADCF0 - AE89F], Size: BB0",
+      "Checksums:",
+      " Boot Block  Checksum 1: 7D52 [OK] Checksum 2: A4FC [OK] ",
+      " OS          Checksum 1: 42B2, Calculated: 99FC [Fail] Checksum 2:B114, Calculated: 8B14 [Fail] [n/a]",
+      " SYSSPD ext  Checksum 1: FF42C45A [OK] Checksum 2: FF3C3F61 [OK] ",
+      " System      Checksum 1: 1BDC [OK] Checksum 2: 1D20 [OK] [n/a]",
+      " Fuel        Checksum 1: 68A8 [OK] Checksum 2: 8537 [OK] [n/a]",
+      " Speedo      Checksum 1: 2053 [OK] Checksum 2: D9F1 [OK] [n/a]",
+      " EngineDiag  Checksum 1: 1BD3 [OK] Checksum 2: 6F14 [OK] [n/a]",
+      " ENG extra 1 Checksum 1: FF119E17 [OK] Checksum 2: FEA6E843 [OK] ",
+      " ENG extra 2 Checksum 1: FED53DA1 [OK] ",
+      " Engine      Checksum 1: 7EBA, Calculated: 7E8E [Fail] Checksum 2:11D4, Calculated: 11A8 [Fail] [n/a]"
+    ],
+    "chkRange": "9a129fdd85330a1627389a493345e5b1f4cff5e7f85e6fbcbf684334c3c2b8d6",
+    "chkSize": "2fa2c2b3b56ebffe2f6d75e4698e911a649e92db8cfe4632b9dfc83873c17e52",
+    "chkCS1": "87e4411e1d0c96f1697eab7d550831b1fdf89841513b13a9fe100a3ca057a1e8",
+    "chkCS2": "95ecdc4a5e8e83a0c8cd9f27bcca9cac347eff3d18f3a4bc0285721497ee7e09"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "7a3dfc90ba7d6df31477b1d2f02746ab4d5c48b2714638458a5568592f383d82"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "2657d272b3577502d87b4afe6ac26ca43180768e0273ed95554efd4d3a7c3aaa"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "c56c15c83c564764c69df877b45cc446a42568e4a6e7478f0188a6719a6e52c2"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12504466 12635882 12508861 12579740 12574344 12580778, image: flash 40000-3FFFFF, 0-3FFFF not included"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 786aa8552be75321bc11b3bfbe4b7739ee0d2c9976b459a99e87ba48d7181b50",
+        "readme.txt f23d84c244bf18bd199d623536191fccb849984eb37182630ef032a3a70b2678",
+        "1/main.bin 2657d272b3577502d87b4afe6ac26ca43180768e0273ed95554efd4d3a7c3aaa"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "7a3dfc90ba7d6df31477b1d2f02746ab4d5c48b2714638458a5568592f383d82"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Reading Platform config: e92.a-platform.xml [OK]",

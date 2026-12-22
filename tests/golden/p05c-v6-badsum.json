@@ -71,9 +71,94 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "p05c-v6-badsum.bin (p05c-v6 (v 1))",
+      "",
+      "Segments:",
+      " OS          PN: 595628087, Ver:   YE, Nr: 1  [20000 - 4AAFF, 0000 - 048F], Size: 2AF90",
+      " EngineCal   PN:  12561013, Ver:   BA, Nr: 2  [8000 - 1FFFF], Size: 18000",
+      " Eeprom_data PN:  12518979                    [6000 - 7FFF], Size: 2000",
+      " Pcm: 12518979",
+      " VIN: SYNTHETIC51369332",
+      " Serial: MYNUSZJNPL",
+      " BCC: XNHW",
+      "Checksums:",
+      " OS          Checksum 1: 644C [OK] Checksum2: 04BF [n/a]",
+      " EngineCal   Checksum 1: D7BD, Calculated: 2189 [Fail] Checksum2: F692 [n/a]",
+      " Eeprom_data "
+    ],
+    "chkRange": "8e802c39986d4ff9c7f26e0d6b5207760316ab3417b4a58562eedec7a0bb468a",
+    "chkSize": "f77d4fd7ba3988da37a33f79b695d0ca2b7aa06f72e3664f2cc3ab50cf7f0bb8",
+    "chkCS1": "bade8596d947c0c80cbb13419b39a55c376bc55e3437d0647ebf7bac995055e0",
+    "chkCS2": "d8af414402ab47d630bc8f7d480f7813351b5f1b5bdb1747b3b6e405fe495257"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "7e11f5f94d092b9bb83ccdaba51228f22a8747e99d03a67074add79920645b55"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "9c060e53e5bf17a4e81d436c26e1a2e041856300d57e95eef5ce2657d1a6edfa"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "21f9ed8923b5142bc2c3855a01f25d84bd719b19f244e9bdd86f3844168c733e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 595628087 12561013, image: complete flash",
+        "Warning: .cal image layout for config 'p05c-v6' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 86ef835755c8e2a6cec629afbfbd48ff54d22a1e8a9aa9704297402bcca5594e",
+        "readme.txt 42ec00ad701a1c631adb7933b0f9519c4d582ae59d9d6f58df9778c5bd35befa",
+        "1/main.bin 9c060e53e5bf17a4e81d436c26e1a2e041856300d57e95eef5ce2657d1a6edfa"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "7e11f5f94d092b9bb83ccdaba51228f22a8747e99d03a67074add79920645b55"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: p05c-v6-platform.xml [OK]",

@@ -45,6 +45,14 @@ namespace UniversalPatcher
                 return 1;
         }
 
+#if CROSSPLATFORM
+        /// <summary>False when the check word is not there, for example in a bin without the eeprom area</summary>
+        public static bool HasData(byte[] buf)
+        {
+            return GetVINAddr(buf) != 1;
+        }
+#endif
+
         public static uint GetModelFromEeprom(byte[] buf)
         {
             uint offset = 0;

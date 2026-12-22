@@ -4,9 +4,80 @@
   "configFile": "Unknown",
   "os": "Unknown",
   "segments": [],
+  "info": {
+    "all": [
+      "",
+      "unknown-tiny-16b.bin"
+    ],
+    "chkRange": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkSize": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS1": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612",
+    "chkCS2": "cb6879da23f94d1ce77f78830b1e03a3b441bcaeb36e47e04fa33ea1c6729612"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "9ef4819b97541afc21cb882811e15e566531dc74dc7dc12d1f685aec24859315"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "9ef4819b97541afc21cb882811e15e566531dc74dc7dc12d1f685aec24859315"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "1d2e4d138e60ba170e2a0c01050f22a8697b871d1f78d7fea0af32d5f08f9adc"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N , image: complete flash"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json 77dba0ba83c07a8df72b5f4284ff7000e3d6cb248c41c627cfedf39740ba65d5",
+        "readme.txt 3cd399bf7f03863c498cf861cbaf24626a5e4326ca7a05c84a24400a0341993a",
+        "1/main.bin 9ef4819b97541afc21cb882811e15e566531dc74dc7dc12d1f685aec24859315"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "9ef4819b97541afc21cb882811e15e566531dc74dc7dc12d1f685aec24859315"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Autodetect, line #: Index was outside the bounds of the array.",

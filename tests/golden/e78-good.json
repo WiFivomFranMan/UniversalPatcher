@@ -225,9 +225,108 @@
       "eepromKey": ""
     }
   ],
+  "info": {
+    "all": [
+      "",
+      "e78-good.bin (e78 (v 2))",
+      "",
+      "Segments:",
+      " Boot Block  PN:  12601129, Ver:   HT, Nr: 99 [10000 - 1BFFF], Size: C000",
+      " OS          PN:  12588201, Ver:   TF, Nr: 1  [80000 - 1000FF], Size: 80100",
+      " System      PN:  12630276, Ver:   DF, Nr: 3  [4000 - 44BF], Size: 4C0",
+      " Fuel        PN:  12579285, Ver:   RD, Nr: 4  [44C0 - 46FF], Size: 240",
+      " Speedo      PN:  12565800, Ver:   AX, Nr: 5  [4700 - 522F], Size: B30",
+      " EngineDiag  PN:  12642811, Ver:   BR, Nr: 6  [5230 - 5D5F], Size: B30",
+      " EngineOper  PN:  12544432, Ver:   RA, Nr: 9  [5D60 - 687F], Size: B20",
+      " EEPROM_data                    [1C000 - 1FFFF], Size: 4000",
+      " vin: SYNTHETIC35360127",
+      " PCM: 12564015",
+      " trace: ZJHZN5ELW09ZTB",
+      " serial: 997U118MGP50HHN7",
+      " Toolserial: FHYHPNABCK",
+      " Programdate: 00BF28E2",
+      "Checksums:",
+      " Boot Block  Checksum 1: AA72 [OK] Checksum 2: 7ED4 [OK] [modded/R]",
+      " OS          Checksum 1: 9757 [OK] Checksum 2: 8783 [OK] [n/a]",
+      " System      Checksum 1: 8A27 [OK] Checksum 2: FE98 [OK] [n/a]",
+      " Fuel        Checksum 1: 17F8 [OK] Checksum 2: C17D [OK] [n/a]",
+      " Speedo      Checksum 1: 0F03 [OK] Checksum 2: E499 [OK] [n/a]",
+      " EngineDiag  Checksum 1: 3B77 [OK] Checksum 2: F116 [OK] [n/a]",
+      " ENG extra1  Checksum 1: FF388FA0 [OK] Checksum 2: FD9DC225 [OK] ",
+      " ENG extra2  Checksum 1: FEB4BC36 [OK] ",
+      " EngineOper  Checksum 1: F781 [OK] Checksum 2: 985C [OK] [n/a]",
+      " EEPROM_data "
+    ],
+    "chkRange": "2359547f8d19ae1423353c2070ef435a387a1e461f5fab9457c2eab7be64efb8",
+    "chkSize": "72ca29cf17c6f838329f6db0cce2c248a8aaec235c94bb48753be82b068a7b82",
+    "chkCS1": "66e30af009ea431d0ceb88d4a591e8566801d7115fb98277554e18aad83a9bd9",
+    "chkCS2": "3ae9cc89012534f89eda3414a35f8ed5d1d58e7c7109f953e2142acde8c1a2f0"
+  },
   "fixed": {
     "needFix": false,
     "sha256": "61a15e2418ffba5a2d08ab122dcb28707db3095f7be911d3cbc1b13e32465b2e"
+  },
+  "saves": {
+    "bin": {
+      "file": [
+        "61a15e2418ffba5a2d08ab122dcb28707db3095f7be911d3cbc1b13e32465b2e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "cal": {
+      "file": [
+        "782f22f599d5a080c63f88a203095e1826ff4444ed5f8491d68780edb11f006e"
+      ],
+      "isTarget": true,
+      "modified": true,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "New .cal header: VIN , PCM (unknown), P/N 12588201 12630276 12579285 12565800 12642811 12544432, image: complete flash",
+        "Warning: .cal image layout for config 'e78' is unknown, complete flash written"
+      ]
+    },
+    "phz": {
+      "file": [
+        "manifest.json afbdc8dd1c3da42d8f22ef20b642a562f61963650e94f7381ea34e480735752b",
+        "readme.txt 8c39a1769d8e11d530303e3e7f6efc36a9b8526534ef671995ce425498dc5cff",
+        "1/main.bin 61a15e2418ffba5a2d08ab122dcb28707db3095f7be911d3cbc1b13e32465b2e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled"
+      ]
+    },
+    "tun": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .tun is possible only for a file opened from a .tun. Save as .bin instead."
+      ]
+    },
+    "ols": {
+      "isTarget": false,
+      "modified": false,
+      "log": [
+        "Warning! Automatic checksum fix is disabled",
+        "",
+        "Saving as .ols is not supported. Save as .bin instead."
+      ]
+    },
+    "inPlace": {
+      "file": [
+        "61a15e2418ffba5a2d08ab122dcb28707db3095f7be911d3cbc1b13e32465b2e"
+      ],
+      "isTarget": true,
+      "modified": false,
+      "log": []
+    }
   },
   "log": [
     "Creating Platform config: e78-platform.xml [OK]",

@@ -1,2 +1,2 @@
 # Bash cannot run scripts with Windows line endings.
-/tools/build.sh text eol=lf
+/tools/*.sh text eol=lf

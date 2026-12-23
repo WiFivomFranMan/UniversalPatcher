@@ -191,7 +191,8 @@ public sealed class WindowTests(EngineFixture engine) : WindowTest(engine)
     [AvaloniaTheory]
     [InlineData("e83a-truncated")]
     [InlineData("e83b-truncated")]
-    public async Task Log_of_a_damaged_file_has_each_error_as_often_as_the_original(string name)
+    [InlineData("p01-p59-stock")]   // "No valid version" is logged whenever that value is read.
+    public async Task Log_of_an_opened_file_has_each_line_as_often_as_the_original(string name)
     {
         using var bin = engine.OpenSynthetic(name);
         var original = SegmentTests.Recorded(name);
@@ -204,7 +205,8 @@ public sealed class WindowTests(EngineFixture engine) : WindowTest(engine)
         await window.ViewModel.OpenAsync(bin.Path);
         Dispatcher.UIThread.RunJobs();
         var got = SegmentTests.NormaliseLog(Find<LogView>(window, "LogText").Document.Text[start..], engine.DataFolder).Where(l => l.Trim() != "").ToList();
-        Assert.Empty(want.Concat(got).Distinct().Where(l => want.Count(w => w == l) != got.Count(g => g == l))
+        // The platform's config is created the first time and read after that.
+        Assert.Empty(want.Concat(got).Distinct().Where(l => !l.Contains(" Platform config: ")).Where(l => want.Count(w => w == l) != got.Count(g => g == l))
             .Select(l => $"original {want.Count(w => w == l)} times, new {got.Count(g => g == l)} times: {l}"));
         window.Close();
     }

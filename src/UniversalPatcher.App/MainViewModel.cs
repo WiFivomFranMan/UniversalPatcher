@@ -203,7 +203,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             : report.PlatformFailed ? "The segments could not be listed" : "Not a known file type";
     }
 
-    /// <summary>Reading a damaged file logs an error for every value. The log already has them from opening it.</summary>
+    /// <summary>Reading some values logs a remark each time. The log already has those from the file info text.</summary>
     private BinReport ReportOf(PcmFile pcm)
     {
         quiet = true;

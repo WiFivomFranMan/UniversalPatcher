@@ -521,18 +521,31 @@ public sealed class PatcherWindowTests(EngineFixture engine) : WindowTest(engine
 
         // Stop ends a long search: these are 130,000 places. The click comes as soon as the first ones are shown.
         (bytes.Text, start.Text) = ("00", "0");
-        window.ViewModel.Logged += _ =>
+        void Stop(IReadOnlyList<LogPiece> pieces)
         {
             var stop = Find<Button>(window, "StopSearchButton");
             if (stop.IsVisible)
                 stop.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        };
+        }
+        window.ViewModel.Logged += Stop;
         await Press(window, "SearchAllButton");
+        window.ViewModel.Logged -= Stop;
         Assert.StartsWith("Stopped. Found ", Text(window, "StatusText"));
         Assert.Equal("Stopped", New(ref seen)[^1]);
         // That was only for this search.
         bytes.Text = "4E 75";
         await Press(window, "SearchAllButton");
+        Assert.Equal("Found 3 times.", Text(window, "StatusText"));
+
+        // When the search was through already, "Stop" does not make it an unfinished one.
+        void StopAtTheEnd(object? sender, UPLogger.UPLogString e)
+        {
+            if (e.LogText.Contains("Done"))
+                window.ViewModel.StopSearch();
+        }
+        Helpers.uPLogger.UpLogUpdated += StopAtTheEnd;
+        await Press(window, "SearchAllButton");
+        Helpers.uPLogger.UpLogUpdated -= StopAtTheEnd;
         Assert.Equal("Found 3 times.", Text(window, "StatusText"));
 
         // "Find next" starts anew in another file.

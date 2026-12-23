@@ -34,9 +34,11 @@ namespace UniversalPatcher
             return Find(pcm, bytes, pcm == searched ? (last + 1).ToString("X") : startAddress);
         }
 
-        /// <returns>How many were found until the end of the file, or until <paramref name="stop"/> says so.</returns>
-        public int FindAll(PcmFile pcm, string bytes, string startAddress, Func<bool> stop)
+        /// <param name="stopped">Whether <paramref name="stop"/> ended the search before the end of the file.</param>
+        /// <returns>How many were found until then.</returns>
+        public int FindAll(PcmFile pcm, string bytes, string startAddress, Func<bool> stop, out bool stopped)
         {
+            stopped = false;
             string[] parts = Parse(bytes);
             int found = 0;
             for (uint start = Start(startAddress); !stop(); start = last + 1)
@@ -50,6 +52,7 @@ namespace UniversalPatcher
                 Show(pcm, address, parts.Length);
                 found++;
             }
+            stopped = true;
             Logger("Stopped");
             return found;
         }

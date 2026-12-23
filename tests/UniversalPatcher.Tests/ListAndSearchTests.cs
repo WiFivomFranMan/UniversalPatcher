@@ -65,7 +65,7 @@ public sealed class ListAndSearchTests(EngineFixture engine) : IDisposable
             {
                 "Search" => search.Find(opened.Pcm, s.Bytes, s.Start),
                 "SearchNext" => search.FindNext(opened.Pcm, s.Bytes, s.Start),
-                _ => (uint?)search.FindAll(opened.Pcm, s.Bytes, s.Start, () => false)
+                _ => (uint?)search.FindAll(opened.Pcm, s.Bytes, s.Start, () => false, out bool _)
             };
         List<string> found = SegmentTests.NormaliseLog(opened.Log[start..], engine.DataFolder);
         Assert.True(original.GetProperty("search").GetString() == Hash(found), "The search logs something else than the original:\n" + string.Join("\n", found));

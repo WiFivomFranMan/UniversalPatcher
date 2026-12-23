@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Headless;
+using Avalonia.Input.Platform;
 
 [assembly: AvaloniaTestApplication(typeof(UniversalPatcher.Tests.TestApp))]
 // The engine keeps its state in static fields, as the original does, so tests run one at a time.
@@ -11,7 +12,19 @@ namespace UniversalPatcher.Tests;
 public static class TestApp
 {
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App.App>()
-        .UseSkia().WithInterFont().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        .UseSkia().WithInterFont().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+        .AfterSetup(_ => UseKeysOfThisSystem());
+
+    /// <summary>The test windows know Ctrl+A on every system. A real window on a Mac has Cmd+A, so they get that too.</summary>
+    private static void UseKeysOfThisSystem()
+    {
+        if (!OperatingSystem.IsMacOS())
+            return;
+        // The ones that Avalonia's own Mac windows use. They are not meant for others, so the compiler does not know them.
+        object apple = typeof(PlatformHotkeyConfiguration).GetProperty("Apple")!.GetValue(null)!, keys = Application.Current!.PlatformSettings!.HotkeyConfiguration;
+        foreach (var setting in typeof(PlatformHotkeyConfiguration).GetProperties().Where(p => p.CanWrite))
+            setting.SetValue(keys, setting.GetValue(apple));
+    }
 }
 
 public static class Repo

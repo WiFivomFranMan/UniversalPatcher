@@ -82,8 +82,8 @@ public sealed partial class MainViewModel
         IsSearching = true;
         await RunAsync("Searching…", () =>
         {
-            int found = search.FindAll(Current, SearchBytes, SearchStart, () => stopSearch || stopping);
-            return (stopSearch ? "Stopped. " : "") + (found == 1 ? "Found once." : $"Found {found} times.");
+            int found = search.FindAll(Current, SearchBytes, SearchStart, () => stopSearch || stopping, out bool stopped);
+            return (stopped ? "Stopped. " : "") + (found == 1 ? "Found once." : $"Found {found} times.");
         });
         IsSearching = false;
     }

@@ -19,19 +19,21 @@ case "$(uname -s)" in
   *) echo "Unsupported system: $(uname -s)" >&2; exit 1 ;;
 esac
 
-echo "== Tests ($rid)"
+step() { echo "== $1 [$(date +%H:%M:%S)]"; }
+
+step "Tests ($rid)"
 DOTNET="$DOTNET" bash tools/test.sh
 
-echo "== Roadmap check"
+step "Roadmap check"
 "$DOTNET" run --project tools/Parity -c Release -- selftest | tail -n 1
 "$DOTNET" run --project tools/Parity -c Release -- check
 
-echo "== Publish"
+step "Publish"
 out=artifacts/publish/$rid/UniversalPatcher
 rm -rf "artifacts/publish/$rid"
 "$DOTNET" publish src/UniversalPatcher.App -c Release -r "$rid" --self-contained -o "$out" -v q
 
-echo "== Package"
+step "Package"
 # Packed before the program runs: it creates its working folders next to itself.
 mkdir -p artifacts/packages
 package=artifacts/packages/UniversalPatcher-$rid.tar.gz
@@ -43,7 +45,7 @@ if grep -rlaF -e "$PWD/" -e "$HOME/" -e "$(cygpath -w "$HOME" 2> /dev/null || ec
   exit 1
 fi
 
-echo "== Start the packaged program"
+step "Start the packaged program"
 runner=()
 no_display=
 case "$rid" in
@@ -73,7 +75,7 @@ else
 fi
 echo "$started"
 
-echo "== Finished on $rid"
+step "Finished on $rid"
 echo "Tests and roadmap check: passed"
 echo "Package:                 $package"
 echo "Starting the program:    $started"

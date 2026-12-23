@@ -11,7 +11,7 @@ main() {
   mkdir -p "$work"
   cd "$work"
 
-  echo "== Download ($branch)"
+  echo "== Download ($branch) [$(date +%H:%M:%S)]"
   rm -rf source.new
   mkdir source.new
   curl -fsSL "https://codeload.github.com/WiFivomFranMan/UniversalPatcher/tar.gz/refs/heads/$branch" | tar -xz -C source.new --strip-components 1
@@ -27,7 +27,7 @@ main() {
     DOTNET=
   done
   if [ -z "$DOTNET" ]; then
-    echo "== Install the .NET 10 SDK in $work/dotnet"
+    echo "== Install the .NET 10 SDK in $work/dotnet [$(date +%H:%M:%S)]"
     curl -fsSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
     bash dotnet-install.sh --channel 10.0 --install-dir "$work/dotnet" --no-path > dotnet-install.log 2>&1 || { tail -n 20 dotnet-install.log >&2; exit 1; }
     DOTNET=$work/dotnet/dotnet

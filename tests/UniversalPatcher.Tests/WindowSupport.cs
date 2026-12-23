@@ -78,8 +78,9 @@ public abstract class WindowTest(EngineFixture engine)
     /// <summary>Lets the window work until something is true, as handlers cannot be awaited from outside.</summary>
     protected static async Task Until(Func<bool> done, string what, Func<string>? now = null)
     {
-        for (var end = DateTime.UtcNow.AddSeconds(20); !done(); await Task.Delay(10))
-            Assert.True(DateTime.UtcNow < end, $"Still waiting: {what}. Now: {now?.Invoke()}");
+        int looks = 0;  // Few looks mean that the computer or the window stood still.
+        for (var end = DateTime.UtcNow.AddSeconds(20); !done(); looks++, await Task.Delay(10))
+            Assert.True(DateTime.UtcNow < end, $"Still waiting after {looks} looks: {what}. Now: {now?.Invoke()}");
         Dispatcher.UIThread.RunJobs();
     }
 

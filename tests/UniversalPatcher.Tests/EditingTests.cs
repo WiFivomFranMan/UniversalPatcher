@@ -584,10 +584,19 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         foreach (string file in files)
             File.WriteAllBytes(file, engine.Build("e38-badsum"));
         var window = await ShowAsync();
+        bool asked = false, stayedOpen = false;
+        window.ViewModel.PropertyChanged += (_, _) =>
+        {
+            // Looking at the status every now and then would miss a file that is done quickly.
+            if (asked || !window.ViewModel.Status.StartsWith("File 3 of 60"))
+                return;
+            asked = true;
+            window.Close();
+            stayedOpen = window.IsVisible;
+        };
         var fixing = window.ViewModel.FixFilesAsync(files);
-        await Until(() => window.ViewModel.Status.StartsWith("File 3 of 60"), "the third file is being fixed");
-        window.Close();
-        Assert.True(window.IsVisible);
+        await Until(() => asked, "the third file is being fixed", () => window.ViewModel.Status);
+        Assert.True(stayedOpen);
         await Until(() => !window.IsVisible, "the window closes");
         Assert.True(fixing.IsCompleted);
         int written = files.Count(f => Hash(f) == Original("e38-badsum", "inPlace")), untouched = files.Count(f => File.ReadAllBytes(f).AsSpan().SequenceEqual(engine.Build("e38-badsum")));

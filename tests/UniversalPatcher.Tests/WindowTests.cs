@@ -195,13 +195,17 @@ public sealed class WindowTests(EngineFixture engine) : WindowTest(engine)
     {
         using var bin = engine.OpenSynthetic(name);
         var original = SegmentTests.Recorded(name);
-        var fix = SegmentTests.Lines(original.GetProperty("log"));
-        var want = fix.Concat(SegmentTests.Lines(original.GetProperty("info").GetProperty("all"))).GroupBy(l => l).ToDictionary(g => g.Key, g => g.Count());
-        var window = await ShowAsync(bin.Path);
-        var got = SegmentTests.NormaliseLog(string.Join("\n", LogOf(window)), engine.DataFolder).Where(l => l.Trim() != "").GroupBy(l => l).ToList();
-        Assert.True(got.Count(g => want.ContainsKey(g.Key)) >= 5, string.Join("\n", got.Select(g => g.Key)));
-        // The recording also has what fixing the checksums logs, which comes later here.
-        Assert.All(got.Where(g => want.ContainsKey(g.Key)), g => Assert.True(g.Count() <= want[g.Key], $"{g.Count()} times instead of {want[g.Key]}: {g.Key}"));
+        // The recording goes on with what fixing the checksums logs. Here that only happens when the user asks for it.
+        var want = SegmentTests.Lines(original.GetProperty("log")).TakeWhile(l => l != "Fixing Checksums:")
+            .Concat(SegmentTests.Lines(original.GetProperty("info").GetProperty("all"))).Where(l => l.Trim() != "")
+            .Select(l => l.Replace("frmPatcher, line #: ", "")).ToList();
+        var window = await ShowAsync();
+        int start = Find<LogView>(window, "LogText").Document.TextLength;
+        await window.ViewModel.OpenAsync(bin.Path);
+        Dispatcher.UIThread.RunJobs();
+        var got = SegmentTests.NormaliseLog(Find<LogView>(window, "LogText").Document.Text[start..], engine.DataFolder).Where(l => l.Trim() != "").ToList();
+        Assert.Empty(want.Concat(got).Distinct().Where(l => want.Count(w => w == l) != got.Count(g => g == l))
+            .Select(l => $"original {want.Count(w => w == l)} times, new {got.Count(g => g == l)} times: {l}"));
         window.Close();
     }
 

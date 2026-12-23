@@ -29,8 +29,8 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         Upatcher.AppSettings.DisableAutoFixChecksum = false;
         Upatcher.AppSettings.FileSelectionWindowSize = default;
         Upatcher.LastFolders.Clear();
-        foreach (string file in Directory.GetFiles(Bins))
-            File.Delete(file);
+        // With its subfolders: the tests run in another order on each machine, and must not see each other's files.
+        Directory.Delete(Bins, true);
     }
 
     private string Bins => Directory.CreateDirectory(Path.Combine(engine.DataFolder, "bins")).FullName;

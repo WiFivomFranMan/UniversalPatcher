@@ -5,10 +5,12 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
+using System.Windows.Forms;
 using UniversalPatcher;
 using UniversalPatcher.Testing;
 
@@ -318,6 +320,82 @@ namespace LegacyOracle
                 j.Value(option, Sha256(Encoding.UTF8.GetBytes(string.Join("\n", LogLines(dir, TakeLog()).ToArray()))));
             }
             j.Close("}");
+            if (pcm.buf != null && pcm.buf.Length > 0)
+                WriteWindow(j, frm, pcm, dir);
+        }
+
+        /// <summary>The segment list of the Patcher window as .csv, both ways, and what its custom search writes to the log.</summary>
+        private static void WriteWindow(Json j, FrmPatcher frm, PcmFile pcm, string dir)
+        {
+            //Lists are only filled in once they have a window handle. It is not shown.
+            Control grid = (Control)Member(frm, "dataFileInfo").GetValue(frm);
+            typeof(Control).GetMethod("CreateControl", BindingFlags.Instance | BindingFlags.NonPublic, null, new Type[] { typeof(bool) }, null).Invoke(grid, new object[] { true });
+            Call(frm, "RefreshFileInfo");
+            FileNames.Replace();
+            j.Open("window", "{");
+            j.Value("segments", Upatcher.SegmentList == null ? 0 : Upatcher.SegmentList.Count);
+            foreach (string button in new string[] { "btnSaveCSV", "btnSaveDecCsv" })
+            {
+                FileNames.Next = Path.Combine(dir, "bins", button + ".csv");
+                Capture(() => Call(frm, button + "_Click", null, null));
+                List<string> lines = LogLines(dir, File.ReadAllText(FileNames.Next));
+                j.Value(button, lines.Count + " lines " + Hash(lines));
+                File.Delete(FileNames.Next);
+            }
+            TakeLog();
+            foreach (WindowSearches.Search s in WindowSearches.For(pcm.buf))
+            {
+                ((Control)Member(frm, "txtCustomSearchString").GetValue(frm)).Text = s.Bytes;
+                ((Control)Member(frm, "txtCustomSearchStartAddress").GetValue(frm)).Text = s.Start;
+                Capture(() => Call(frm, "btnCustom" + s.Button + "_Click", null, null));
+            }
+            List<string> found = LogLines(dir, TakeLog());
+            j.Value("search", found.Count + " lines " + Hash(found));
+            j.Close("}");
+        }
+
+        private static string Hash(List<string> lines)
+        {
+            return Sha256(Encoding.UTF8.GetBytes(string.Join("\n", lines.ToArray())));
+        }
+
+        /// <summary>
+        /// Answers Helpers.SelectSaveFile, which would open the "Save as" window of Windows. The machine code of the method is
+        /// replaced by a jump to this one, in this process only, so everything around it is still the original.
+        /// </summary>
+        private static class FileNames
+        {
+            public static string Next;
+            private static bool done;
+
+            [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+            private static string Answer(string filter, string defaultFileName) { return Next; }
+
+            public static void Replace()
+            {
+                if (done)
+                    return;
+                done = true;
+                IntPtr from = Code(typeof(Helpers).GetMethod("SelectSaveFile")), to = Code(typeof(FileNames).GetMethod("Answer", BindingFlags.NonPublic | BindingFlags.Static));
+                uint old;
+                if (IntPtr.Size != 4 || !VirtualProtect(from, (UIntPtr)5, 0x40, out old))
+                    throw new Exception("SelectSaveFile could not be replaced");
+                Marshal.WriteByte(from, 0xE9);
+                Marshal.WriteInt32(from, 1, to.ToInt32() - from.ToInt32() - 5);
+            }
+
+            private static IntPtr Code(MethodInfo method)
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle);
+                IntPtr p = method.MethodHandle.GetFunctionPointer();
+                //A jump to the code instead of the code itself
+                while (Marshal.ReadByte(p) == 0xE9)
+                    p = new IntPtr(p.ToInt32() + 5 + Marshal.ReadInt32(p, 1));
+                return p;
+            }
+
+            [DllImport("kernel32.dll")]
+            private static extern bool VirtualProtect(IntPtr address, UIntPtr size, uint protection, out uint old);
         }
 
         private static FieldInfo Member(FrmPatcher frm, string name)

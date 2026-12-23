@@ -20,7 +20,7 @@ internal static class FilePicker
                 FilePickMode.Save => await storage.SaveFilePickerAsync(new FilePickerSaveOptions
                 {
                     Title = request.Title, SuggestedStartLocation = start, SuggestedFileName = request.FileName, FileTypeChoices = types,
-                    DefaultExtension = Path.GetExtension(request.FileName).TrimStart('.'), ShowOverwritePrompt = true
+                    DefaultExtension = DefaultExtension(request), ShowOverwritePrompt = true
                 }) is { } file ? [file] : [],
                 _ => await storage.OpenFilePickerAsync(new FilePickerOpenOptions
                 {
@@ -39,6 +39,10 @@ internal static class FilePicker
 
     public static string LocalPath(IStorageItem item) => item.TryGetLocalPath()
         ?? throw new IOException(item.Name + " is not in a folder this program can use. Choose a folder on this computer.");
+
+    /// <summary>The extension of the suggested name, or else the first one of the file types.</summary>
+    private static string DefaultExtension(FilePickRequest request) =>
+        (Path.GetExtension(request.FileName) is { Length: > 0 } own ? own : Path.GetExtension(request.Filter.Split('|', ';').ElementAtOrDefault(1) ?? "")).TrimStart('.', '*');
 
     /// <summary>Turns "Description|*.a;*.b|Description|*.*" into file types.</summary>
     /// <param name="caseSensitive">File windows on Linux do not list TUNE.BIN for "*.bin".</param>

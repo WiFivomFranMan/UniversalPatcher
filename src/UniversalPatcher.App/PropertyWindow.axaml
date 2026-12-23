@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:UniversalPatcher.App"
+        x:Class="UniversalPatcher.App.PropertyWindow"
+        Width="860" Height="620" MinWidth="460" MinHeight="280"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Window.Styles>
+    <Style Selector="DataGridCell"><Setter Property="MinHeight" Value="32" /></Style>
+    <Style Selector="DataGridColumnHeader"><Setter Property="FontSize" Value="12" /><Setter Property="Padding" Value="8,0,0,0" /></Style>
+    <Style Selector="DataGrid TextBox">
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="7,5,7,5" />
+      <!-- The menu of the list takes its place. -->
+      <Setter Property="ContextFlyout" Value="{x:Null}" />
+    </Style>
+    <Style Selector="DataGrid ComboBox">
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="7,5,0,5" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="DataGrid CheckBox"><Setter Property="Margin" Value="8,0" /><Setter Property="MinWidth" Value="0" /></Style>
+    <Style Selector="DataGrid TextBox.wrong /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource FailBrush}" />
+    </Style>
+    <Style Selector="TextBlock.fixed">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="Margin" Value="8,0" />
+    </Style>
+  </Window.Styles>
+  <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+    <DockPanel HorizontalSpacing="8" Margin="0,0,0,8">
+      <TextBlock Text="Filter" VerticalAlignment="Center" />
+      <TextBox x:Name="FilterBox" HorizontalAlignment="Left" Width="260" KeyDown="OnFilterKeyDown" />
+    </DockPanel>
+    <DataGrid x:Name="PropertyGrid" Grid.Row="1" x:DataType="local:PropertyRow" SelectionMode="Extended" CanUserResizeColumns="True" CanUserSortColumns="False" CanUserReorderColumns="False"
+              GridLinesVisibility="Horizontal" HeadersVisibility="Column" ClipboardCopyMode="None" KeyboardNavigation.TabNavigation="Once">
+      <DataGrid.ContextMenu>
+        <ContextMenu x:Name="ValueMenu" Opening="OnMenuOpening">
+          <MenuItem x:Name="CutItem" Header="Cu_t" Click="OnCutClick" InputGesture="{OnPlatform Ctrl+X, macOS=Cmd+X}" />
+          <MenuItem x:Name="CopyItem" Header="_Copy" Click="OnCopyClick" InputGesture="{OnPlatform Ctrl+C, macOS=Cmd+C}" />
+          <MenuItem x:Name="PasteItem" Header="_Paste" Click="OnPasteClick" InputGesture="{OnPlatform Ctrl+V, macOS=Cmd+V}" />
+          <Separator />
+          <MenuItem x:Name="ResetItem" Header="_Reset to default value" Click="OnResetClick" />
+          <MenuItem x:Name="FontItem" Header="_Font…" Click="OnFontClick" />
+        </ContextMenu>
+      </DataGrid.ContextMenu>
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Name" Width="300">
+          <DataTemplate x:DataType="local:PropertyRow">
+            <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding Name}" VerticalAlignment="Center" Margin="8,0" TextTrimming="CharacterEllipsis" />
+          </DataTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Type" Width="130">
+          <DataTemplate x:DataType="local:PropertyRow">
+            <TextBlock Text="{Binding TypeName}" Classes="fixed" />
+          </DataTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTemplateColumn Header="Value" Width="*">
+          <DataTemplate x:DataType="local:PropertyRow">
+            <ContentControl Content="{Binding}" HorizontalContentAlignment="Stretch" />
+          </DataTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+    <DockPanel Grid.Row="2" Margin="0,12,0,0" HorizontalSpacing="8">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Click="OnCancelClick" />
+        <Button x:Name="OkButton" Content="OK" IsDefault="True" Classes="accent" Click="OnOkClick" />
+      </StackPanel>
+      <TextBlock x:Name="MessageText" Foreground="{DynamicResource FailBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </DockPanel>
+  </Grid>
+</Window>

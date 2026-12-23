@@ -255,6 +255,12 @@
     "chkCS1": "87e4411e1d0c96f1697eab7d550831b1fdf89841513b13a9fe100a3ca057a1e8",
     "chkCS2": "95ecdc4a5e8e83a0c8cd9f27bcca9cac347eff3d18f3a4bc0285721497ee7e09"
   },
+  "window": {
+    "segments": 10,
+    "btnSaveCSV": "10 lines 437696319d12a7cf162c157642c89de627d467534709fb32d801f7a0e24df678",
+    "btnSaveDecCsv": "10 lines 9fe3d9650bc04a5836ea9a8862729a11680a2029511cdbb546eba05c4e2c85a1",
+    "search": "17 lines 6aa4a050abad28da2225e70612777f907a7c27d7206ec2239907d62515631e9b"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "7a3dfc90ba7d6df31477b1d2f02746ab4d5c48b2714638458a5568592f383d82"

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using UniversalPatcher;
@@ -56,6 +58,7 @@ public static partial class Helpers
 
 namespace UniversalPatcher
 {
+    /// <summary>The question which definition files to load. The host shows the lists, what is in them is decided here.</summary>
     public static class ConfigSelectDialog
     {
         public static bool Show(string title, string binName, List<string> tunerFiles, List<string> tunerPre,
@@ -64,14 +67,88 @@ namespace UniversalPatcher
             DefinitionChoice choice = HostServices.Required(HostServices.ChooseDefinitions, nameof(HostServices.ChooseDefinitions))(
                 new DefinitionChoiceRequest
                 {
-                    Title = title, Prompt = binName, CanSkipDuplicates = true,
+                    Title = title, Prompt = "Select definition files to load for " + binName, CanSkipDuplicates = true,
                     TunerFiles = tunerFiles, SelectedTunerFiles = tunerPre,
                     TableSeekFiles = seekFiles, SelectedTableSeekFiles = seekPre
                 });
             tunerSel = choice?.TunerFiles ?? new List<string>();
             seekSel = choice?.TableSeekFiles ?? new List<string>();
-            skipDuplicates = choice?.SkipDuplicates ?? false;
+            skipDuplicates = choice?.SkipDuplicates ?? true;
             return choice != null;
+        }
+
+        /// <summary>What stands above a list, and which files its "Add…" button asks for.</summary>
+        public static Header MakeHeader(string text, string initialDir, string dlgTitle)
+        {
+            return new Header
+            {
+                Text = text,
+                Add = new FilePickRequest
+                {
+                    Mode = FilePickMode.OpenMultiple, Title = dlgTitle, InitialFolder = initialDir,
+                    Filter = "Definition files (*.upx;*.xml)|*.upx;*.xml|All files (*.*)|*.*"
+                }
+            };
+        }
+
+        public static ObservableCollection<Item> MakeList(IEnumerable<string> files, IReadOnlyCollection<string> pre)
+        {
+            return new ObservableCollection<Item>(files.Select(file => new Item(file, false) { IsChecked = pre != null && pre.Contains(file, StringComparer.OrdinalIgnoreCase) }));
+        }
+
+        /// <summary>Ticks files the user picked from disk, and adds those that are not in the list yet.</summary>
+        /// <returns>The last of them, or null when there were none.</returns>
+        public static Item AddUserFiles(IList<Item> list, IEnumerable<string> files)
+        {
+            Item item = null;
+            foreach (string file in files)
+            {
+                item = list.FirstOrDefault(i => string.Equals(i.Path, file, StringComparison.OrdinalIgnoreCase));
+                if (item == null)
+                    list.Add(item = new Item(file, true));
+                item.IsChecked = true;
+            }
+            return item;
+        }
+
+        public sealed class Header
+        {
+            public string Text { get; init; }
+            public FilePickRequest Add { get; init; }
+        }
+
+        /// <summary>One file of a list.</summary>
+        public sealed class Item : INotifyPropertyChanged
+        {
+            private bool isChecked;
+            public event PropertyChangedEventHandler PropertyChanged;
+
+            public Item(string path, bool userAdded)
+            {
+                Path = path;
+                UserAdded = userAdded;
+            }
+
+            public string Path { get; }
+            public bool UserAdded { get; }
+            /// <summary>What the list shows.</summary>
+            public string Text { get { return ToString(); } }
+
+            public bool IsChecked
+            {
+                get { return isChecked; }
+                set
+                {
+                    isChecked = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsChecked)));
+                }
+            }
+
+            public override string ToString()
+            {
+                string name = System.IO.Path.GetFileName(Path);
+                return UserAdded ? name + "   [" + System.IO.Path.GetDirectoryName(Path) + "]" : name;
+            }
         }
     }
 
@@ -87,6 +164,13 @@ namespace UniversalPatcher
                     TunerFiles = Array.Empty<string>(), SelectedTunerFiles = Array.Empty<string>(),
                     TableSeekFiles = files, SelectedTableSeekFiles = preselected
                 })?.TableSeekFiles;
+        }
+
+        /// <summary>Lets the user choose one file of a list, or another one from disk. Returns its full path, or null if cancelled.</summary>
+        public static string ShowSingle(string title, string prompt, List<string> files, string preselected)
+        {
+            return HostServices.Required(HostServices.ChooseFile, nameof(HostServices.ChooseFile))(
+                new FileChoiceRequest { Title = title, Prompt = prompt, Files = files, SelectedFile = preselected });
         }
     }
 }

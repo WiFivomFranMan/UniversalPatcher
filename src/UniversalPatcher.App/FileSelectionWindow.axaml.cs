@@ -1,5 +1,3 @@
-using System.Windows.Forms;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -11,8 +9,7 @@ namespace UniversalPatcher.App;
 /// <summary>Choose files of a folder by ticking them.</summary>
 public sealed partial class FileSelectionWindow : Window
 {
-    private Avalonia.Size normalSize;
-    private PixelPoint normalPosition;
+    private readonly WindowPlacement placement;
     public FileSelection Selection { get; } = new();
     internal IStorageProvider Storage { get; set; }
 
@@ -24,7 +21,8 @@ public sealed partial class FileSelectionWindow : Window
         InitializeComponent();
         OkButton.Content = okText;
         Storage = StorageProvider;
-        RestoreWindow();
+        UpatcherSettings settings = Upatcher.AppSettings;
+        placement = new WindowPlacement(this, settings.FileSelectionWindowSize, settings.FileSelectionWindowLocation, settings.FileSelectionWindowState);
     }
 
     /// <returns>The ticked files, or null when cancelled.</returns>
@@ -75,51 +73,14 @@ public sealed partial class FileSelectionWindow : Window
     private void OnOkClick(object? sender, RoutedEventArgs e) => Close(true);
     private void OnCancelClick(object? sender, RoutedEventArgs e) => Close(false);
 
-    // ---------------------------------------------------------------- the size and place of the last time
-
-    private void RestoreWindow()
-    {
-        UpatcherSettings settings = Upatcher.AppSettings;
-        if (settings is { MainWindowPersistence: true, FileSelectionWindowSize: { Width: > 0, Height: > 0 } size })
-        {
-            (Width, Height) = (size.Width, size.Height);
-            var place = new PixelPoint(settings.FileSelectionWindowLocation.X, settings.FileSelectionWindowLocation.Y);
-            // The screen it was on may be gone.
-            if (Screens.All.Any(s => s.WorkingArea.Contains(place)))
-            {
-                WindowStartupLocation = WindowStartupLocation.Manual;
-                Position = place;
-            }
-            if (settings.FileSelectionWindowState == FormWindowState.Maximized)
-                WindowState = WindowState.Maximized;
-        }
-        (normalSize, normalPosition) = (new Avalonia.Size(Width, Height), Position);
-        Resized += (_, _) => RememberNormal();
-        PositionChanged += (_, _) => RememberNormal();
-    }
-
-    private void RememberNormal()
-    {
-        if (WindowState == WindowState.Normal)
-            (normalSize, normalPosition) = (ClientSize, Position);
-    }
-
     protected override void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        UpatcherSettings settings = Upatcher.AppSettings;
-        if (e.Cancel || !settings.MainWindowPersistence)
+        if (e.Cancel || !Upatcher.AppSettings.MainWindowPersistence)
             return;
-        settings.FileSelectionWindowState = WindowState == WindowState.Maximized ? FormWindowState.Maximized : FormWindowState.Normal;
-        settings.FileSelectionWindowSize = new System.Drawing.Size((int)normalSize.Width, (int)normalSize.Height);
-        settings.FileSelectionWindowLocation = new System.Drawing.Point(normalPosition.X, normalPosition.Y);
-        try
-        {
-            settings.Save();
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            Helpers.LoggerBold("The size of the window could not be stored: " + ex.Message);
-        }
+        string problem = StoredSettings.Change(s =>
+            (s.FileSelectionWindowSize, s.FileSelectionWindowLocation, s.FileSelectionWindowState) = (placement.Size, placement.Place, placement.State));
+        if (problem != "")
+            Helpers.LoggerBold(problem);
     }
 }

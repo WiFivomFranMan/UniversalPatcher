@@ -1,0 +1,166 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:up="clr-namespace:UniversalPatcher;assembly=UniversalPatcher.Core"
+        x:Class="UniversalPatcher.App.MoreSettingsWindow"
+        x:DataType="up:UpatcherSettings"
+        Title="Settings"
+        Width="860" Height="680" MinWidth="440" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Window.Styles>
+    <Style Selector="GroupBox">
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    </Style>
+    <Style Selector="GroupBox > StackPanel"><Setter Property="Spacing" Value="6" /></Style>
+    <Style Selector="GroupBox DockPanel"><Setter Property="HorizontalSpacing" Value="12" /></Style>
+    <Style Selector="GroupBox DockPanel > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="GroupBox CheckBox > TextBlock"><Setter Property="TextWrapping" Value="Wrap" /></Style>
+    <Style Selector="TextBlock.note">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="NumericUpDown">
+      <Setter Property="Width" Value="130" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="100" />
+      <Setter Property="FormatString" Value="0" />
+      <Setter Property="ParsingNumberStyle" Value="Integer" />
+      <Setter Property="ClipValueToMinMax" Value="True" />
+    </Style>
+    <Style Selector="Border.colour">
+      <Setter Property="Height" Value="22" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MutedBrush}" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="*,Auto">
+    <ScrollViewer>
+      <WrapPanel Margin="16" ItemSpacing="16" LineSpacing="12" HorizontalAlignment="Center">
+        <StackPanel Width="396" Spacing="12">
+          <GroupBox Header="List filtering">
+            <StackPanel>
+              <DockPanel>
+                <NumericUpDown x:Name="KeypressWaitBox" DockPanel.Dock="Right" Value="{Binding keyPressWait100ms}" />
+                <TextBlock Text="Wait between keypress and search (x 100 ms)" />
+              </DockPanel>
+              <TextBlock Classes="note" Text="Used by the Tuner and the Logger, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Matching table search">
+            <StackPanel>
+              <DockPanel>
+                <NumericUpDown x:Name="TableNamesBox" DockPanel.Dock="Right" Value="{Binding TunerMinTableEquivalency}" />
+                <TextBlock Text="Minimum equivalency in table names (%)" />
+              </DockPanel>
+              <DockPanel>
+                <NumericUpDown x:Name="TablePropertiesBox" DockPanel.Dock="Right" Value="{Binding TableEditorMinOtherEquivalency}" />
+                <TextBlock Text="Minimum equivalency in other table properties (%)" />
+              </DockPanel>
+              <TextBlock Classes="note" Text="Used by the Tuner, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Stock CVN check">
+            <CheckBox x:Name="ValidVersionBox" IsChecked="{Binding RequireValidVerForStock}">
+              <TextBlock Text="Mark modified if &quot;version&quot; has no valid characters" />
+            </CheckBox>
+          </GroupBox>
+          <GroupBox Header="Display units">
+            <StackPanel>
+              <WrapPanel ItemSpacing="16" Background="Transparent" ToolTip.Tip="Show tables by their DispUnits tag">
+                <CheckBox x:Name="UndefinedBox" Content="Undefined" IsChecked="{Binding TunerShowUnitsUndefined}" />
+                <CheckBox x:Name="ImperialBox" Content="Imperial" IsChecked="{Binding TunerShowUnitsImperial}" />
+                <CheckBox x:Name="MetricBox" Content="Metric" IsChecked="{Binding TunerShowUnitsMetric}" />
+              </WrapPanel>
+              <DockPanel Background="Transparent" ToolTip.Tip="Values, units, limits and axis headers are converted for display. Definitions keep their own units. Applies to tables opened after the change. The rules are in XML/Common/UnitSystems.xml.">
+                <ComboBox x:Name="UnitSystemBox" DockPanel.Dock="Right" Width="200" />
+                <TextBlock Text="Convert values to" />
+              </DockPanel>
+              <TextBlock Classes="note" Text="Used by the Tuner, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Table conditional formatting">
+            <StackPanel>
+              <UniformGrid Columns="4" ColumnSpacing="8">
+                <Button x:Name="ColorMinButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OnColorClick">
+                  <StackPanel Spacing="4"><Border Classes="colour" /><TextBlock Text="Lowest" HorizontalAlignment="Center" /></StackPanel>
+                </Button>
+                <Button x:Name="ColorMid1Button" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OnColorClick">
+                  <StackPanel Spacing="4"><Border Classes="colour" /><TextBlock Text="Low" HorizontalAlignment="Center" /></StackPanel>
+                </Button>
+                <Button x:Name="ColorMid2Button" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OnColorClick">
+                  <StackPanel Spacing="4"><Border Classes="colour" /><TextBlock Text="High" HorizontalAlignment="Center" /></StackPanel>
+                </Button>
+                <Button x:Name="ColorMaxButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OnColorClick">
+                  <StackPanel Spacing="4"><Border Classes="colour" /><TextBlock Text="Highest" HorizontalAlignment="Center" /></StackPanel>
+                </Button>
+              </UniformGrid>
+              <TextBlock Classes="note" Text="Used by the Tuner, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+
+        <StackPanel Width="396" Spacing="12">
+          <GroupBox Header="Flash program">
+            <StackPanel>
+              <TextBlock Text="Application" />
+              <DockPanel HorizontalSpacing="8">
+                <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="Browse…" Click="OnBrowseClick" />
+                <TextBox x:Name="FlashAppBox" Text="{Binding FlashApp}" />
+              </DockPanel>
+              <TextBlock Text="Parameters" />
+              <TextBox x:Name="FlashParamsBox" Text="{Binding FLashParams}" ToolTip.Tip="$file stands for the open file." />
+              <TextBlock Classes="note" Text="Used for writing to a PCM, which this version cannot do yet." />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Logging program">
+            <StackPanel>
+              <CheckBox x:Name="IntegratedLoggerBox" Content="Use integrated PCM Logger" IsChecked="{Binding LoggerUseIntegrated}" />
+              <TextBlock Text="External application" />
+              <TextBox x:Name="ExternalLoggerBox" Text="{Binding LoggerExternalApp}" />
+              <TextBlock Classes="note" Text="Used by the Logger, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Misc">
+            <StackPanel>
+              <CheckBox x:Name="DisableFixBox" Content="Disable auto checksum fix" IsChecked="{Binding DisableAutoFixChecksum}" />
+              <CheckBox x:Name="ConfirmExitBox" Content="Confirm program exit" IsChecked="{Binding ConfirmProgramExit}" />
+              <DockPanel>
+                <NumericUpDown x:Name="SplashTimeBox" DockPanel.Dock="Right" Value="{Binding SplashShowTime}" Maximum="10000" />
+                <TextBlock Text="Splash screen showtime (s)" />
+              </DockPanel>
+              <Separator Margin="0,4" />
+              <CheckBox x:Name="CellInfoBox" Content="Show cell info on mouse move" IsChecked="{Binding TableCellMouseHover}" />
+              <CheckBox x:Name="XySwapBox" Content="XY swap wide tables" IsChecked="{Binding TunerXYSwapWideTables}" />
+              <CheckBox x:Name="OpenImportedBox" Content="Auto open imported file" IsChecked="{Binding AutomaticOpenImportedFile}" />
+              <CheckBox x:Name="XdfTableNameBox" IsChecked="{Binding xdfImportUseTableName}">
+                <TextBlock Text="XDF import: link using table name, not guid" />
+              </CheckBox>
+              <CheckBox x:Name="SessionTabsBox" Content="Use session tabs in Tuner" IsChecked="{Binding TunerUseSessionTabs}" />
+              <DockPanel>
+                <TextBox x:Name="MultitableCharsBox" DockPanel.Dock="Right" Width="130" Text="{Binding MultitableChars}" FontFamily="{DynamicResource MonoFont}" />
+                <TextBlock Text="Multitable characters (space separated)" />
+              </DockPanel>
+              <TextBlock Classes="note" Text="Used by the Tuner, which this version does not have yet." />
+            </StackPanel>
+          </GroupBox>
+        </StackPanel>
+      </WrapPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Padding="16,12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource LineBrush}">
+      <DockPanel HorizontalSpacing="8">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+          <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Click="OnCancelClick" />
+          <Button x:Name="OkButton" Content="OK" IsDefault="True" Classes="accent" Click="OnOkClick" />
+        </StackPanel>
+        <TextBlock x:Name="MessageText" Foreground="{DynamicResource FailBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

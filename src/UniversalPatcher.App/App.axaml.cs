@@ -8,16 +8,15 @@ public sealed class App : Application
 {
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
-    public override void OnFrameworkInitializationCompleted()
+    public override async void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-        {
-            var window = new MainWindow();
-            desktop.MainWindow = window;
-            // "Open with" on Windows and Linux passes the file on the command line. macOS sends an event instead,
-            // and only to programs packaged as an .app, which is part of milestone M8.
-            window.Start(DataFolder.Locate, desktop.Args ?? []);
-        }
         base.OnFrameworkInitializationCompleted();
+        if (ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
+            return;
+        // "Open with" on Windows and Linux passes the file on the command line. macOS sends an event instead,
+        // and only to programs packaged as an .app, which is part of milestone M8.
+        var shell = new Shell(DataFolder.Locate);
+        shell.CatchErrors();
+        await shell.StartAsync(desktop.Args ?? []);
     }
 }

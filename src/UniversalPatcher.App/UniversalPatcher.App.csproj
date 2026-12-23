@@ -6,6 +6,12 @@
     <AssemblyName>UniversalPatcher</AssemblyName>
     <RootNamespace>UniversalPatcher.App</RootNamespace>
     <Version>0.1.0</Version>
+    <!-- What the About window shows: the texts of Source/Properties/AssemblyInfo.cs, with a line about this version. -->
+    <AssemblyTitle>Universal Patcher</AssemblyTitle>
+    <Product>Universal Patcher</Product>
+    <Company>Creator: joukoy@gmail.com&#10;Contributor: kur4o@pcmhacking.net</Company>
+    <Copyright>Copyright © joukoy@gmail.com</Copyright>
+    <Description>Patch program for binary files.&#10;Created for GM PCM files, can be configured for other binaries.&#10;This is a preview of the new version for Windows, macOS and Linux.&#10;Homepage:&#10;https://universalpatcher.net/</Description>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
@@ -18,6 +24,7 @@
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.2.2" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
@@ -36,6 +43,11 @@
     <Content Include="../../XML/**" LinkBase="XML" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../DB/cvn.sqlite" LinkBase="DB" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../Credits.rtf" Link="Credits.rtf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="../../Source/Resources/UniversalPatcher.JPG" Link="Assets/UniversalPatcher.JPG" />
   </ItemGroup>
 
 </Project>

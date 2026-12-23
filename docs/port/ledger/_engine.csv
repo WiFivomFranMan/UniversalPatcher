@@ -42,8 +42,8 @@ engine:J2534DotNet.SBYTE_ARRAY,todo,struct,Source/J2534DotNet/J2534Defs.cs,,,,SB
 engine:J2534DotNet.SConfig,todo,struct,Source/J2534DotNet/J2534Defs.cs,,,,SConfig,Source/J2534DotNet/J2534Defs.cs:423,14,7b37d28aaf,,,,,
 engine:J2534DotNet.SconfigList,todo,struct,Source/J2534DotNet/J2534Defs.cs,,,,SconfigList,Source/J2534DotNet/J2534Defs.cs:437,6,45e619cb5f,,,,,
 engine:J2534DotNet.UnsafePassThruMsg,todo,struct,Source/J2534DotNet/J2534DllWrapper.cs,,,,UnsafePassThruMsg,Source/J2534DotNet/J2534DllWrapper.cs:32,10,b957e61133,,,,,
-engine:ListViewColumnSorter,todo,class : IComparer,Source/ListViewSorter.cs,,,,ListViewColumnSorter,Source/ListViewSorter.cs:8,115,bfa319f6ac,,,,,
-engine:ListViewColumnSorter.MyComparer,todo,class : IComparer,Source/ListViewSorter.cs,,,,MyComparer,Source/ListViewSorter.cs:76,17,986f708bd5,,,,,
+engine:ListViewColumnSorter,done,class : IComparer,Source/ListViewSorter.cs,,,,ListViewColumnSorter,Source/ListViewSorter.cs:8,115,bfa319f6ac,FileSelectionWindow;FileItem,EditingTests.File_selection_lists_filters_sorts_and_remembers,,bfa319f6ac,"Test: clicks a column title twice and compares the order. Numbers are compared as numbers, as in the original."
+engine:ListViewColumnSorter.MyComparer,done,class : IComparer,Source/ListViewSorter.cs,,,,MyComparer,Source/ListViewSorter.cs:76,17,986f708bd5,FileSelectionWindow;FileItem,EditingTests.File_selection_lists_filters_sorts_and_remembers,,986f708bd5,"Test: clicks a column title twice and compares the order. Numbers are compared as numbers, as in the original."
 engine:LoggerUtils,todo,class,Source/DataLogger/LoggerUtils.cs,,,,LoggerUtils,Source/DataLogger/LoggerUtils.cs:19,1235,374f217cce,,,,,
 engine:LoggerUtils.Conversion,todo,class,Source/DataLogger/LoggerUtils.cs,,,,Conversion,Source/DataLogger/LoggerUtils.cs:376,94,05fb407059,,,,,
 engine:LoggerUtils.JFilter,todo,class,Source/DataLogger/LoggerUtils.cs,,,,JFilter,Source/DataLogger/LoggerUtils.cs:253,20,bc2ab9b87e,,,,,
@@ -102,8 +102,8 @@ engine:UniversalPatcher.ChecksumSearcher.CsUtilMethod,todo,class,Source/Checksum
 engine:UniversalPatcher.ChecksumSearcher.SearchSettings,todo,struct,Source/ChecksumSearcher.cs,,,,SearchSettings,Source/ChecksumSearcher.cs:59,22,cb4dedb1b2,,,,,
 engine:UniversalPatcher.CompareFile,todo,class,Source/TableInfo.cs,,,,CompareFile,Source/TableInfo.cs:838,18,3f804dbb2b,,,,,
 engine:UniversalPatcher.ComputeSimilarity,todo,class,Source/ComputeSimilarity.cs,,,,ComputeSimilarity,Source/ComputeSimilarity.cs:8,96,ba5086410d,,,,,
-engine:UniversalPatcher.ConfigSelectDialog,todo,class,Source/ConfigSelectDialog.cs,,,,ConfigSelectDialog,Source/ConfigSelectDialog.cs:9,201,cfd471232f,,,,,
-engine:UniversalPatcher.ConfigSelectDialog.Item,todo,class,Source/ConfigSelectDialog.cs,,,,Item,Source/ConfigSelectDialog.cs:196,13,05781fe323,,,,,
+engine:UniversalPatcher.ConfigSelectDialog,done,class,Source/ConfigSelectDialog.cs,,,,ConfigSelectDialog,Source/ConfigSelectDialog.cs:9,201,cfd471232f,ConfigSelectDialog.Show;ConfigSelectDialog.MakeHeader;ConfigSelectDialog.MakeList;ConfigSelectDialog.AddUserFiles,SmallWindowTests.Engine_asks_for_definitions_when_Shift_is_held,,cfd471232f,"Test: PcmFile.AutoLoadTunerConfig asks through Show; the window gets headers and lists from the other three. What they make is data for the window, which draws it."
+engine:UniversalPatcher.ConfigSelectDialog.Item,done,class,Source/ConfigSelectDialog.cs,,,,Item,Source/ConfigSelectDialog.cs:196,13,05781fe323,ConfigSelectDialog.Item,SmallWindowTests.Own_definition_files_can_be_added_to_empty_lists,,05781fe323,"Test: reads the lines of listed files and of added ones, which show their folder."
 engine:UniversalPatcher.CpuDetector,todo,class,Source/TableSeekGenerator.cs,,,,CpuDetector,Source/TableSeekGenerator.cs:3991,577,b64ce25341,,,,,
 engine:UniversalPatcher.CpuDetector.Arch,todo,class,Source/TableSeekGenerator.cs,,,,Arch,Source/TableSeekGenerator.cs:4001,13,51ffaf43c3,,,,,
 engine:UniversalPatcher.CpuDetector.Sig,todo,class,Source/TableSeekGenerator.cs,,,,Sig,Source/TableSeekGenerator.cs:3993,7,37eb80fbe3,,,,,
@@ -132,12 +132,12 @@ engine:UniversalPatcher.EECV,todo,class,Source/DataLogger/EECV.cs,,,,EECV,Source
 engine:UniversalPatcher.Elm327Device,todo,class : SerialDevice,Source/DataLogger/Devices/Elm327Device.cs,,,,Elm327Device,Source/DataLogger/Devices/Elm327Device.cs:21,1050,c351775dc8,,,,,
 engine:UniversalPatcher.ElmDevice,todo,class : SerialDevice,Source/DataLogger/Devices/ElmDevice.cs,,,,ElmDevice,Source/DataLogger/Devices/ElmDevice.cs:21,413,5cd4ffed24,,,,,
 engine:UniversalPatcher.ElmDeviceImplementation,todo,class,Source/DataLogger/Devices/ElmDeviceImplementation.cs,,,,ElmDeviceImplementation,Source/DataLogger/Devices/ElmDeviceImplementation.cs:17,378,e31a066cf1,,,,,
-engine:UniversalPatcher.ExtensionMethods,todo,class,Source/ExtensionMethods.cs,,,,ExtensionMethods,Source/ExtensionMethods.cs:11,170,e649f90a56,,,,,
+engine:UniversalPatcher.ExtensionMethods,done,class,Source/ExtensionMethods.cs,,,,ExtensionMethods,Source/ExtensionMethods.cs:11,170,e649f90a56,LogMenu,LogTests.Context_menu_edits_saves_and_searches,,e649f90a56,"Test: uses every item with the mouse, in the log and in the debug text"
 engine:UniversalPatcher.ExtensionMethods.DrawingControl,todo,class,Source/ExtensionMethods.cs,,,,DrawingControl,Source/ExtensionMethods.cs:129,51,b8f044547d,,,,,
 engine:UniversalPatcher.FTDIPort,todo,class : IPort,Source/DataLogger/Devices/FTDIPort.cs,,,,FTDIPort,Source/DataLogger/Devices/FTDIPort.cs:19,284,07e24a9aea,,,,,
 engine:UniversalPatcher.FTDI_Finder,todo,class,Source/DataLogger/Devices/FTDI_Finder.cs,,,,FTDI_Finder,Source/DataLogger/Devices/FTDI_Finder.cs:11,46,1bc9c8337d,,,,,
-engine:UniversalPatcher.FileSelectDialog,todo,class,Source/FileSelectDialog.cs,,,,FileSelectDialog,Source/FileSelectDialog.cs:9,122,693ffa4fcd,,,,,
-engine:UniversalPatcher.FileTraceListener,todo,class : TraceListener,Source/Debug.cs,,,,FileTraceListener,Source/Debug.cs:12,72,3b8fff6c53,,,,,
+engine:UniversalPatcher.FileSelectDialog,done,class,Source/FileSelectDialog.cs,,,,FileSelectDialog,Source/FileSelectDialog.cs:9,122,693ffa4fcd,FileSelectDialog.Show;FileSelectDialog.ShowSingle,SmallWindowTests.Engine_asks_which_TableSeek_files_to_use;SmallWindowTests.One_file_is_chosen_from_a_list,,693ffa4fcd,"Test: PcmFile.GetTableSeekFiles asks through Show; the test calls ShowSingle from another thread, as only windows of the original do."
+engine:UniversalPatcher.FileTraceListener,done,class : TraceListener,Source/Debug.cs,,,,FileTraceListener,Source/Debug.cs:12,72,3b8fff6c53,DebugLogFile,LogTests.Debug_text_goes_to_a_file_of_its_own,,3b8fff6c53,Test: compares the lines of the file
 engine:UniversalPatcher.ForeignFormatInfo,todo,class,Source/ForeignFormatPlugin.cs,,,,ForeignFormatInfo,Source/ForeignFormatPlugin.cs:15,21,f5aabdcbe5,,,,,
 engine:UniversalPatcher.ForeignFormatPlugin,todo,class,Source/ForeignFormatPlugin.cs,,,,ForeignFormatPlugin,Source/ForeignFormatPlugin.cs:65,234,a7b278d391,,,,,
 engine:UniversalPatcher.ForeignImageFile,todo,class,Source/ForeignFormatPlugin.cs,,,,ForeignImageFile,Source/ForeignFormatPlugin.cs:39,20,c4cae56d71,,,,,
@@ -262,12 +262,12 @@ engine:UniversalPatcher.PpcDecoder,todo,class,Source/OpcodeLibrary.cs,,,,PpcDeco
 engine:UniversalPatcher.PpcMixedModeResult,todo,class,Source/TableSeekGenerator.cs,,,,PpcMixedModeResult,Source/TableSeekGenerator.cs:3970,10,c843f0c480,,,,,
 engine:UniversalPatcher.PpcRegion,todo,class,Source/TableSeekGenerator.cs,,,,PpcRegion,Source/TableSeekGenerator.cs:3958,10,638c726c2d,,,,,
 engine:UniversalPatcher.Priority,todo,class,Source/DataLogger/VPW.cs,,,,Priority,Source/DataLogger/VPW.cs:88,41,3f06d33485,,,,,
-engine:UniversalPatcher.Program,todo,class,Source/Program.cs,,,,Program,Source/Program.cs:10,47,60ba0d8e54,,,,,
+engine:UniversalPatcher.Program,done,class,Source/Program.cs,,,,Program,Source/Program.cs:10,47,60ba0d8e54,Program.Main;App.OnFrameworkInitializationCompleted;Shell.StartAsync,StartTests.Unexpected_errors_are_shown_and_kept;StartTests.Command_line_and_setting_choose_window_and_mode,,60ba0d8e54,Test: starts the program in every way the command line allows
 engine:UniversalPatcher.ReDo,todo,class,Source/ReDo.cs,,,,ReDo,Source/ReDo.cs:9,60,df7a7a1a03,,,,,
 engine:UniversalPatcher.Response,todo,class,Source/DataLogger/Response.cs,,,,Response,Source/DataLogger/Response.cs:55,13,8620ed896e,,,,,
 engine:UniversalPatcher.ResponseType,todo,class,Source/DataLogger/VPW.cs,,,,ResponseType,Source/DataLogger/VPW.cs:162,8,725da151e8,,,,,
 engine:UniversalPatcher.Response`1,todo,class,Source/DataLogger/Response.cs,,,,Response,Source/DataLogger/Response.cs:76,42,2aee737cb1,,,,,
-engine:UniversalPatcher.RichTextBoxTraceListener,todo,class : TraceListener,Source/Debug.cs,,,,RichTextBoxTraceListener,Source/Debug.cs:85,49,c62ece2d8b,,,,,
+engine:UniversalPatcher.RichTextBoxTraceListener,done,class : TraceListener,Source/Debug.cs,,,,RichTextBoxTraceListener,Source/Debug.cs:85,49,c62ece2d8b,DebugListener,LogTests.Debug_text_is_shown_while_it_is_switched_on,,c62ece2d8b,Test: compares time and text of every line
 engine:UniversalPatcher.RootFinding,todo,class,Source/RootFinding.cs,,,,RootFinding,Source/RootFinding.cs:7,275,21def64723,,,,,
 engine:UniversalPatcher.Rs232Port,todo,class : IPort,Source/DataLogger/Devices/Rs232Port.cs,,,,Rs232Port,Source/DataLogger/Devices/Rs232Port.cs:18,351,48f20f1b09,,,,,
 engine:UniversalPatcher.SBEC,todo,class,Source/DataLogger/SBEC.cs,,,,SBEC,Source/DataLogger/SBEC.cs:9,77,4b0f109468,,,,,
@@ -303,8 +303,8 @@ engine:UniversalPatcher.SerialByte,todo,class,Source/DataLogger/SerialData.cs,,,
 engine:UniversalPatcher.SerialDevice,todo,class : Device,Source/DataLogger/Devices/SerialDevice.cs,,,,SerialDevice,Source/DataLogger/Devices/SerialDevice.cs:14,57,53f7d008e8,,,,,
 engine:UniversalPatcher.SerialPortConfiguration,todo,class : PortConfiguration,Source/DataLogger/Devices/IPort.cs,,,,SerialPortConfiguration,Source/DataLogger/Devices/IPort.cs:95,12,a4facd23e4,,,,,
 engine:UniversalPatcher.SerialString,todo,class,Source/DataLogger/SerialData.cs,,,,SerialString,Source/DataLogger/SerialData.cs:8,14,82805eff45,,,,,
-engine:UniversalPatcher.SerializableFont,todo,class,Source/UpatcherSettings.cs,,,,SerializableFont,Source/UpatcherSettings.cs:472,60,f44143743c,,,,,
-engine:UniversalPatcher.Serializer,todo,class,Source/Serializer.cs,,,,Serializer,Source/Serializer.cs:10,14,141b967ba1,,,,,
+engine:UniversalPatcher.SerializableFont,done,class,Source/UpatcherSettings.cs,,,,SerializableFont,Source/UpatcherSettings.cs:472,60,f44143743c,SerializableFont,StartTests.Damaged_settings_are_kept_and_reported;LogTests.Each_text_has_a_font_of_its_own,,f44143743c,Test: fonts are stored and used again
+engine:UniversalPatcher.Serializer,done,class,Source/Serializer.cs,,,,Serializer,Source/Serializer.cs:10,14,141b967ba1,Serializer.SerializeObject,StartTests.Objects_are_written_as_xml,,141b967ba1,Test: writes a setting and reads it back
 engine:UniversalPatcher.Simulator,todo,class,Source/DataLogger/Simulator.cs,,,,Simulator,Source/DataLogger/Simulator.cs:11,125,a2dcf5a2f3,,,,,
 engine:UniversalPatcher.Simulator.Response,todo,class,Source/DataLogger/Simulator.cs,,,,Response,Source/DataLogger/Simulator.cs:13,44,4d435a6981,,,,,
 engine:UniversalPatcher.SlotHandler,todo,class,Source/DataLogger/SlotHandler.cs,,,,SlotHandler,Source/DataLogger/SlotHandler.cs:16,722,789b8bdec2,,,,,
@@ -353,7 +353,7 @@ engine:UniversalPatcher.UnitConverter.Split,todo,struct,Source/UnitConversion.cs
 engine:UniversalPatcher.UnitDef,todo,class,Source/UnitConversion.cs,,,,UnitDef,Source/UnitConversion.cs:21,17,81c6527d77,,,,,
 engine:UniversalPatcher.Units,todo,class,Source/Units.cs,,,,Units,Source/Units.cs:8,11,f248979bdf,,,,,
 engine:UniversalPatcher.UpGauge,todo,class,Source/DataLogger/UpGauge.cs,,,,UpGauge,Source/DataLogger/UpGauge.cs:11,36,e976a1ecbf,,,,,
-engine:UniversalPatcher.UpatcherSettings,todo,class,Source/UpatcherSettings.cs,,,,UpatcherSettings,Source/UpatcherSettings.cs:13,456,aa635707f7,,,,,
+engine:UniversalPatcher.UpatcherSettings,done,class,Source/UpatcherSettings.cs,,,,UpatcherSettings,Source/UpatcherSettings.cs:13,456,aa635707f7,UpatcherSettings.Save;UpatcherSettings.ShallowCopy;Upatcher.LoadSettings,StartTests.Damaged_settings_are_kept_and_reported,,aa635707f7,Test: writes the settings and reads them back
 engine:UniversalPatcher.Utility,todo,class,Source/DataLogger/Utility.cs,,,,Utility,Source/DataLogger/Utility.cs:30,223,cc624a20c0,,,,,
 engine:UniversalPatcher.V6CrossRef,todo,class,Source/V6crossref.cs,,,,V6CrossRef,Source/V6crossref.cs:15,144,73d0c6f61e,,,,,
 engine:UniversalPatcher.VerticalProgressBar,todo,class : ProgressBar,Source/VerticalProgressBar.cs,,,,VerticalProgressBar,Source/VerticalProgressBar.cs:9,12,749bedb14c,,,,,

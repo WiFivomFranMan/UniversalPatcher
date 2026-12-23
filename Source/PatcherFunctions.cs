@@ -852,6 +852,7 @@ public partial class Upatcher
 #endif
     }
 
+#if !CROSSPLATFORM
     private static void LoadAppSettings()
     {
         try
@@ -881,6 +882,7 @@ public partial class Upatcher
             Debug.WriteLine("Patcherfunctions error, line " + line + ": " + ex.Message);
         }
     }
+#endif
 
     private static void LoadSettingFiles()
     {

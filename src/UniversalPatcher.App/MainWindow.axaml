@@ -29,6 +29,20 @@
       <Setter Property="Foreground" Value="{DynamicResource FailBrush}" />
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="34" />
+      <Setter Property="Padding" Value="12,0" />
+    </Style>
+    <Style Selector="WrapPanel.bar">
+      <Setter Property="Margin" Value="16,6" />
+      <Setter Property="ItemSpacing" Value="8" />
+      <Setter Property="LineSpacing" Value="6" />
+    </Style>
+    <Style Selector="WrapPanel.group">
+      <Setter Property="ItemSpacing" Value="8" />
+      <Setter Property="LineSpacing" Value="6" />
+    </Style>
   </Window.Styles>
 
   <DockPanel>
@@ -40,13 +54,13 @@
         <Separator />
         <MenuItem x:Name="ExitItem" Header="E_xit" Click="OnExitClick" />
       </MenuItem>
-      <MenuItem x:Name="ChecksumMenu" Header="_Checksums">
+      <MenuItem x:Name="ChecksumMenu" Header="_Checksums" IsVisible="{Binding HasCommonFunctions}">
         <MenuItem x:Name="FixItem" Header="_Fix checksums of current file" Click="OnFixClick" IsEnabled="{Binding CanFix}" />
         <MenuItem x:Name="FixFilesItem" Header="Fix checksums of f_iles…" Click="OnFixFilesClick" IsEnabled="{Binding CanOpen}" />
         <Separator />
         <MenuItem x:Name="FixWhenSavingItem" Header="Fix checksums when _saving" ToggleType="CheckBox" IsChecked="{Binding FixWhenSaving, Mode=TwoWay}" IsEnabled="{Binding IsReady}" />
       </MenuItem>
-      <MenuItem x:Name="InfoMenu" Header="File _info">
+      <MenuItem x:Name="InfoMenu" Header="File _info" IsVisible="{Binding HasCommonFunctions}">
         <MenuItem x:Name="RangeItem" Header="Segment _range" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowRange, Mode=TwoWay}" />
         <MenuItem x:Name="SizeItem" Header="Segment _size" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowSize, Mode=TwoWay}" />
         <MenuItem x:Name="Checksum1Item" Header="Checksum _1" ToggleType="CheckBox" StaysOpenOnClick="True" IsChecked="{Binding ShowChecksum1, Mode=TwoWay}" />
@@ -55,6 +69,26 @@
         <Separator />
         <MenuItem x:Name="LogInfoItem" Header="Show info for _current file" Click="OnLogInfoClick" IsEnabled="{Binding CanFix}" />
         <MenuItem x:Name="LogInfoOfFilesItem" Header="Show info for _files…" Click="OnLogInfoOfFilesClick" IsEnabled="{Binding CanOpen}" />
+      </MenuItem>
+      <MenuItem x:Name="SettingsMenu" Header="_Settings">
+        <MenuItem x:Name="ModeItem" Header="_Mode">
+          <MenuItem x:Name="TouristItem" Header="_Tourist" ToggleType="Radio" GroupName="Mode" IsChecked="{Binding IsTourist, Mode=OneWay}" Click="OnModeClick" />
+          <MenuItem x:Name="BasicItem" Header="_Basic" ToggleType="Radio" GroupName="Mode" IsChecked="{Binding IsBasic, Mode=OneWay}" Click="OnModeClick" />
+          <MenuItem x:Name="AdvancedItem" Header="_Advanced" ToggleType="Radio" GroupName="Mode" IsChecked="{Binding IsAdvanced, Mode=OneWay}" Click="OnModeClick" />
+        </MenuItem>
+        <MenuItem x:Name="RememberSizeItem" Header="_Remember window size" ToggleType="CheckBox" IsChecked="{Binding RememberWindowSize, Mode=TwoWay}" IsVisible="{Binding IsAdvanced}" />
+        <MenuItem x:Name="AllSettingsItem" Header="_All settings…" Click="OnAllSettingsClick" IsVisible="{Binding HasCommonFunctions}" />
+        <MenuItem x:Name="MoreSettingsItem" Header="M_ore settings…" Click="OnMoreSettingsClick" IsVisible="{Binding HasCommonFunctions}" />
+      </MenuItem>
+      <MenuItem x:Name="ToolsMenu" Header="_Tools">
+        <MenuItem x:Name="LauncherItem" Header="_Launcher" Click="OnLauncherClick" />
+      </MenuItem>
+      <MenuItem x:Name="HelpMenu" Header="_Help">
+        <MenuItem x:Name="AboutItem" Header="_About" Click="OnAboutClick" />
+        <MenuItem x:Name="CreditsItem" Header="_Credits" Click="OnCreditsClick" />
+        <MenuItem x:Name="HomepageItem" Header="_Homepage" Click="OnHomepageClick" />
+        <Separator />
+        <MenuItem x:Name="DebugLogItem" Header="Create _debug log…" ToggleType="CheckBox" IsChecked="{Binding DebugToFile, Mode=OneWay}" Click="OnDebugFileClick" IsEnabled="{Binding CanOpen}" />
       </MenuItem>
     </Menu>
     <Border DockPanel.Dock="Top" Padding="16,12" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource LineBrush}">
@@ -70,7 +104,7 @@
         </StackPanel>
         <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-            <Button x:Name="FixButton" Content="Fix checksums" Click="OnFixClick" IsEnabled="{Binding CanFix}" />
+            <Button x:Name="FixButton" Content="Fix checksums" Click="OnFixClick" IsEnabled="{Binding CanFix}" IsVisible="{Binding HasCommonFunctions}" />
             <Button x:Name="SaveButton" Content="Save" Click="OnSaveClick" IsEnabled="{Binding CanSave}" />
             <Button x:Name="OpenButton" Classes="accent" Content="Open bin file…" Click="OnOpenClick" IsEnabled="{Binding CanOpen}" />
           </StackPanel>
@@ -84,7 +118,7 @@
       <TextBlock x:Name="StatusText" Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
     </Border>
 
-    <Grid RowDefinitions="2*,5,*">
+    <Grid x:Name="SplitGrid" RowDefinitions="*,5,*">
       <Panel>
         <TextBlock IsVisible="{Binding !HasFile}" Text="Open a bin file, or drop one here, to see its segments and checksums."
                    HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="24"
@@ -128,7 +162,67 @@
 
       <GridSplitter Grid.Row="1" Background="{DynamicResource LineBrush}" />
 
-      <local:LogView x:Name="LogText" Grid.Row="2" Background="{DynamicResource PanelBrush}" Padding="16,8" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
+      <TabControl x:Name="Tabs" Grid.Row="2" Padding="0" Background="{DynamicResource PanelBrush}">
+        <TabItem x:Name="LogTab" Header="Log">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Classes="bar" IsVisible="{Binding HasCommonFunctions}">
+              <WrapPanel Classes="group">
+                <CheckBox x:Name="LogToDisplayBox" Content="Log to display" IsChecked="{Binding LogToDisplay, Mode=TwoWay}" />
+                <CheckBox x:Name="LogToFileBox" Content="Log to file" IsChecked="{Binding LogToFile, Mode=OneWay}" Click="OnLogToFileClick" IsEnabled="{Binding IsReady}"
+                          ToolTip.Tip="Writes the log to a new file in the Log folder" />
+                <Button x:Name="SearchLogButton" Content="Search…" Click="OnSearchLogClick" />
+                <Button x:Name="SaveLogButton" Content="Save log…" Click="OnSaveLogClick" IsEnabled="{Binding CanOpen}" />
+              </WrapPanel>
+              <WrapPanel x:Name="SearchBar" Classes="group" IsVisible="{Binding IsAdvanced}">
+                <TextBlock Text="Find bytes" VerticalAlignment="Center" />
+                <TextBox x:Name="SearchBytesBox" Text="{Binding SearchBytes, Mode=TwoWay}" Width="170" PlaceholderText="4E 75 * FF" KeyDown="OnSearchKeyDown"
+                          ToolTip.Tip="Hex bytes separated by spaces. * stands for any byte." />
+                <TextBlock Text="from address" VerticalAlignment="Center" />
+                <TextBox x:Name="SearchStartBox" Text="{Binding SearchStart, Mode=TwoWay}" Width="80" KeyDown="OnSearchKeyDown" />
+                <Button x:Name="SearchButton" Content="Search" Click="OnSearchClick" IsEnabled="{Binding CanSave}" />
+                <Button x:Name="SearchNextButton" Content="Find next" Click="OnSearchNextClick" IsEnabled="{Binding CanSave}" />
+                <Button x:Name="SearchAllButton" Content="Find all" Click="OnSearchAllClick" IsEnabled="{Binding CanSave}" />
+                <Button x:Name="StopSearchButton" Content="Stop" Click="OnStopSearchClick" IsVisible="{Binding IsSearching}" />
+              </WrapPanel>
+            </WrapPanel>
+            <local:LogView x:Name="LogText" Background="{DynamicResource PanelBrush}" Padding="16,8" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
+          </DockPanel>
+        </TabItem>
+        <TabItem x:Name="DebugTab" Header="Debug" IsVisible="{Binding IsAdvanced}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Classes="bar">
+              <CheckBox x:Name="DebugToScreenBox" Content="Debug to screen" IsChecked="{Binding DebugToScreen, Mode=TwoWay}" />
+              <CheckBox x:Name="DebugToFileBox" Content="Debug to file…" IsChecked="{Binding DebugToFile, Mode=OneWay}" Click="OnDebugFileClick" IsEnabled="{Binding CanOpen}" />
+              <Button x:Name="SearchDebugButton" Content="Search…" Click="OnSearchDebugClick" />
+              <Button x:Name="SaveDebugButton" Content="Save log…" Click="OnSaveDebugClick" IsEnabled="{Binding CanOpen}" />
+            </WrapPanel>
+            <local:LogView x:Name="DebugText" Background="{DynamicResource PanelBrush}" Padding="16,8" FontFamily="{DynamicResource MonoFont}" FontSize="12" />
+          </DockPanel>
+        </TabItem>
+        <TabItem x:Name="AllSegmentsTab" Header="{Binding AllSegmentsTitle}" IsVisible="{Binding HasCommonFunctions}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Classes="bar">
+              <Button x:Name="RefreshSegmentsButton" Content="Refresh" Click="OnRefreshSegmentsClick" IsEnabled="{Binding CanOpen}" />
+              <Button x:Name="ClearSegmentsButton" Content="Clear" Click="OnClearSegmentsClick" IsEnabled="{Binding CanOpen}" />
+              <CheckBox x:Name="AutoRefreshBox" Content="Auto refresh" IsChecked="{Binding AutoRefresh, Mode=TwoWay}" />
+              <Button x:Name="SaveCsvButton" Content="Save CSV…" Click="OnSaveCsvClick" IsEnabled="{Binding CanOpen}" />
+              <Button x:Name="SaveDecimalCsvButton" Content="Save CSV (decimal)…" Click="OnSaveDecimalCsvClick" IsEnabled="{Binding CanOpen}" />
+            </WrapPanel>
+            <local:SegmentListView x:Name="AllSegmentsGrid" ItemsSource="{Binding AllSegments}" />
+          </DockPanel>
+        </TabItem>
+        <TabItem x:Name="BadSegmentsTab" Header="{Binding BadSegmentsTitle}" IsVisible="{Binding IsAdvanced}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Classes="bar">
+              <Button x:Name="RefreshBadButton" Content="Refresh" Click="OnRefreshBadClick" IsEnabled="{Binding CanOpen}" />
+              <Button x:Name="ClearBadButton" Content="Clear" Click="OnClearBadClick" IsEnabled="{Binding CanOpen}" />
+              <CheckBox x:Name="AutoRefreshBadBox" Content="Auto refresh" IsChecked="{Binding AutoRefreshBad, Mode=TwoWay}" />
+              <Button x:Name="SaveBadCsvButton" Content="Save CSV…" Click="OnSaveBadCsvClick" IsEnabled="{Binding CanOpen}" />
+            </WrapPanel>
+            <local:SegmentListView x:Name="BadSegmentsGrid" ItemsSource="{Binding BadSegments}" />
+          </DockPanel>
+        </TabItem>
+      </TabControl>
     </Grid>
   </DockPanel>
 </Window>

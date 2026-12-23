@@ -456,7 +456,12 @@ namespace UniversalPatcher
             using (FileStream stream = new FileStream(xmlfile, FileMode.Create))
             {
                 System.Xml.Serialization.XmlSerializer writer = new System.Xml.Serialization.XmlSerializer(typeof(UpatcherSettings));
+#if CROSSPLATFORM   //Same line endings on every system
+                using (System.Xml.XmlWriter xml = System.Xml.XmlWriter.Create(stream, new System.Xml.XmlWriterSettings { Indent = true, NewLineChars = "\r\n" }))
+                    writer.Serialize(xml, this);
+#else
                 writer.Serialize(stream, this);
+#endif
                 stream.Close();
             }
         }

@@ -133,4 +133,8 @@
     <PackageReference Include="System.IO.Ports" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="UniversalPatcher.Tests" />
+  </ItemGroup>
+
 </Project>

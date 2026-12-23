@@ -13,9 +13,19 @@ using Xunit;
 namespace UniversalPatcher.Tests;
 
 /// <summary>Drives the real window, drawn off-screen, and keeps screenshots in artifacts/screenshots.</summary>
-public abstract class WindowTest(EngineFixture engine)
+public abstract class WindowTest
 {
-    protected EngineFixture Engine { get; } = engine;
+    protected EngineFixture Engine { get; }
+
+    /// <summary>Every test starts with the standard settings, but with all functions on screen, and without windows that remember their last size or ask before they close.</summary>
+    protected WindowTest(EngineFixture engine)
+    {
+        Engine = engine;
+        Upatcher.AppSettings = new UpatcherSettings { WorkingMode = 2, MainWindowPersistence = false, ConfirmProgramExit = false, SplashShowTime = 0 };
+        File.Delete(SettingsFile);
+    }
+
+    protected string SettingsFile => Path.Combine(Engine.DataFolder, "universalpatcher.xml");
 
     protected async Task<MainWindow> ShowAsync(string? file = null)
     {
@@ -41,7 +51,12 @@ public abstract class WindowTest(EngineFixture engine)
     protected static T Find<T>(Window window, string name) where T : Avalonia.Controls.Control =>
         window.GetVisualDescendants().OfType<T>().Single(c => c.Name == name);
     protected static string Text(Window window, string name) => Find<TextBlock>(window, name).Text ?? "";
-    protected static string[] LogOf(Window window) => Find<LogView>(window, "LogText").Document.Text.Split('\n');
+    /// <summary>The lines of the log, also while another tab is open. Lines on their way to the window are shown first, as they let clicks go before them.</summary>
+    protected static string[] LogOf(Window window)
+    {
+        Dispatcher.UIThread.RunJobs();
+        return window.FindControl<LogView>("LogText")!.Document.Text.Split('\n');
+    }
 
     /// <summary>The lines of the log which can be seen, from top to bottom.</summary>
     protected static string[] VisibleLog(Window window)
@@ -94,6 +109,17 @@ public abstract class WindowTest(EngineFixture engine)
         Assert.True(target.IsEffectivelyEnabled, item + " is switched off");
         Click(TopLevel.GetTopLevel(target)!, target);
         top.Close();
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    protected static void ClickMode(MainWindow window, string item)
+    {
+        var settings = Find<MenuItem>(window, "SettingsMenu");
+        Click(window, settings);
+        MenuItem mode = MenuItemOf(window, "ModeItem"), target = MenuItemOf(window, item);
+        Click(TopLevel.GetTopLevel(mode)!, mode);
+        Click(TopLevel.GetTopLevel(target)!, target);
+        settings.Close();
         Dispatcher.UIThread.RunJobs();
     }
 

@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:UniversalPatcher.App"
+        x:Class="UniversalPatcher.App.AboutWindow"
+        Width="660" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel Margin="20">
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,20,0,0" HorizontalSpacing="8">
+      <Button x:Name="HomepageButton" DockPanel.Dock="Left" Content="Homepage" Click="OnHomepageClick" ToolTip.Tip="{x:Static local:Links.Homepage}" />
+      <Button x:Name="SupportButton" DockPanel.Dock="Left" Content="Support the project" Click="OnSupportClick" ToolTip.Tip="{x:Static local:Links.Support}" />
+      <Button x:Name="OkButton" Content="OK" IsDefault="True" IsCancel="True" Classes="accent" HorizontalAlignment="Right" Click="OnOkClick" />
+    </DockPanel>
+    <Border DockPanel.Dock="Left" Background="White" CornerRadius="8" Padding="8" Width="260" VerticalAlignment="Top" Margin="0,0,20,0">
+      <Image x:Name="Picture" Source="/Assets/UniversalPatcher.JPG" />
+    </Border>
+    <StackPanel Spacing="4">
+      <TextBlock x:Name="ProductText" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock x:Name="VersionText" Foreground="{DynamicResource MutedBrush}" />
+      <TextBlock x:Name="CopyrightText" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+      <HyperlinkButton x:Name="CompanyLink" Padding="0,2" Click="OnHomepageClick" ToolTip.Tip="{x:Static local:Links.Homepage}">
+        <TextBlock x:Name="CompanyText" TextWrapping="Wrap" />
+      </HyperlinkButton>
+      <SelectableTextBlock x:Name="DescriptionText" TextWrapping="Wrap" Background="Transparent" Margin="0,8,0,0" />
+    </StackPanel>
+  </DockPanel>
+</Window>

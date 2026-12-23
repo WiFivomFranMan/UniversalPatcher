@@ -34,6 +34,9 @@ namespace UniversalPatcher
         /// <summary>Lets the user tick which definition files to load. Returns null when cancelled.</summary>
         public static Func<DefinitionChoiceRequest, DefinitionChoice> ChooseDefinitions { get; set; }
 
+        /// <summary>Lets the user choose one file of a list. Returns null when cancelled.</summary>
+        public static Func<FileChoiceRequest, string> ChooseFile { get; set; }
+
         /// <summary>Asks what to do when a log profile's PID differs from the master list.</summary>
         public static Func<PidMismatchRequest, PidMismatchChoice> ResolvePidMismatch { get; set; }
 
@@ -72,6 +75,7 @@ namespace UniversalPatcher
     {
         public string Title { get; init; }
         public string Prompt { get; init; }
+        /// <summary>Tuner configs. When this is empty and duplicates cannot be skipped, the question is about TableSeek files only.</summary>
         public IReadOnlyList<string> TunerFiles { get; init; }
         public IReadOnlyList<string> SelectedTunerFiles { get; init; }
         public IReadOnlyList<string> TableSeekFiles { get; init; }
@@ -84,6 +88,15 @@ namespace UniversalPatcher
         public List<string> TunerFiles { get; init; } = new List<string>();
         public List<string> TableSeekFiles { get; init; } = new List<string>();
         public bool SkipDuplicates { get; init; }
+    }
+
+    public sealed class FileChoiceRequest
+    {
+        public string Title { get; init; }
+        public string Prompt { get; init; }
+        public IReadOnlyList<string> Files { get; init; }
+        /// <summary>The file selected at first. When it is not in the list, that is the first one.</summary>
+        public string SelectedFile { get; init; }
     }
 
     public sealed class PidMismatchRequest

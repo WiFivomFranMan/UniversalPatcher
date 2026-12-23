@@ -50,6 +50,7 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
     [InlineData("e55-badsum", "shortcut")]
     [Trait("Parity", "action:FrmPatcher.btnCheckSums.Click")]
     [Trait("Parity", "action:FrmPatcher.saveToolStripMenuItem.Click>saveToolStripMenuItem_Click_1")]
+    [Trait("Parity", "method:FrmPatcher.btnSaveBin_Click(object,EventArgs)")]
     public async Task Fixed_file_is_written_only_when_it_is_saved(string name, string how)
     {
         using var bin = engine.OpenSynthetic(name);
@@ -410,10 +411,11 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         log.TextArea.Focus();
         Shortcut(window, PhysicalKey.C);
         Assert.Equal("two three\nfour", (await window.Clipboard!.TryGetTextAsync())?.ReplaceLineEndings("\n"));
-        string all = log.Document.Text;
+        // As in the original, the user can write into the log.
         window.KeyTextInput("x");
-        window.KeyPressQwerty(PhysicalKey.Delete, RawInputModifiers.None);
-        Assert.Equal(all, log.Document.Text);
+        Assert.Equal("one x\n", log.Document.Text[start..]);
+        Shortcut(window, PhysicalKey.Z);
+        Assert.Equal("one two three\nfour\n", log.Document.Text[start..]);
 
         // A message of the window itself starts on a new line, also when the engine has not finished its line.
         Helpers.Logger("unfinished", false);
@@ -640,9 +642,15 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
     [Trait("Parity", "action:frmFileSelection.this.Load")]
     [Trait("Parity", "action:frmFileSelection.this.FormClosing")]
     [Trait("Parity", "method:frmFileSelection.LoadFiles(string)")]
+    [Trait("Parity", "setting:FileSelectionWindowSize")]
+    [Trait("Parity", "setting:FileSelectionWindowLocation")]
+    [Trait("Parity", "setting:FileSelectionWindowState")]
+    [Trait("Parity", "engine:ListViewColumnSorter")]
+    [Trait("Parity", "engine:ListViewColumnSorter.MyComparer")]
     [Trait("Parity", "method:frmFileSelection.ctor()")]
     public async Task File_selection_lists_filters_sorts_and_remembers()
     {
+        Upatcher.AppSettings.MainWindowPersistence = true;
         string sub = Directory.CreateDirectory(Path.Combine(Bins, "sub")).FullName;
         void Put(string name, int size) => File.WriteAllBytes(Path.Combine(Bins, name), new byte[size]);
         Put("b.bin", 9);
@@ -718,7 +726,7 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
             Assert.Contains("nowhere", Text(selection, "StatusText"));
 
             // Cancel does nothing, but the window keeps its size.
-            (selection.Width, selection.Height) = (700, 480);
+            (selection.Width, selection.Height, selection.Position) = (700, 480, new Avalonia.PixelPoint(25, 35));
             Dispatcher.UIThread.RunJobs();
             Click(selection, Find<Button>(selection, "CancelButton"));
             await Until(() => window.OwnedWindows.Count == 0, "the file selection closes");
@@ -726,7 +734,16 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
             Assert.Equal("", Helpers.GetLastFolder(Helpers.BinFilter));
             Assert.Contains("<Width>700</Width>", File.ReadAllText(Path.Combine(engine.DataFolder, "universalpatcher.xml")));
             selection = await Choosing(window, "ChecksumMenu", "FixFilesItem");
-            Assert.Equal((700, 480), (selection.ClientSize.Width, selection.ClientSize.Height));
+            Assert.Equal((700, 480, new Avalonia.PixelPoint(25, 35)), (selection.ClientSize.Width, selection.ClientSize.Height, selection.Position));
+            selection.WindowState = WindowState.Maximized;
+            Dispatcher.UIThread.RunJobs();
+            selection.Close();
+            await Until(() => window.OwnedWindows.Count == 0, "the file selection closes");
+            Assert.Equal("", Upatcher.LoadSettings());
+            Assert.Equal((new System.Drawing.Size(700, 480), new System.Drawing.Point(25, 35), System.Windows.Forms.FormWindowState.Maximized),
+                (Upatcher.AppSettings.FileSelectionWindowSize, Upatcher.AppSettings.FileSelectionWindowLocation, Upatcher.AppSettings.FileSelectionWindowState));
+            selection = await Choosing(window, "ChecksumMenu", "FixFilesItem");
+            Assert.Equal(WindowState.Maximized, selection.WindowState);
             selection.Close();
             window.Close();
         }

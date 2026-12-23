@@ -16,9 +16,14 @@ timed() {
   return $code
 }
 for part in 1 2 3 4; do run "part$part" -preEnumerateTheories -trait "Part=$part"; done
+others=()
 rest=(-preEnumerateTheories -trait- Part=1 -trait- Part=2 -trait- Part=3 -trait- Part=4)
-run window "${rest[@]}" -class UniversalPatcher.Tests.WindowTests
-run other "${rest[@]}" -class- UniversalPatcher.Tests.WindowTests
+# The slowest classes get a process of their own. "other" has whatever is not named here.
+for class in WindowTests EditingTests SettingsWindowTests PatcherWindowTests StartTests LogTests; do
+  run "$class" "${rest[@]}" -class "UniversalPatcher.Tests.$class"
+  others+=(-class- "UniversalPatcher.Tests.$class")
+done
+run other "${rest[@]}" "${others[@]}"
 failed=0
 for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
 times=

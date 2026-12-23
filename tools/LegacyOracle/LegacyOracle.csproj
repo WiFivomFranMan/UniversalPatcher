@@ -56,6 +56,9 @@
     <Compile Include="..\..\tests\Shared\OlsText.cs">
       <Link>OlsText.cs</Link>
     </Compile>
+    <Compile Include="..\..\tests\Shared\WindowSearches.cs">
+      <Link>WindowSearches.cs</Link>
+    </Compile>
   </ItemGroup>
   <Target Name="CheckLegacyDir" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(LegacyDir)\UniversalPatcher.exe')" Text="Set /p:LegacyDir= to the folder of the built original UniversalPatcher.exe, see README.md" />

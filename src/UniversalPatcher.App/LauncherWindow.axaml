@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UniversalPatcher.App.LauncherWindow"
+        Title="Universal Patcher"
+        Width="440" SizeToContent="Height" CanResize="False" WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="20" Spacing="16">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button x:Name="PatcherButton" Classes="accent" Content="_Patcher" Click="OnPatcherClick" IsDefault="True" ToolTip.Tip="Read bin files, check and fix their checksums" />
+      <Button x:Name="SettingsButton" Content="_Settings…" Click="OnSettingsClick" />
+      <Button x:Name="AboutButton" Content="_About" Click="OnAboutClick" />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Mode" FontWeight="SemiBold" />
+        <RadioButton x:Name="TouristMode" GroupName="Mode" Content="Tourist" Click="OnModeClick" ToolTip.Tip="Very limited functionality, only basic open and save are available" />
+        <RadioButton x:Name="BasicMode" GroupName="Mode" Content="Basic" Click="OnModeClick" ToolTip.Tip="Common functions available" />
+        <RadioButton x:Name="AdvancedMode" GroupName="Mode" Content="Advanced" Click="OnModeClick" ToolTip.Tip="For professional users. All functions available" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="4">
+        <TextBlock Text="Open at startup" FontWeight="SemiBold" />
+        <RadioButton x:Name="StartLauncher" GroupName="Start" Content="Launcher (this)" Click="OnStartClick" />
+        <RadioButton x:Name="StartPatcher" GroupName="Start" Content="Patcher" Click="OnStartClick" />
+      </StackPanel>
+    </Grid>
+    <TextBlock x:Name="ProblemText" IsVisible="False" TextWrapping="Wrap" Foreground="{DynamicResource FailBrush}" />
+  </StackPanel>
+</Window>

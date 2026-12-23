@@ -37,7 +37,7 @@ $W/tool/LegacyOracle.exe --data $W/export --out tests/golden
 
 ## What is recorded
 
-`file, size, openedSha256, configFile, os, segments[], info { all[], chkRange, ... }, fixed { needFix, sha256 }, saves { bin, cal, phz, tun, ols, inPlace }, maps[], log[]`
+`file, size, openedSha256, configFile, os, segments[], info { all[], chkRange, ... }, fixed { needFix, sha256 }, saves { bin, cal, phz, tun, ols, inPlace }, window { segments, btnSaveCSV, btnSaveDecCsv, search }, maps[], log[]`
 
 - Segment values are the texts of the `SegmentInfo` getters, untrimmed. `!Name` is the exception that the getter threw.
 - `openedSha256` is the image as it was loaded. Only for the other file formats: for a `.bin` it is the hash in `inputs.sha256`.
@@ -53,6 +53,11 @@ $W/tool/LegacyOracle.exe --data $W/export --out tests/golden
     the hash of the unpacked contents, because each .NET version packs a little differently. Missing when there is no file.
   - `isTarget`: the original now regards the new file as the open one, which it only does when saving worked.
   - `modified`: `BufModified()` afterwards, so whether the file differs from the image in memory.
+- `window` is what the Patcher window does with the open file, as the number of lines and the hash of the text. Missing for an
+  image that has no contents.
+  - `segments`: rows in its list of segments. `btnSaveCSV` and `btnSaveDecCsv`: that list as the two buttons save it.
+    The original leaves out the last row, so a comparison has to do that too.
+  - `search`: what the custom search writes to the log for the searches of `tests/Shared/WindowSearches.cs`.
 - `log` has the messages of opening the file and fixing the checksums. Two things are changed: the application folder is
   `<app>/` with `/` separators, and source line numbers in error messages are `line #:`.
 
@@ -62,5 +67,7 @@ $W/tool/LegacyOracle.exe --data $W/export --out tests/golden
   (`stock` depends on it), and the tool stops if its tables are empty.
 - Default settings, never the saved ones of the user. No windows: of a `.phz` with several controllers the original opens the
   first one when there is no window to ask. A case which takes over 3 minutes fails (open dialog).
+- The two buttons that save the list ask for a file name. `Helpers.SelectSaveFile` is replaced in the memory of this process
+  to answer that. Everything before and after it is the original.
 - Every case gets a new process and a clean temporary copy of `XML` and `DB`, because opening a file changes them:
   it creates `*-platform.xml`, adds lines to `GM-V6.txt` and updates `cvn.mdb`. The logs are those of a first opening.

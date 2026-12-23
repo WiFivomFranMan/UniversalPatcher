@@ -186,6 +186,12 @@
     "chkCS1": "6a70b425f80608d68096438f46745a246ce41ddab65de9753b21cf937e12bfe9",
     "chkCS2": "371dacc086341f154b93f4219b27fab56e75e2fb82bd60836f94aa70ecde9b88"
   },
+  "window": {
+    "segments": 7,
+    "btnSaveCSV": "7 lines 44172b0ae09dbdfb30a9952a00dd0dc5904f901845488396160da181b87d2875",
+    "btnSaveDecCsv": "7 lines e1454617c67de5ac06e0f049ce52c69d2ab9008ba79367d858ba8942d5ee29fe",
+    "search": "17 lines 78482602c22503cc55928d0b0e3ff22bffe61b8e3a14a4c89b4dfe9d265b34bc"
+  },
   "fixed": {
     "needFix": true,
     "sha256": "490cac8c7123981b3e9d6cd4fb2b34291c342047309c83ccdaf15e4e0c09554c"

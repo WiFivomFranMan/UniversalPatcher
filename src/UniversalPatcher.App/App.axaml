@@ -17,6 +17,7 @@
           <SolidColorBrush x:Key="MutedBrush" Color="#5F6368" />
           <SolidColorBrush x:Key="LineBrush" Color="#D9DCE1" />
           <SolidColorBrush x:Key="PanelBrush" Color="#F5F6F8" />
+          <SolidColorBrush x:Key="HitBrush" Color="#FFE08A" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="OkBrush" Color="#6DD58C" />
@@ -24,6 +25,7 @@
           <SolidColorBrush x:Key="MutedBrush" Color="#A8ADB4" />
           <SolidColorBrush x:Key="LineBrush" Color="#3A3E45" />
           <SolidColorBrush x:Key="PanelBrush" Color="#24272C" />
+          <SolidColorBrush x:Key="HitBrush" Color="#6B5300" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
       <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace</FontFamily>

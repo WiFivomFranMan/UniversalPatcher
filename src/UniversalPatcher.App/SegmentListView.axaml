@@ -1,0 +1,31 @@
+<DataGrid xmlns="https://github.com/avaloniaui"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:up="using:UniversalPatcher"
+          x:Class="UniversalPatcher.App.SegmentListView"
+          x:DataType="up:StaticSegmentInfo"
+          IsReadOnly="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
+          GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+  <DataGrid.Columns>
+    <DataGridTextColumn Header="Segment" Binding="{Binding Name}" FontWeight="SemiBold" Width="Auto" />
+    <DataGridTemplateColumn Header="File" Width="280" SortMemberPath="FileName">
+      <DataTemplate x:DataType="up:StaticSegmentInfo">
+        <TextBlock Text="{Binding FileName}" ToolTip.Tip="{Binding FileName}" TextTrimming="LeadingCharacterEllipsis" VerticalAlignment="Center" Margin="8,0" />
+      </DataTemplate>
+    </DataGridTemplateColumn>
+    <DataGridTextColumn Header="Config" Binding="{Binding XmlFile}" Width="Auto" />
+    <DataGridTextColumn Header="Address" Binding="{Binding Address}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Swap address" Binding="{Binding SwapAddress}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Swap size (hex)" Binding="{Binding SwapSize}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Size (hex)" Binding="{Binding Size}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Checksum 1" Binding="{Binding CS1}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Checksum 2" Binding="{Binding CS2}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Calculated 1" Binding="{Binding CS1Calc}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Calculated 2" Binding="{Binding CS2Calc}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="CVN" Binding="{Binding cvn}" FontFamily="{DynamicResource MonoFont}" Width="Auto" />
+    <DataGridTextColumn Header="Stock" Binding="{Binding Stock}" Width="Auto" />
+    <DataGridTextColumn Header="Part number" Binding="{Binding PN}" Width="Auto" />
+    <DataGridTextColumn Header="Version" Binding="{Binding Ver}" Width="Auto" />
+    <DataGridTextColumn Header="Nr" Binding="{Binding SegNr}" Width="Auto" />
+    <DataGridTextColumn Header="Extra info" Binding="{Binding ExtraInfo}" Width="320" />
+  </DataGrid.Columns>
+</DataGrid>

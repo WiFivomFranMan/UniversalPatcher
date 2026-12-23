@@ -1,6 +1,6 @@
 id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
-form:FrmAsk,todo,Group,,FrmAsk,,,,Source/frmAsk.cs:12,117,0ad26e2d29,,,,,
-action:FrmAsk.btnCancel.Click>button2_Click,todo,Cancel,,FrmAsk,btnCancel,Click,button2_Click,Source/frmAsk.Designer.cs:76,5,6d23903e50,,,,,
-action:FrmAsk.btnOK.Click>button1_Click,todo,OK,,FrmAsk,btnOK,Click,button1_Click,Source/frmAsk.Designer.cs:65,5,8f495f14a2,,,,,
-control:FrmAsk.TextBox1,todo,[TextBox],,FrmAsk,TextBox1,,(not used by the form's code),Source/frmAsk.Designer.cs:33,,ff2e7abfcd,,,,,
-method:FrmAsk.ctor(),todo,,,FrmAsk,,,ctor(),Source/frmAsk.cs:14,4,5d93c0a5ff,,,,,
+form:FrmAsk,done,Group,,FrmAsk,,,,Source/frmAsk.cs:12,117,0ad26e2d29,AskTextDialog,SmallWindowTests.Question_for_a_text,,0ad26e2d29,Test: asks with a text to start with and answers in every way. Different on purpose: Enter and Escape work.
+action:FrmAsk.btnCancel.Click>button2_Click,done,Cancel,,FrmAsk,btnCancel,Click,button2_Click,Source/frmAsk.Designer.cs:76,5,6d23903e50,AskTextDialog,SmallWindowTests.Question_for_a_text,,6d23903e50,Test: clicks Cancel and gets no text.
+action:FrmAsk.btnOK.Click>button1_Click,done,OK,,FrmAsk,btnOK,Click,button1_Click,Source/frmAsk.Designer.cs:65,5,8f495f14a2,AskTextDialog,SmallWindowTests.Question_for_a_text,,8f495f14a2,Test: types a text and clicks OK.
+control:FrmAsk.TextBox1,done,[TextBox],,FrmAsk,TextBox1,,(not used by the form's code),Source/frmAsk.Designer.cs:33,,ff2e7abfcd,AskTextDialog,SmallWindowTests.Question_for_a_text,,ff2e7abfcd,Test: reads the text to start with and types over it.
+method:FrmAsk.ctor(),done,,,FrmAsk,,,ctor(),Source/frmAsk.cs:14,4,5d93c0a5ff,AskTextDialog.AskTextDialog,SmallWindowTests.Question_for_a_text,,5d93c0a5ff,Test: opens the window and reads title and question.

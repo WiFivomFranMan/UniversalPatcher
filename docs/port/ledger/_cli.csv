@@ -1,15 +1,15 @@
 id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,approved_by,verified,notes
-cli:arg0/-,todo,"argument 1 contains ""-""",,,,,,Source/PatcherFunctions.cs:700,3,2edade0cd1,,,,,
-cli:arg0/advanced,todo,"argument 1 contains ""advanced""",,,,,,Source/PatcherFunctions.cs:734,1,f346279f1d,,,,,
-cli:arg0/basic,todo,"argument 1 contains ""basic""",,,,,,Source/PatcherFunctions.cs:732,1,a469bd6173,,,,,
+cli:arg0/-,done,"argument 1 contains ""-""",,,,,,Source/PatcherFunctions.cs:700,3,2edade0cd1,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,2edade0cd1,"Test: starts the program with these words and compares window, mode and settings file"
+cli:arg0/advanced,done,"argument 1 contains ""advanced""",,,,,,Source/PatcherFunctions.cs:734,1,f346279f1d,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,f346279f1d,"Test: starts the program with these words and compares window, mode and settings file"
+cli:arg0/basic,done,"argument 1 contains ""basic""",,,,,,Source/PatcherFunctions.cs:732,1,a469bd6173,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,a469bd6173,"Test: starts the program with these words and compares window, mode and settings file"
 cli:arg0/j2534server,todo,"argument 1 contains ""j2534server""",,,,,,Source/PatcherFunctions.cs:704,25,57d3f874ca,,,,,
-cli:arg0/tourist,todo,"argument 1 contains ""tourist""",,,,,,Source/PatcherFunctions.cs:730,1,9e15c25510,,,,,
-cli:arg1/launcher,todo,"argument 2 contains ""launcher""",,,,,,Source/PatcherFunctions.cs:779,3,7dd418e1c5,,,,,
+cli:arg0/tourist,done,"argument 1 contains ""tourist""",,,,,,Source/PatcherFunctions.cs:730,1,9e15c25510,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,9e15c25510,"Test: starts the program with these words and compares window, mode and settings file"
+cli:arg1/launcher,done,"argument 2 contains ""launcher""",,,,,,Source/PatcherFunctions.cs:779,3,7dd418e1c5,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,7dd418e1c5,"Test: starts the program with these words and compares window, mode and settings file"
 cli:arg1/logger,todo,"argument 2 contains ""logger""",,,,,,Source/PatcherFunctions.cs:799,3,8d6e45a7a7,,,,,
-cli:arg1/patcher,todo,"argument 2 contains ""patcher""",,,,,,Source/PatcherFunctions.cs:795,3,a9c96b9447,,,,,
+cli:arg1/patcher,done,"argument 2 contains ""patcher""",,,,,,Source/PatcherFunctions.cs:795,3,a9c96b9447,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,a9c96b9447,"Test: starts the program with these words and compares window, mode and settings file"
 cli:arg1/serialport,todo,"argument 2 contains ""serialport""",,,,,,Source/PatcherFunctions.cs:803,3,249bb47f7e,,,,,
 cli:arg1/tuner,todo,"argument 2 contains ""tuner""",,,,,,Source/PatcherFunctions.cs:783,11,b311b7ed28,,,,,
-cli:none/Launcher,todo,"no arguments, OpenInStartup setting = Launcher",,,,,,Source/PatcherFunctions.cs:818,3,f31a1c30bd,,,,,
+cli:none/Launcher,done,"no arguments, OpenInStartup setting = Launcher",,,,,,Source/PatcherFunctions.cs:818,3,f31a1c30bd,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,f31a1c30bd,"Test: starts the program with these words and compares window, mode and settings file"
 cli:none/Logger,todo,"no arguments, OpenInStartup setting = Logger",,,,,,Source/PatcherFunctions.cs:821,3,0de8c455f8,,,,,
-cli:none/Patcher,todo,"no arguments, OpenInStartup setting = Patcher",,,,,,Source/PatcherFunctions.cs:824,3,813b67fc3a,,,,,
+cli:none/Patcher,done,"no arguments, OpenInStartup setting = Patcher",,,,,,Source/PatcherFunctions.cs:824,3,813b67fc3a,StartRequest.From;Shell.StartAsync,StartTests.Command_line_and_setting_choose_window_and_mode,,813b67fc3a,"Test: starts the program with these words and compares window, mode and settings file"
 cli:none/Tuner,todo,"no arguments, OpenInStartup setting = Tuner",,,,,,Source/PatcherFunctions.cs:827,11,5c4bc34eba,,,,,

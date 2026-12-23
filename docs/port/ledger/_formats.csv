@@ -2,7 +2,7 @@ id,status,text,path,form,control,event,handler,legacy,lines,hash,impl,test,appro
 format:ext/adx,todo,file extension,,,.adx,,,Source/AldlLibrary.cs:487,,799cb24fca,,,,,
 format:ext/bin,done,file extension,,,.bin,,,Source/Helpers.cs:28,,51a1f05af8,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,51a1f05af8,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/cal,done,file extension,,,.cal,,,Source/Helpers.cs:28,,f28c5d59eb,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,f28c5d59eb,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
-format:ext/csv,todo,file extension,,,.csv,,,Source/Helpers.cs:27,,53bb9b0b38,,,,,
+format:ext/csv,done,file extension,,,.csv,,,Source/Helpers.cs:27,,53bb9b0b38,SegmentListCsv.Write,ListAndSearchTests.Lists_and_searches_match_the_original,,53bb9b0b38,"Test: the lists of 174 images are what the original wrote, always with Windows line endings"
 format:ext/dat,todo,file extension,,,.dat,,,Source/frmEditXML.cs:566,,947d5a35ff,,,,,
 format:ext/dbc,todo,file extension,,,.dbc,,,Source/DataLogger/frmLogger.cs:8619,,e93f0a474e,,,,,
 format:ext/ds,todo,file extension,,,.ds,,,Source/AldlLibrary.cs:179,,f9c7af7ebc,,,,,
@@ -15,7 +15,7 @@ format:ext/ols,done,file extension,,,.ols,,,Source/Helpers.cs:28,,56b3097935,Mai
 format:ext/patch,todo,file extension,,,.patch,,,Source/Helpers.cs:25,,a4895eb44a,,,,,
 format:ext/phz,done,file extension,,,.phz,,,Source/Helpers.cs:28,,3de8e91cf3,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,3de8e91cf3,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
 format:ext/py,todo,file extension,,,.py,,,Source/CpuIdentifyForm.cs:239,,6e491c0288,,,,,
-format:ext/rtf,todo,file extension,,,.rtf,,,Source/Helpers.cs:54,,b97d62f2e9,,,,,
+format:ext/rtf,done,file extension,,,.rtf,,,Source/Helpers.cs:54,,b97d62f2e9,RtfLogFile;RtfText.Write,LogTests.Log_goes_to_the_screen_and_to_a_file;LogTests.Log_is_saved_with_its_bold_parts,,b97d62f2e9,Test: reads both kinds of file back and compares text and bold parts
 format:ext/s19,todo,file extension,,,.s19,,,Source/frmTuner.cs:6699,,d1b5690351,,,,,
 format:ext/sgm,todo,file extension,,,.sgm,,,Source/frmTuner.cs:6640,,81628bd711,,,,,
 format:ext/tun,done,file extension,,,.tun,,,Source/Helpers.cs:28,,3cee866e17,MainWindow.OnOpenClick,WindowTests.Open_button_menu_and_shortcut_open_the_picked_file,,3cee866e17,Test: opens such a file through the window with the system's file dialog replaced. SegmentTests.Matches_the_original compares the contents with the original's.
@@ -31,10 +31,10 @@ format:filter/AnalyzerFilter,todo,Analyzer files (*.txt)|*.txt|All files (*.*)|*
 format:filter/AutodetectFilter,todo,Autodetect files (*.xml)|*.xml|All files (*.*)|*.*,,,AutodetectFilter,open,,Source/Helpers.cs:44,,355afe4ca8,,,,,
 format:filter/BinFilter,done,BIN files (*.bin;*.phz;*.cal;*.tun;*.ols)|*.bin;*.phz;*.cal;*.tun;*.ols|All files (*.*)|*.*,,,BinFilter,open+save,,Source/Helpers.cs:28,,2ef141b7e4,FilePicker.FileTypes,EditingTests.File_windows_get_the_types_of_the_original_filters,,2ef141b7e4,
 format:filter/ChecksumSearchFilter,todo,Cksum files (*.xml)|*.xml|All files (*.*)|*.*,,,ChecksumSearchFilter,open+save,,Source/Helpers.cs:35,,56dca50443,,,,,
-format:filter/CsvFilter,todo,CSV files (*.csv)|*.csv|All files (*.*)|*.*,,,CsvFilter,open+save,,Source/Helpers.cs:29,,a89a41b477,,,,,
+format:filter/CsvFilter,done,CSV files (*.csv)|*.csv|All files (*.*)|*.*,,,CsvFilter,open+save,,Source/Helpers.cs:29,,a89a41b477,MainViewModel.SaveListAsync;FilePicker.PickAsync,PatcherWindowTests.Lists_are_saved_as_csv,,a89a41b477,Test: compares the file type and extension the file window is asked for
 format:filter/DashboardFilter,todo,Dash files (*.xml)|*.xml|All files (*.*)|*.*,,,DashboardFilter,open+save,,Source/Helpers.cs:47,,c799bd797d,,,,,
 format:filter/DbcFilter,todo,DBC files (*.dbc)|*.dbc|All files (*.*)|*.*,,,DbcFilter,open,,Source/Helpers.cs:30,,0e0d6b4b6a,,,,,
-format:filter/DebuglogFilter,todo,Debug log files (*.txt)|*.txt|All files (*.*)|*.*,,,DebuglogFilter,save,,Source/Helpers.cs:50,,1eb21e7853,,,,,
+format:filter/DebuglogFilter,done,Debug log files (*.txt)|*.txt|All files (*.*)|*.*,,,DebuglogFilter,save,,Source/Helpers.cs:50,,1eb21e7853,MainViewModel.SwitchDebugFileAsync;FilePicker.PickAsync,LogTests.Debug_text_goes_to_a_file_of_its_own,,1eb21e7853,Test: compares the file type and extension the file window is asked for
 format:filter/DisplayProfileFilter,todo,DisplayProfile files (*.xml)|*.xml|All files (*.*)|*.*,,,DisplayProfileFilter,open+save,,Source/Helpers.cs:36,,ea887f70a4,,,,,
 format:filter/HistogramFilter,todo,Histogram files (*.xml)|*.xml|All files (*.*)|*.*,,,HistogramFilter,open+save,,Source/Helpers.cs:34,,1345ba66e2,,,,,
 format:filter/JProfileFilter,todo,Jprofile files (*.xml)|*.xml|All files (*.*)|*.*,,,JProfileFilter,open+save,,Source/Helpers.cs:33,,f22a5b6e0d,,,,,
@@ -43,7 +43,7 @@ format:filter/PidParmFilter,todo,PidParameter files (*.xml)|*.xml|All files (*.*
 format:filter/PlatformConfigFilter,todo,Platform files (*.xml)|*.xml|All files (*.*)|*.*,,,PlatformConfigFilter,open+save,,Source/Helpers.cs:41,,a43994f004,,,,,
 format:filter/ProfileFilter,todo,XML files (*.xml)|*.xml|LogProfile files (*.logprofile)|*.logprofile|All files (*.*)|*.*,,,ProfileFilter,open+save,,Source/Helpers.cs:56,,73f0923d40,,,,,
 format:filter/RtfFTxtFilter,todo,RTF or TXT (*.rtf;*.txt)|*.rtf;*.txt|All files (*.*)|*.*,,,RtfFTxtFilter,open,,Source/Helpers.cs:55,,280fb2d12e,,,,,
-format:filter/RtfFilter,todo,RTF files (*.rtf)|*.rtf|All files (*.*)|*.*,,,RtfFilter,save,,Source/Helpers.cs:54,,03b0db45e5,,,,,
+format:filter/RtfFilter,done,RTF files (*.rtf)|*.rtf|All files (*.*)|*.*,,,RtfFilter,save,,Source/Helpers.cs:54,,03b0db45e5,MainViewModel.SaveLogAsync;FilePicker.PickAsync,LogTests.Log_is_saved_with_its_bold_parts,,03b0db45e5,Test: compares the file type and extension the file window is asked for
 format:filter/ScriptFilter,todo,Script files (*.txt)|*.txt|All files (*.*)|*.*,,,ScriptFilter,open+save,,Source/Helpers.cs:52,,645b0fd5e5,,,,,
 format:filter/SegmentConfigFilter,todo,SegmentConfig files (*.xml)|*.xml|All files (*.*)|*.*,,,SegmentConfigFilter,open+save,,Source/Helpers.cs:45,,6ca9566e2d,,,,,
 format:filter/SegmentseekFilter,todo,Segmentseek files (*.xml)|*.xml|All files (*.*)|*.*,,,SegmentseekFilter,open+save,,Source/Helpers.cs:42,,56122b860b,,,,,
@@ -101,4 +101,4 @@ format:xml/PcmPlatform,done,XML document,,,PcmPlatform,,,Source/PcmFile.cs:470,,
 format:xml/SWCNT,todo,XML document,,,SWCNT,,,Source/frmImportFile.cs:363,,916a10eea3,,,,,
 format:xml/SessionSettings,todo,XML document,,,SessionSettings,,,Source/frmTuner.cs:8182,,111f2e42d5,,,,,
 format:xml/UnitCatalog,todo,XML document,,,UnitCatalog,,,Source/UnitConversion.cs:141,,f479f3030a,,,,,
-format:xml/UpatcherSettings,todo,XML document,,,UpatcherSettings,,,Source/PatcherFunctions.cs:863,,5fdda3ddb4,,,,,
+format:xml/UpatcherSettings,done,XML document,,,UpatcherSettings,,,Source/PatcherFunctions.cs:863,,5fdda3ddb4,Upatcher.LoadSettings;UpatcherSettings.Save;StoredSettings.Change,StartTests.Damaged_settings_are_kept_and_reported,,5fdda3ddb4,"Test: writes and reads the settings, and starts with a damaged file. It is kept under another name. In the original it stays open and later changes cannot be stored."

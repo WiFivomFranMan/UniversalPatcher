@@ -57,14 +57,14 @@ Features are what a user can see or operate. Which item belongs where is set in 
 | | Milestone | Features | Finished when |
 |---|---|---:|---|
 | **M0** | **Proof of concept** | 26 | A bin opens on all three systems, its platform is detected, and segments and checksum status match the original |
-| **M1** | **File info, checksum fix, save** | 203 | Bins can be checked, fixed and saved; settings and the main window work |
-| **M2** | **Tuner** | 915 | Table list, table editor, compare, import/export and mass editing replace the original for daily tuning |
-| **M3** | **Remaining Patcher tools** | 447 | Patches, segment swap and extract, XML editors, checksum research |
+| **M1** | **File info, checksum fix, save** | 183 | Bins can be checked, fixed and saved; settings and the main window work |
+| **M2** | **Tuner** | 917 | Table list, table editor, compare, import/export and mass editing replace the original for daily tuning |
+| **M3** | **Remaining Patcher tools** | 458 | Patches, segment swap and extract, XML editors, checksum research |
 | **M4** | **Databases** | 48 | CVN, TinyTuner and V6 cross-reference data can be read and edited without Microsoft Access drivers |
-| **M5** | **Logger, serial devices** | 579 | Logging, profiles, DTCs, scripts and consoles work with serial and network adapters |
+| **M5** | **Logger, serial devices** | 584 | Logging, profiles, DTCs, scripts and consoles work with serial and network adapters |
 | **M6** | **Graphs, dashboard, histogram** | 173 | Live and recorded data can be charted |
 | **M7** | **J2534 and other hardware** | 161 | J2534 where a driver exists, FTDI, GM 5-byte keys, reading and writing a PCM |
-| **M8** | **Packaging** | 16 | Signed, installable downloads for each system |
+| **M8** | **Packaging** | 18 | Signed, installable downloads for each system |
 
 M2 and M5 are by far the largest and will be split into smaller steps when they start. M4 only depends on M1, and M5 does not depend on M2 to M4, so they can move forward side by side.
 

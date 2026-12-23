@@ -41,7 +41,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         Helpers.uPLogger.UpLogUpdated += OnEngineLog;
     }
 
-    public void Dispose() => Helpers.uPLogger.UpLogUpdated -= OnEngineLog;
+    public void Dispose()
+    {
+        CloseLogs();
+        Helpers.uPLogger.UpLogUpdated -= OnEngineLog;
+    }
 
     public bool CanOpen => IsReady && !IsBusy;
     public bool CanSave => CanOpen && HasFile;
@@ -151,6 +155,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             try { result = await Task.Run(job); }
             catch (Exception ex) { problem = ex.Message; }
             (Report, IsModified, AutodetectConfig, IsBusy) = (fileReport, fileModified, autodetect, false);
+            RefreshLists();
+            OnPropertyChanged(nameof(DebugToFile));
             if (problem == "")
                 Status = result;
             else
@@ -280,37 +286,17 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             : "Saved " + name + (warned ? ". The log has a warning about this file." : "."));
     }
 
-    /// <summary>Whether checksums are fixed automatically when a file is saved. The original has this among its settings.</summary>
-    public bool FixWhenSaving
-    {
-        get => IsReady && !Upatcher.AppSettings.DisableAutoFixChecksum;
-        set
-        {
-            if (!IsReady || value == FixWhenSaving)
-                return;
-            Upatcher.AppSettings.DisableAutoFixChecksum = !value;
-            try
-            {
-                Upatcher.AppSettings.Save();
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                Tell("This choice only counts until the program closes, because it could not be stored: " + ex.Message);
-            }
-            OnPropertyChanged();
-        }
-    }
-    partial void OnIsReadyChanged(bool value) => OnPropertyChanged(nameof(FixWhenSaving));
-
     // ---------------------------------------------------------------- unsaved changes
 
     /// <summary>Whether the window cannot close right away.</summary>
-    public bool MustAskBeforeClosing => IsBusy || IsModified || FileIsGone;
+    /// <param name="byUser">The user closes this window, rather than the system or the program all of them.</param>
+    public bool MustAskBeforeClosing(bool byUser) => IsBusy || IsModified || FileIsGone || byUser && Settings.ConfirmProgramExit;
+    private bool HasUnsavedChanges => file != null && fileModified || FileIsGone;
     private bool FileIsGone => file != null && !File.Exists(file.FileName);
 
-    /// <summary>Lets the running job end and asks about unsaved changes.</summary>
+    /// <summary>Lets the running job end and asks about unsaved changes, or else whether to close at all.</summary>
     /// <returns>False when the window has to stay open.</returns>
-    public async Task<bool> MayCloseAsync()
+    public async Task<bool> MayCloseAsync(bool byUser)
     {
         bool may = false;
         stopping = true;
@@ -318,7 +304,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         await RunAsync("Closing…", () =>
         {
             stopping = false;
-            may = KeepChanges(out string why);
+            string why = "";
+            may = HasUnsavedChanges || !byUser ? KeepChanges(out why) : ConfirmExit();
             return may || why == "" ? before : why;
         });
         return may;
@@ -330,7 +317,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private bool KeepChanges(out string why)
     {
         why = "";
-        if (file == null || !fileModified && !FileIsGone)
+        if (file == null || !HasUnsavedChanges)
             return true;
         string name = Path.GetFileName(file.FileName);
         DialogResult answer = HostServices.Ask(new HostQuestion
@@ -479,46 +466,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
         }
         return paths.Count;
-    }
-
-    // ---------------------------------------------------------------- log
-
-    private readonly List<LogPiece> pending = [];
-
-    /// <summary>New log text, several pieces at once. Raised on the UI thread.</summary>
-    public event Action<IReadOnlyList<LogPiece>>? Logged;
-
-    private void OnEngineLog(object? sender, UPLogger.UPLogString e)
-    {
-        if (!quiet)
-            Append(new LogPiece(e.LogText, e.Bold));
-    }
-
-    /// <summary>Tells the user something in the status line, and keeps it in the log.</summary>
-    public void Tell(string message)
-    {
-        Status = message;
-        Append(new LogPiece(message + Environment.NewLine, true, true));
-    }
-
-    private void Append(LogPiece piece)
-    {
-        lock (pending)
-        {
-            pending.Add(piece);
-            if (pending.Count > 1)
-                return;     // The UI thread has been asked already.
-        }
-        onUiThread(() =>
-        {
-            LogPiece[] pieces;
-            lock (pending)
-            {
-                pieces = [.. pending];
-                pending.Clear();
-            }
-            Logged?.Invoke(pieces);
-        });
     }
 }
 

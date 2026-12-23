@@ -1,4 +1,23 @@
 milestone,match,area
+M3,control:FrmPatcher.chkSearch*,Patcher window
+M3,control:FrmPatcher.chkTableSeek,Patcher window
+M3,action:FrmPatcher.chkCustomTableSearch.*,Patcher window
+M3,action:FrmPatcher.btnVisualSegments.*,Patcher window
+M3,control:FrmPatcher.numSuppress,Patcher window
+M3,method:FrmPatcher.saveToolStripMenuItem_Click(*,Patcher window
+M2,action:FrmMain.btnTuner.*,Launcher
+M2,action:FrmMain.radioTuner.*,Launcher
+M3,method:FrmMain.btnSegments_Click(*,Launcher
+M5,action:FrmMain.btnLogger.*,Launcher
+M5,action:FrmMain.radioLogger.*,Launcher
+M5,action:FrmMain.serialportServer*,Launcher
+M8,action:FrmMain.createShortcuts*,Launcher
+M8,form:FrmMain,Launcher
+M3,action:frmFileSelection.btnCustomdst.*,Segment and patch tools
+M3,form:frmFileSelection,Segment and patch tools
+M2,engine:UniversalPatcher.ExtensionMethods.DrawingControl,Table editor and viewers
+M2,native:user32.dll/*>DrawingControl,Table editor and viewers
+M5,engine:MyCheckBox,Logger tools
 M0,action:FrmPatcher.openToolStripMenuItem.*,Open bin and segment info
 M0,action:FrmPatcher.btnDisplayFileInfo.*,Open bin and segment info
 M0,action:FrmPatcher.this.Drag*,Open bin and segment info
@@ -57,7 +76,6 @@ M1,method:FrmPatcher.ShowCustomSearchResult(*,"File info, checksum fix and save"
 M1,method:FrmPatcher.SetWorkingMode(*,"File info, checksum fix and save"
 M1,method:FrmPatcher.fontToolStripMenuItem*(*,"File info, checksum fix and save"
 M1,method:FrmPatcher.btnSaveBin_Click(*,"File info, checksum fix and save"
-M1,method:FrmPatcher.saveToolStripMenuItem_Click(*,"File info, checksum fix and save"
 M3,group:FrmPatcher,Patcher window
 M7,path:frmLogger/J2534*,J2534 console and settings
 M7,path:frmLogger/Settings > J2534*,J2534 console and settings
@@ -196,9 +214,8 @@ M1,file:Source/Serializer.cs,"Engine: settings, start-up and shared code"
 M1,file:Source/FileSelectDialog.cs,"Engine: settings, start-up and shared code"
 M1,file:Source/ConfigSelectDialog.cs,"Engine: settings, start-up and shared code"
 M1,file:Source/ListViewSorter.cs,"Engine: settings, start-up and shared code"
-M1,file:Source/VerticalProgressBar.cs,"Engine: settings, start-up and shared code"
-M1,file:Source/MyCheckBox.cs,"Engine: settings, start-up and shared code"
-M1,file:Source/win32.cs,"Engine: settings, start-up and shared code"
+M8,file:Source/VerticalProgressBar.cs,Not used by the original
+M8,file:Source/win32.cs,Not used by the original
 M2,file:Source/TableData.cs,"Engine: tables, search and units"
 M2,file:Source/TableInfo.cs,"Engine: tables, search and units"
 M2,file:Source/TableSeek.cs,"Engine: tables, search and units"
@@ -388,7 +405,7 @@ M4,setting:CvnPopupAccepted,Settings: CVN
 M4,setting:RequireValidVerForStock,Settings: CVN
 M3,setting:EditXML*,Settings: XML editor
 M1,setting:OpenInStartup,Settings: general
-M1,setting:SuppressAfter,Settings: general
+M3,setting:SuppressAfter,Patcher window
 M1,setting:DebugOn,Settings: general
 M1,setting:DebugFont,Settings: general
 M1,setting:PatcherLogFont,Settings: general
@@ -415,11 +432,11 @@ M0,format:xml/List<osAddresses>,File formats
 M0,format:xml/PcmPlatform,File formats
 M1,format:ext/csv,File formats
 M1,format:ext/rtf,File formats
-M1,format:ext/txt,File formats
+M5,format:ext/txt,File formats
 M1,format:filter/CsvFilter,File formats
 M1,format:filter/RtfFilter,File formats
-M1,format:filter/RtfFTxtFilter,File formats
-M1,format:filter/TxtFilter,File formats
+M5,format:filter/RtfFTxtFilter,File formats
+M3,format:filter/TxtFilter,File formats
 M1,format:filter/DebuglogFilter,File formats
 M1,format:xml/UpatcherSettings,File formats
 M4,format:ext/mdb,File formats
@@ -514,5 +531,4 @@ M7,native:kernel32.dll/*>NativeMethods,"Engine: J2534, FTDI and GM keys"
 M5,native:*>LoggerUtils,Engine: logging and serial devices
 M5,native:*>frmLogger,Logger window
 M1,native:shell32.dll/*>Helpers,"Engine: settings, start-up and shared code"
-M1,native:user32.dll/*>DrawingControl,"Engine: settings, start-up and shared code"
-M1,native:kernel32.dll/*>Win32,"Engine: settings, start-up and shared code"
+M8,native:kernel32.dll/*>Win32,Not used by the original

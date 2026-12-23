@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UniversalPatcher.App.FontDialog"
+        Title="Select font"
+        Width="560" Height="520" MinWidth="420" MinHeight="380"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <Grid Margin="16" RowDefinitions="*,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="12" ColumnSpacing="16">
+    <DockPanel VerticalSpacing="8">
+      <TextBox x:Name="SearchBox" DockPanel.Dock="Top" PlaceholderText="Search fonts" />
+      <Border BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" CornerRadius="4">
+        <Panel>
+          <ListBox x:Name="FamilyList">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,5" /></Style>
+            </ListBox.Styles>
+          </ListBox>
+          <TextBlock x:Name="NothingText" Text="No font has this in its name." IsVisible="False" Margin="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" />
+        </Panel>
+      </Border>
+    </DockPanel>
+    <StackPanel Grid.Column="1" Width="150" Spacing="4">
+      <TextBlock Text="Size (points)" />
+      <NumericUpDown x:Name="SizeBox" Minimum="1" Maximum="999" ClipValueToMinMax="True" ParsingNumberStyle="Float" FormatString="0.##" Margin="0,0,0,8" />
+      <CheckBox x:Name="BoldBox" Content="Bold" />
+      <CheckBox x:Name="ItalicBox" Content="Italic" />
+      <CheckBox x:Name="UnderlineBox" Content="Underline" />
+      <CheckBox x:Name="StrikeoutBox" Content="Strikeout" />
+    </StackPanel>
+    <Border Grid.Row="1" Grid.ColumnSpan="2" Height="110" Padding="12" ClipToBounds="True" BorderThickness="1" BorderBrush="{DynamicResource LineBrush}" CornerRadius="4" Background="{DynamicResource PanelBrush}">
+      <DockPanel VerticalSpacing="8">
+        <TextBlock x:Name="ChosenText" DockPanel.Dock="Top" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" />
+        <ContentControl x:Name="Preview" VerticalContentAlignment="Center">
+          <TextBlock x:Name="PreviewText" Text="AaBbYyZz 0123456789 Checksum: FE9A903B" TextWrapping="NoWrap" />
+        </ContentControl>
+      </DockPanel>
+    </Border>
+    <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button x:Name="CancelButton" Content="Cancel" IsCancel="True" Click="OnCancelClick" />
+      <Button x:Name="OkButton" Content="OK" IsDefault="True" Classes="accent" Click="OnOkClick" />
+    </StackPanel>
+  </Grid>
+</Window>

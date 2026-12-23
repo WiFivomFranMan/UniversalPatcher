@@ -177,6 +177,9 @@ namespace UniversalPatcher
                 "This is a ZIP. manifest.json describes the controllers and images." + Environment.NewLine +
                 "Keep the whole file together - the images are checksummed and only valid as a set." + Environment.NewLine +
                 "Controller 1: main.bin (" + image.Length.ToString("N0", CultureInfo.InvariantCulture) + " bytes)" + Environment.NewLine;
+#if CROSSPLATFORM
+            readme = readme.Replace(Environment.NewLine, "\r\n");  //The same file on every system
+#endif
             string temp = destFile + ".tmp";
             using (ZipFile zip = new ZipFile())
             {

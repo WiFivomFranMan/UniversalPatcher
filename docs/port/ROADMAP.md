@@ -80,8 +80,9 @@ M2 and M5 are by far the largest and will be split into smaller steps when they 
 | Writing to a PCM goes through `PcmHammer.exe`, a Windows program | Read/Write PCM (M7) | Coordinate with the PCM Hammer project |
 | Large editable grids are the heart of the Tuner | M2 | Prototype the table editor first, with the biggest real tables |
 | Few sample bins can be shared publicly | All comparisons with the original | Testers run the same bins through both versions and compare the reports |
+| Text files (XDF, CSV, XML, reports) get the line endings of the system they are written on | Every export (M1 to M7) | Write Windows line endings everywhere, as the original does. Only a run on Linux or macOS shows a mistake |
 
-A mistake in a checksum or a saved bin can damage a control module. Anything that writes bins or talks to a vehicle must be compared byte for byte with the original before it is marked `done`.
+A mistake in a checksum or a saved bin can damage a control module. Anything that writes bins or talks to a vehicle must be compared byte for byte with the original before it is marked `done`. The comparison has to pass on Linux and macOS too: line endings, for example, cannot go wrong on Windows.
 
 ## Found while taking inventory
 

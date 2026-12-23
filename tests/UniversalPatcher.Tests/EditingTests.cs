@@ -72,6 +72,10 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         Assert.Contains(LogOf(window), l => l.EndsWith("[Fixed]"));
         Screenshot(window, "fixed-" + how);
 
+        // Fixing again finds nothing to do, but the first fix is still not saved.
+        await window.ViewModel.FixAsync();
+        Assert.True(Find<TextBlock>(window, "ModifiedText").IsEffectivelyVisible);
+
         if (how == "menu")
             ClickMenu(window, "FileMenu", "SaveItem");
         else if (how == "shortcut")
@@ -200,9 +204,14 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         var window = await ShowAsync(bin.Path);
         await window.ViewModel.FixAsync();
         window.Close();
+        window.Close();     // An impatient second click does not bring a second question.
         Assert.Contains("e38-badsum.bin has changes that are not saved. Save them now?", await Answer(window, answer));
         if (staysOpen)
+        {
+            await Task.Delay(200);
             await Idle(window, "Checksums fixed. Save the file to keep them.");
+            Assert.Empty(window.OwnedWindows);
+        }
         else
             await Until(() => !window.IsVisible, "the window closes");
         Assert.Equal(staysOpen, window.IsVisible);
@@ -250,24 +259,27 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         await Until(() => !window.IsVisible, "the window closes");
     }
 
-    private static async Task Opening(MainWindow window, string file, string answer)
+    private static async Task Opening(MainWindow window, string file, string answer, bool pick = false)
     {
-        var opening = window.ViewModel.OpenAsync(file);
+        window.Storage = FakeStorage.With(_ => [file]);
+        var opening = pick ? window.ViewModel.PickAndOpenAsync() : window.ViewModel.OpenAsync(file);
         await Answer(window, answer);
         await Until(() => opening.IsCompleted, "the other file is opened or not");
     }
 
     [AvaloniaTheory]
-    [InlineData("Yes")]
-    [InlineData("No")]
-    [InlineData("Cancel")]
-    public async Task Opening_another_file_asks_about_unsaved_changes(string answer)
+    [InlineData("Yes", false)]
+    [InlineData("No", false)]
+    [InlineData("Cancel", false)]
+    [InlineData("Yes", true)]
+    [InlineData("Cancel", true)]
+    public async Task Opening_another_file_asks_about_unsaved_changes(string answer, bool pick)
     {
         using var bin = engine.OpenSynthetic("e38-badsum");
         string before = Hash(bin.Path), other = CopyOf(bin.Path, "other.bin");
         var window = await ShowAsync(bin.Path);
         await window.ViewModel.FixAsync();
-        await Opening(window, other, answer);
+        await Opening(window, other, answer, pick);
         Assert.Equal(answer == "Cancel" ? "e38-badsum.bin" : "other.bin", Text(window, "FileNameText"));
         Assert.Equal(answer == "Cancel" ? "other.bin was not opened." : "8 segments", Text(window, "StatusText"));
         Assert.Equal(answer == "Cancel", window.ViewModel.IsModified);
@@ -403,6 +415,12 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         window.KeyPressQwerty(PhysicalKey.Delete, RawInputModifiers.None);
         Assert.Equal(all, log.Document.Text);
 
+        // A message of the window itself starts on a new line, also when the engine has not finished its line.
+        Helpers.Logger("unfinished", false);
+        window.ViewModel.Tell("a message");
+        Dispatcher.UIThread.RunJobs();
+        Assert.EndsWith("\nunfinished\na message\n", log.Document.Text);
+
         for (int i = 0; i < 500; i++)
             Helpers.Logger("line " + i);
         Dispatcher.UIThread.RunJobs();
@@ -497,6 +515,69 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
     }
 
     [AvaloniaFact]
+    public async Task A_file_that_cannot_be_read_back_does_not_stop_the_others()
+    {
+        // A .tun with a wrong checksum. Saving one logs a warning after writing, which is the moment to lock it, as a virus scanner might.
+        string tun = Path.Combine(Bins, "locked.tun"), fine = Path.Combine(Bins, "fine.bin");
+        using (var good = engine.OpenSynthetic("tun-one"))
+        {
+            var segment = good.Pcm.segmentAddressDatas[1].SegmentBlocks[0];
+            good.Pcm.buf[(segment.Start + segment.End) / 2] ^= 0x55;
+            Upatcher.AppSettings.DisableAutoFixChecksum = true;
+            good.Pcm.SaveBin(tun);
+            Upatcher.AppSettings.DisableAutoFixChecksum = false;
+            Assert.Null(good.Pcm.SaveError);
+        }
+        File.WriteAllBytes(fine, engine.Build("e38-badsum"));
+        var window = await ShowAsync();
+        FileStream? locked = null;
+        void Lock(object? sender, UPLogger.UPLogString e)
+        {
+            if (e.LogText.Contains("may not accept a modified .tun"))
+                locked = new FileStream(tun, FileMode.Open, FileAccess.Read, FileShare.None);
+        }
+        Helpers.uPLogger.UpLogUpdated += Lock;
+        try { await window.ViewModel.FixFilesAsync([tun, fine]); }
+        finally
+        {
+            Helpers.uPLogger.UpLogUpdated -= Lock;
+            locked?.Dispose();
+        }
+        Assert.NotNull(locked);
+        Assert.Equal("Fixed 1 file, 1 failed. The log has the details.", Text(window, "StatusText"));
+        Assert.Contains(LogOf(window), l => l.StartsWith("locked.tun: "));
+        Assert.Equal(Original("e38-badsum", "inPlace"), Hash(fine));
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public async Task Fixing_files_leaves_the_changes_of_the_open_one_alone()
+    {
+        using var bin = engine.OpenSynthetic("e38-badsum");
+        var window = await ShowAsync(bin.Path);
+        await window.ViewModel.FixAsync();
+        await window.ViewModel.FixFilesAsync([bin.Path]);
+        Assert.Equal("Fixed 1 file.", Text(window, "StatusText"));
+        Assert.Equal(Original("e38-badsum", "inPlace"), Hash(bin.Path));
+        Assert.True(window.ViewModel.IsModified);
+        await CloseWithoutSaving(window);
+    }
+
+    [AvaloniaFact]
+    public async Task Fixing_files_detects_their_type_also_without_autodetect()
+    {
+        string file = Path.Combine(Bins, "other type.bin");
+        File.WriteAllBytes(file, engine.Build("p01-p59-badsum"));
+        var window = await ShowAsync();
+        window.Storage = FakeStorage.With(_ => [Directory.GetFiles(Path.Combine(engine.DataFolder, "XML", "Platforms"), "e38.xml", SearchOption.AllDirectories).Single()]);
+        await window.ViewModel.SetAutodetectAsync(false);
+        Assert.Equal("Files are now read with e38.xml.", Text(window, "StatusText"));
+        await window.ViewModel.FixFilesAsync([file]);
+        Assert.Equal(Original("p01-p59-badsum", "inPlace"), Hash(file));
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public async Task Closing_the_window_stops_after_the_current_file()
     {
         var files = Enumerable.Range(0, 60).Select(i => Path.Combine(Bins, $"{i:00}.bin")).ToList();
@@ -520,9 +601,10 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
     {
         foreach (string name in new[] { "e38-good", "p01-p59-badsum" })
             File.WriteAllBytes(Path.Combine(Bins, name + ".bin"), engine.Build(name));
-        Helpers.SetLastFolder(Helpers.BinFilter, Bins);
+        Helpers.SetLastFolder(Helpers.BinFilter, engine.DataFolder);
         var window = await ShowAsync();
         var selection = await Choosing(window, "InfoMenu", "LogInfoOfFilesItem");
+        await selection.Selection.LoadAsync(Bins);
         Assert.Equal("OK", Find<Button>(selection, "OkButton").Content);
         Click(selection, Find<CheckBox>(selection, "SelectAllBox"));
         Click(selection, Find<Button>(selection, "OkButton"));
@@ -531,6 +613,10 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
         foreach (string name in new[] { "e38-good", "p01-p59-badsum" })
             Assert.Contains(string.Join("\n", SegmentTests.Lines(SegmentTests.Recorded(name).GetProperty("info").GetProperty("all"))), log);
         Assert.Contains("[Done]", LogOf(window));
+        Assert.Equal(Bins, Helpers.GetLastFolder(Helpers.BinFilter));
+
+        await window.ViewModel.InfoOfFilesToLogAsync([Path.Combine(Bins, "e38-good.bin"), Path.Combine(Bins, "missing.bin")]);
+        Assert.Equal("The info of 1 file is in the log. 1 could not be read.", Text(window, "StatusText"));
         Assert.Equal("No file open", Text(window, "FileNameText"));
         window.Close();
     }
@@ -602,6 +688,9 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
             Click(selection, (Avalonia.Visual)grid.Columns[1].GetCellContent(selection.Selection.Files[1])!);
             selection.KeyPressQwerty(PhysicalKey.Space, RawInputModifiers.None);
             Assert.Equal([Path.Combine(Bins, "b.bin")], selection.Selection.Checked);
+            selection.KeyPressQwerty(PhysicalKey.Space, RawInputModifiers.None);
+            Assert.Empty(selection.Selection.Checked);
+            Click(selection, all);
 
             // Typing a folder. The ticks do not go along.
             var box = Find<TextBox>(selection, "FolderBox");
@@ -612,6 +701,7 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
             await Listed(selection);
             Assert.Equal(["f.bin"], Names(selection));
             Assert.Empty(selection.Selection.Checked);
+            Assert.False(all.IsChecked);
             box.Text = Path.Combine(Bins, "nowhere");
             selection.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
             await Until(() => selection.Selection.Folder.EndsWith("nowhere"), "the missing folder is tried");
@@ -636,6 +726,19 @@ public sealed class EditingTests(EngineFixture engine) : WindowTest(engine), IDi
             Upatcher.fileTypeList = types;
             Directory.Delete(sub, true);
         }
+    }
+
+    [AvaloniaFact]
+    public async Task Only_the_last_folder_counts_when_listing_takes_long()
+    {
+        string sub = Directory.CreateDirectory(Path.Combine(Bins, "sub")).FullName;
+        File.WriteAllBytes(Path.Combine(sub, "small.bin"), new byte[1]);
+        for (int i = 0; i < 3000; i++)
+            File.WriteAllBytes(Path.Combine(Bins, i + ".bin"), []);
+        var selection = new FileSelection();
+        await Task.WhenAll(selection.LoadAsync(Bins), selection.LoadAsync(sub));
+        Assert.Equal(["small.bin"], selection.Files.Select(f => f.Name));
+        Assert.Equal("0 of 1 selected", selection.Status);
     }
 
     // ---------------------------------------------------------------- filters and definition files

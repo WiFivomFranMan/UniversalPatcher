@@ -54,6 +54,7 @@ public sealed class SavingTests(EngineFixture engine) : IDisposable
                 Same("differs from its file", save.Value.GetProperty("modified").GetRawText(), opened.Pcm.BufModified() ? "true" : "false");
                 bool stillModified = saved && BinFile.IsModified(opened.Pcm);
                 Same("exists", save.Value.TryGetProperty("file", out var file), File.Exists(target));
+                bool? readsBack = isTarget && File.Exists(target) ? ReadsBack(opened.Pcm, target) : null;
                 if (File.Exists(target) && file.ValueKind == JsonValueKind.Array)
                 {
                     // What only the original writes has to be added before comparing.
@@ -78,6 +79,7 @@ public sealed class SavingTests(EngineFixture engine) : IDisposable
                 // Saving a file over itself keeps its name, so there only the original's log tells whether it was written.
                 // It starts an error with an empty line.
                 bool failed = SegmentTests.Lines(save.Value.GetProperty("log")).Contains("");
+                Same("cannot be read back", readsBack == false, unreadable);
                 Same("reported as saved", isTarget && !unreadable && !failed, saved);
                 Same("still to be saved", false, stillModified);
                 Directory.Delete(folder, true);
@@ -89,6 +91,20 @@ public sealed class SavingTests(EngineFixture engine) : IDisposable
                 Directory.Delete(folder, true);
         }
         Assert.True(differences.Count == 0, string.Join(Environment.NewLine, differences.Take(12)));
+    }
+
+    /// <summary>
+    /// Whether the saved file holds what is open. A .cal may leave out areas, which are FF when it is read. When reading, the
+    /// engine takes the flash size to be a power of two, so an image of another size ends up at other addresses.
+    /// </summary>
+    private static bool ReadsBack(PcmFile pcm, string target)
+    {
+        if (!target.EndsWith(".cal") || pcm.buf.Length == 0)
+            return true;
+        if (!CalImageFile.IsCalFile(target))    // Too small to be recognised
+            return false;
+        CalImageFile.Load(target, out byte[] image);
+        return image.Length == pcm.buf.Length && image.Zip(pcm.buf).All(b => b.First == b.Second || b.First == 0xFF);
     }
 
     /// <summary>Saves other data with the open file's format, without fixing checksums again.</summary>

@@ -179,7 +179,29 @@ public sealed class WindowTests(EngineFixture engine) : WindowTest(engine)
         Assert.True(Find<TextBlock>(window, "NotRecognisedText").IsEffectivelyVisible);
         Assert.False(Find<DataGrid>(window, "SegmentGrid").IsEffectivelyVisible);
         Assert.Equal("random.bin", Text(window, "FileNameText"));
+        // Nothing to fix or to tell about it, but it can be saved under another name.
+        Assert.False(Find<Button>(window, "FixButton").IsEffectivelyEnabled);
+        Assert.False(MenuItemOf(window, "FixItem").IsEnabled);
+        Assert.False(MenuItemOf(window, "LogInfoItem").IsEnabled);
+        Assert.True(Find<Button>(window, "SaveButton").IsEffectivelyEnabled);
         Screenshot(window, "unknown-file");
+        window.Close();
+    }
+
+    [AvaloniaTheory]
+    [InlineData("e83a-truncated")]
+    [InlineData("e83b-truncated")]
+    public async Task Log_of_a_damaged_file_has_each_error_as_often_as_the_original(string name)
+    {
+        using var bin = engine.OpenSynthetic(name);
+        var original = SegmentTests.Recorded(name);
+        var fix = SegmentTests.Lines(original.GetProperty("log"));
+        var want = fix.Concat(SegmentTests.Lines(original.GetProperty("info").GetProperty("all"))).GroupBy(l => l).ToDictionary(g => g.Key, g => g.Count());
+        var window = await ShowAsync(bin.Path);
+        var got = SegmentTests.NormaliseLog(string.Join("\n", LogOf(window)), engine.DataFolder).Where(l => l.Trim() != "").GroupBy(l => l).ToList();
+        Assert.True(got.Count(g => want.ContainsKey(g.Key)) >= 5, string.Join("\n", got.Select(g => g.Key)));
+        // The recording also has what fixing the checksums logs, which comes later here.
+        Assert.All(got.Where(g => want.ContainsKey(g.Key)), g => Assert.True(g.Count() <= want[g.Key], $"{g.Count()} times instead of {want[g.Key]}: {g.Key}"));
         window.Close();
     }
 

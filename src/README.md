@@ -3,10 +3,26 @@
 A working example of UniversalPatcher running natively on all three systems, with .NET 10 and
 [Avalonia](https://avaloniaui.net/). No Wine involved.
 
-**What it does today:** open a bin file (button, drag and drop, or command line), detect its platform, and
-show the segments with part numbers, versions, addresses, stock status and checksum results.
+**What it does today:**
 
-**What it does not do yet:** everything else. There is no saving, checksum fixing, Tuner or Logger yet. The
+- Open `.bin`, `.cal`, `.tun`, `.phz` and `.ols` files (button, menu, drag and drop, or command line), detect the
+  platform or use a segment config of your choice, and show the segments with part numbers, versions, addresses,
+  stock status and checksum results.
+- Fix checksums, for the open file or for many files at once, and save as `.bin`, `.cal` or `.phz`,
+  or as `.tun` if it was opened from one.
+- Write the same file info text to the log as the original.
+
+Saved files are compared byte for byte with the ones the original writes (`tests/golden`, made with
+`tools/LegacyOracle`). Keep a copy of your files anyway: this is a preview.
+
+**Different on purpose:**
+
+- A checksum that cannot be calculated is left alone. The original writes `FFFF` over it and reports it as fixed.
+- After saving, the file is read back and compared.
+- Closing the window or opening another file asks about unsaved changes.
+- Fixing many files always detects the type of each one, and only writes the files that changed.
+
+**What it does not do yet:** everything else, such as the Tuner, the Logger, patches and the settings window. The
 [roadmap](../docs/port/ROADMAP.md) lists every feature of the original and its [status](../docs/port/STATUS.md).
 
 ## How it is built
@@ -45,5 +61,5 @@ bash tools/build.sh
 Only the tests, including the window drawn off-screen (screenshots go to `artifacts/screenshots`):
 
 ```
-dotnet run --project tests/UniversalPatcher.Tests
+bash tools/test.sh
 ```
